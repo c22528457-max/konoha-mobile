@@ -286,10 +286,6 @@ func _load_assets_and_world() -> void:
     else:
         config ={}
     landmarks = config.get("landmarks", [])
-    if hud != null:
-        hud.set_minimap_bounds(bounds_min_b - Vector2(20.0, 20.0), bounds_max_b + Vector2(20.0, 20.0))
-        hud.set_minimap_markers(landmarks)
-        hud.set_minimap_enabled(false)
     for lm in landmarks:
         discovered[str(lm.name)] = false
     discovered_count = 0
@@ -299,6 +295,11 @@ func _load_assets_and_world() -> void:
         bounds_max_b = Vector2(float(b.get("x_max", 288.0)), float(b.get("y_max", 14.0)))
     terrain = TerrainScript.new()
     terrain.load_from_manifest(manifest.get("terrain", {}))
+    if hud != null:
+        hud.set_minimap_bounds(bounds_min_b - Vector2(20.0, 20.0), bounds_max_b + Vector2(20.0, 20.0))
+        hud.set_minimap_terrain(terrain)
+        hud.set_minimap_markers(landmarks)
+        hud.set_minimap_enabled(false)
     paper_mat = ShaderMaterial.new()
     paper_mat.shader = load("res://shaders/paper.gdshader")
     var saved:= _read_saved_settings()

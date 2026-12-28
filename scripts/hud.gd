@@ -37,8 +37,8 @@ class MinimapView extends Control:
     var player_blender:= Vector2.ZERO
     var heading:= 0.0
     var markers:Array =[]
-    var map_background:Texture2D
-    var _bg_loaded:= false
+    var map_terrain = null
+    var map_texture:Texture2D
     func _ready() -> void:
         mouse_filter = Control.MOUSE_FILTER_IGNORE
         clip_contents = true
@@ -50,40 +50,103 @@ class MinimapView extends Control:
     func set_markers(m:Array) -> void:
         markers = m
         queue_redraw()
-    func _draw() -> void:
-        var r:= minf(size.x, size.y) * 0.5
-        var c:= size * 0.5
-        draw_circle(c, r + 3.0, Color(0.03, 0.05, 0.08, 0.72))
-        draw_circle(c, r, Color(0.17, 0.26, 0.22, 0.92))
-        if not _bg_loaded and ResourceLoader.exists("res://assets/ui/konoha_panorama.png"):
-            map_background = load("res://assets/ui/konoha_panorama.png")
-            _bg_loaded = true
-        if map_background != null:
-            draw_texture_rect(map_background, Rect2(Vector2.ZERO, size), false, Color(1, 1, 1, 0.22))
+    func set_terrain(t) -> void:
+        map_terrain = t
+        _build_map_texture()
+        queue_redraw()
+    func _build_map_texture() -> void:
+        if map_terrain == null or not map_terrain.loaded:
+            map_texture = null
+            return
+        var res:= 192
+        var img:= Image.create(res, res, false, Image.FORMAT_RGBA8)
+        img.fill(Color(0, 0, 0, 0))
         var span:= world_max - world_min
-        # grid
-        draw_arc(c, r, 0.0, TAU, 64, Color(1, 0.82, 0.55, 0.8), 2.0, true)
+        if span.x <= 0.0 or span.y <= 0.0:
+            map_texture = ImageTexture.create_from_image(img)
+            return
+        var min_h:= 1000000.0
+        var max_h:= -1000000.0
+        for h in map_terrain.heights:
+            min_h = minf(min_h, float(h))
+            max_h = maxf(max_h, float(h))
+        var hspan:= maxf(0.01, max_h - min_h)
+        var stone:= Color(0.50, 0.50, 0.47)
+        var gravel:= Color(0.66, 0.57, 0.40)
+        var grass:= Color(0.20, 0.38, 0.22)
+        var tw:= int(map_terrain.width)
+        var th:= int(map_terrain.height)
+        var tcell:= float(map_terrain.cell)
+        var tx0:= float(map_terrain.x_min)
+        var ty0:= float(map_terrain.y_min)
+        for py in range(res):
+            var by:= world_max.y - (float(py) + 0.5) / float(res) * span.y
+            var iy:= int(floor((by - ty0) / tcell))
+            if iy < 0 or iy >= th:
+                continue
+            for px in range(res):
+                var bx:= world_min.x + (float(px) + 0.5) / float(res) * span.x
+                var ix:= int(floor((bx - tx0) / tcell))
+                if ix < 0 or ix >= tw:
+                    continue
+                var idx:= iy * tw + ix
+                var col:= stone
+                if map_terrain.surface_loaded and idx < map_terrain.surfaces.size():
+                    var code:= int(map_terrain.surfaces[idx])
+                    if code == 2:
+                        col = grass
+                    elif code == 1:
+                        col = gravel
+                var hf:= clampf((float(map_terrain.heights[idx]) - min_h) / hspan, 0.0, 1.0)
+                col = col.lightened(0.08 + hf * 0.32)
+                var dx:= float(px) + 0.5 - float(res) * 0.5
+                var dy:= float(py) + 0.5 - float(res) * 0.5
+                var d:= sqrt(dx * dx + dy * dy)
+                var edge:= float(res) * 0.5 - 1.0
+                col.a = clampf(edge - d + 1.0, 0.0, 1.0)
+                img.set_pixel(px, py, col)
+        map_texture = ImageTexture.create_from_image(img)
+    func _map_point(p:Vector2) -> Vector2:
+        var span:= world_max - world_min
+        if span.x <= 0.0 or span.y <= 0.0:
+            return size * 0.5
+        var norm:= (p - world_min) / span
+        return Vector2(norm.x * size.x, (1.0 - norm.y) * size.y)
+    func _draw() -> void:
+        var r:= minf(size.x, size.y) * 0.5 - 3.0
+        var c:= size * 0.5
+        draw_circle(c, r + 4.0, Color(0.03, 0.05, 0.08, 0.78))
+        if map_texture != null:
+            draw_texture_rect(map_texture, Rect2(Vector2.ZERO, size), false)
+        else:
+            draw_circle(c, r, Color(0.17, 0.26, 0.22, 0.92))
+        # 圆边与北向标记
+        draw_arc(c, r, 0.0, TAU, 72, Color(1, 0.82, 0.55, 0.8), 2.0, true)
+        draw_polyline(PackedVector2Array([c + Vector2(-4, -r + 1), c + Vector2(0, -r - 4), c + Vector2(4, -r + 1)]), Color(1.0, 0.88, 0.6, 0.95), 2.0, true)
         for m in markers:
             if not(m is Dictionary):
                 continue
-            var p:= Vector2(float(m.get("bx", m.get("x", 0.0))), - float(m.get("by", m.get("z", 0.0))))
-            var q:= ((p - world_min) / span) * size
-            q.y = size.y - q.y
-            draw_circle(q, 2.4, Color(1.0, 0.78, 0.34, 0.9))
-        var norm:= ((player_blender - world_min) / span)
-        var p2:= Vector2(norm.x * size.x, (1.0 - norm.y) * size.y)
-        # 小苦无：旋转着的长条刀身 + 圆环
+            var p:= Vector2(float(m.get("bx", m.get("x", 0.0))), float(m.get("by", m.get("z", 0.0))))
+            var q:= _map_point(p)
+            draw_circle(q, 2.7, Color(0.12, 0.08, 0.04, 0.85))
+            draw_circle(q, 1.9, Color(1.0, 0.78, 0.34, 0.98))
         var dir:= Vector2(-sin(heading), -cos(heading))
-        if dir.length() < 0.01: dir = Vector2.UP
+        if dir.length() < 0.01:
+            dir = Vector2.UP
         dir = dir.normalized()
+        var p2:= _map_point(player_blender)
         var side:= Vector2(-dir.y, dir.x)
-        var tip:= p2 + dir * 8.5
+        var tip:= p2 + dir * 9.0
         var tail:= p2 - dir * 6.0
+        # 小苦无：旋转的刀身 + 圆环
         draw_line(tail, tip, Color(1, 0.9, 0.62, 0.98), 3.2, true)
-        draw_colored_polygon(PackedVector2Array([tip, p2 - dir * 1.5 + side * 3.3, p2 - dir * 4.0, p2 - dir * 1.5 - side * 3.3]), Color(1, 0.78, 0.28, 0.98))
-        draw_arc(p2 - dir * 7.0, 2.6, 0.0, TAU, 16, Color(0.95, 0.92, 0.82, 0.95), 1.6, true)
-        draw_circle(tip, 1.6, Color(1, 1, 1, 0.95))
+        draw_colored_polygon(PackedVector2Array([tip, p2 - dir * 1.5 + side * 3.5, p2 - dir * 4.2, p2 - dir * 1.5 - side * 3.5]), Color(1, 0.78, 0.28, 0.98))
+        draw_arc(p2 - dir * 7.2, 2.7, 0.0, TAU, 16, Color(0.95, 0.92, 0.82, 0.95), 1.6, true)
+        draw_circle(tip, 1.7, Color(1, 1, 1, 0.95))
 
+var root:Control
+var joy_view:JoystickView
+var minimap_view:MinimapView
 var info_panel:PanelContainer
 var title_label:Label
 var objective_label:Label
@@ -303,6 +366,9 @@ func set_minimap_bounds(mn:Vector2, mx:Vector2) -> void:
         minimap_view.world_min = mn
         minimap_view.world_max = mx
         minimap_view.queue_redraw()
+func set_minimap_terrain(t) -> void:
+    if minimap_view != null:
+        minimap_view.set_terrain(t)
 func get_minimap_center() -> Vector2:
     if minimap_view == null:
         return Vector2(-2000.0, -2000.0)

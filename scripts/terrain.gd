@@ -72,28 +72,12 @@ func _terrain_height_only(gx:float, gz:float) -> float:
     var a:= lerpf(_height_index(x0, y0), _height_index(x1, y0), tx)
     var b:= lerpf(_height_index(x0, y1), _height_index(x1, y1), tx)
     return lerpf(a, b, ty)
-func _bridge_height(gx:float, gz:float) -> float:
-    # 桥面是额外的可行走平面；地形高度场在桥下仍保持原样（修好了两座桥头的衔接）。
-    var decks:Array =[
-        [-220.0, 143.0, -180.0, 155.0, -15.86],
-        [-267.0, 253.0, -241.0, 281.0, -22.53],
-    ]
-    for d in decks:
-        if gx >= float(d[0]) and gx <= float(d[2]) and gz >= float(d[1]) and gz <= float(d[3]):
-            var edge:= minf(minf(gx - float(d[0]), float(d[2]) - gx), minf(gz - float(d[1]), float(d[3]) - gz))
-            var base_h:= _terrain_height_only(gx, gz)
-            if edge < 1.2:
-                return lerpf(base_h, float(d[4]), clampf(edge / 1.2, 0.0, 1.0))
-            return float(d[4])
-    return -1.0e9
 func height_at_godot(gx:float, gz:float) -> float:
     if not loaded:
         return 0.0
-    var base_h:= _terrain_height_only(gx, gz)
-    var deck_h:= _bridge_height(gx, gz)
-    if deck_h > -1.0e8:
-        return maxf(base_h, deck_h)
-    return base_h
+    # 视频里卡人的木桥（约 -242,217）及其引道高度已经写入高度场；这里只做双线性采样，
+    # 不再叠一层平顶矩形，避免在桥头制造新的陡坎。
+    return _terrain_height_only(gx, gz)
 func gradient_at_godot(gx:float, gz:float) -> Vector2:
     var e:= 0.75
     var dx:=(height_at_godot(gx + e, gz) - height_at_godot(gx - e, gz)) /(2.0 * e)
