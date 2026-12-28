@@ -1,0 +1,327 @@
+extends Node3D
+var cell_size:= 48.0
+var visible_radius:= 1
+var load_radius:= 2
+var max_parallel_requests:= 4
+var manifest:Dictionary ={}
+var chunks:Dictionary ={}
+var colliders:Dictionary ={}
+var paper_material:Material
+var follow_target:Node3D
+var lod_policy:= 1
+const LOD_DIST_LOW:= 62.0
+const LOD_DIST_BALANCED:= 80.0
+var world_root:Node3D
+var collider_root:Node3D
+var base_node:Node3D
+var base_tris:= 0
+var resource_cache:Dictionary ={}
+var active_nodes:Dictionary ={}
+var active_lod:Dictionary ={}
+var collider_bodies:Dictionary ={}
+var pending:Dictionary ={}
+var failed:Dictionary ={}
+var _timer:= 0.0
+var _last_center:= Vector2i(99999, 99999 )
+var total_requests_started:= 0
+var total_chunks_instantiated:= 0
+func _ready() -> void:
+    name = "ChunkManager"
+    world_root = Node3D.new()
+    world_root.name = "Chunks"
+    add_child(world_root )
+    collider_root = Node3D.new()
+    collider_root.name = "ChunkColliders"
+    add_child(collider_root )
+    set_process(true )
+func setup(p_manifest:Dictionary, p_colliders:Dictionary, mat:Material ) -> void:
+    manifest = p_manifest
+    colliders = p_colliders
+    paper_material = mat
+    cell_size = float(manifest.get("cell_size", 48.0 ) )
+    chunks.clear()
+    for c in manifest.get("chunks", [] ):
+        var cell:= Vector2i(int(c.cx ), int(c.cy ) )
+        chunks[cell ] = c
+func load_base_sync() -> bool:
+    if manifest.get("base" ) == null:
+        return false
+    var path:= "res://assets/" + str(manifest.base.file )
+    if not ResourceLoader.exists(path ):
+        push_error("ChunkManager:base 资源不存在 " + path )
+        return false
+    var scene = load(path )
+    if scene == null or not(scene is PackedScene ):
+        push_error("ChunkManager:无法读取 base " + path )
+        return false
+    base_node = scene.instantiate()
+    base_node.name = "BaseAlwaysLoaded"
+    world_root.add_child(base_node )
+    _apply_material(base_node )
+    base_tris = int(manifest.base.get("tris", 0 ) )
+    return true
+func cell_for_position(pos:Vector3 ) -> Vector2i:
+    return Vector2i(floori(pos.x / cell_size ), floori(- pos.z / cell_size ) )
+func _path_for(cell:Vector2i, lod:int ) -> String:
+    if not chunks.has(cell ):
+        return ""
+    var c:Dictionary = chunks[cell ]
+    if lod >= 1 and c.has("lod1_file" ) and str(c.get("lod1_file", "" ) ) != "":
+        return "res://assets/" + str(c["lod1_file" ] )
+    return "res://assets/" + str(c["file" ] )
+func _has_lod1(cell:Vector2i ) -> bool:
+    return chunks.has(cell ) and chunks[cell ].has("lod1_file" ) and str(chunks[cell ].get("lod1_file", "" ) ) != ""
+func _tris_for(cell:Vector2i, lod:int ) -> int:
+    if not chunks.has(cell ):
+        return 0
+    var c:Dictionary = chunks[cell ]
+    if lod >= 1 and c.has("lod1_tris" ):
+        return int(c.get("lod1_tris", 0 ) )
+    return int(c.get("tris", 0 ) )
+func _desired_lod(cell:Vector2i, center:Vector2i ) -> int:
+    if lod_policy <= 0 or not _has_lod1(cell ):
+        return 0
+    if cell == center:
+        return 0
+    if follow_target == null:
+        return 0
+    var pos:Vector3 = follow_target.global_position
+    var c:Dictionary = chunks[cell ]
+    var dist:= 1000000000.0
+    var cg = c.get("center_godot", null )
+    if cg is Array and cg.size() >= 3:
+        dist = Vector2(float(cg[0 ] ) - pos.x, float(cg[2 ] ) - pos.z ).length()
+    else:
+        dist = Vector2((cell.x - center.x ) * cell_size, (cell.y - center.y ) * cell_size ).length()
+    var threshold:= LOD_DIST_LOW if lod_policy >= 2 else LOD_DIST_BALANCED
+    return 1 if dist >= threshold else 0
+func _is_visible_cell(cell:Vector2i, center:Vector2i ) -> bool:
+    return absi(cell.x - center.x ) <= visible_radius and absi(cell.y - center.y ) <= visible_radius
+func _inside_load_ring(cell:Vector2i, center:Vector2i, extra:= 0 ) -> bool:
+    var r:= load_radius + extra
+    return absi(cell.x - center.x ) <= r and absi(cell.y - center.y ) <= r
+func _ensure_loaded_sync(cell:Vector2i, lod:int ) -> void:
+    var path:= _path_for(cell, lod )
+    if path == "" or resource_cache.has(path ) or failed.has(path ):
+        return
+    if not ResourceLoader.exists(path ):
+        failed[path ] = true
+        return
+    var res = load(path )
+    if res != null and res is PackedScene:
+        resource_cache[path ] = res
+    else:
+        failed[path ] = true
+        push_warning("ChunkManager:同步加载失败 " + path )
+func _already_pending(path:String ) -> bool:
+    return pending.has(path )
+func _start_threaded(cell:Vector2i, lod:int ) -> bool:
+    var path:= _path_for(cell, lod )
+    if path == "" or resource_cache.has(path ) or failed.has(path ) or pending.has(path ):
+        return false
+    if not ResourceLoader.exists(path ):
+        failed[path ] = true
+        return false
+    var err:= ResourceLoader.load_threaded_request(path, "PackedScene" )
+    if err != OK:
+        _ensure_loaded_sync(cell, lod )
+        return resource_cache.has(path )
+    pending[path ] ={"cell":cell, "lod":lod }
+    total_requests_started += 1
+    return true
+func _poll_pending() -> void:
+    if pending.is_empty():
+        return
+    for path in pending.keys():
+        var status:= ResourceLoader.load_threaded_get_status(path )
+        if status == ResourceLoader.THREAD_LOAD_LOADED:
+            var info:Dictionary = pending[path ]
+            pending.erase(path )
+            var res = ResourceLoader.load_threaded_get(path )
+            if res != null and res is PackedScene:
+                resource_cache[path ] = res
+                var cell:Vector2i = info.cell
+                var lod:int = info.lod
+                if _is_visible_cell(cell, _last_center ) and _desired_lod(cell, _last_center ) == lod and not active_nodes.has(cell ):
+                    _activate_cell(cell, lod )
+            else:
+                failed[path ] = true
+        elif status == ResourceLoader.THREAD_LOAD_FAILED or status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+            var info2:Dictionary = pending[path ]
+            pending.erase(path )
+            failed[path ] = true
+            push_warning("ChunkManager:后台加载失败 " + path )
+func _apply_material(root:Node ) -> void:
+    var stack:Array[Node ] =[root ]
+    while not stack.is_empty():
+        var n:Node = stack.pop_back()
+        for ch in n.get_children():
+            stack.append(ch )
+        if n is MeshInstance3D:
+            n.material_override = paper_material
+            n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            n.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+func _activate_cell(cell:Vector2i, lod:int ) -> void:
+    if active_nodes.has(cell ):
+        if active_lod.get(cell, 0 ) == lod:
+            return
+        _deactivate_cell(cell )
+    var path:= _path_for(cell, lod )
+    if path == "" or not resource_cache.has(path ):
+        return
+    var packed:PackedScene = resource_cache[path ]
+    var node:= packed.instantiate()
+    node.name = "Chunk_%d_%d%s" %[cell.x, cell.y, "_L1" if lod == 1 else "" ]
+    world_root.add_child(node )
+    _apply_material(node )
+    _add_cell_colliders(cell )
+    active_nodes[cell ] = node
+    active_lod[cell ] = lod
+    total_chunks_instantiated += 1
+func _deactivate_cell(cell:Vector2i ) -> void:
+    if active_nodes.has(cell ):
+        var node:Node3D = active_nodes[cell ]
+        active_nodes.erase(cell )
+        active_lod.erase(cell )
+        node.queue_free()
+    if collider_bodies.has(cell ):
+        var body:Node = collider_bodies[cell ]
+        collider_bodies.erase(cell )
+        body.queue_free()
+func _add_cell_colliders(cell:Vector2i ) -> void:
+    if collider_bodies.has(cell ):
+        return
+    var key:= "%d, %d" %[cell.x, cell.y ]
+    var cells_data:Dictionary = colliders.get("cells", {} )
+    if not cells_data.has(key ):
+        return
+    var arr:Array = cells_data[key ]
+    if arr.is_empty():
+        return
+    var body:= StaticBody3D.new()
+    body.name = "Walls_%d_%d" %[cell.x, cell.y ]
+    body.collision_layer = 2
+    body.collision_mask = 0
+    collider_root.add_child(body )
+    for c in arr:
+        var pts:= PackedVector3Array()
+        var zmin:= float(c.zmin ) - 3.0
+        var zmax:= float(c.zmax )
+        for p in c.pts:
+            pts.append(Vector3(float(p[0 ] ), zmin, - float(p[1 ] ) ) )
+            pts.append(Vector3(float(p[0 ] ), zmax, - float(p[1 ] ) ) )
+        if pts.size() < 4:
+            continue
+        var shape:= ConvexPolygonShape3D.new()
+        shape.points = pts
+        var cs:= CollisionShape3D.new()
+        cs.shape = shape
+        body.add_child(cs )
+    collider_bodies[cell ] = body
+func set_lod_policy(policy:int, refresh:= true ) -> void:
+    var p:= clampi(policy, 0, 2 )
+    if p == lod_policy:
+        return
+    lod_policy = p
+    if refresh and follow_target != null:
+        _update_cells(true )
+func refresh_now() -> void:
+    _update_cells(true )
+func _update_cells(force_sync:= false ) -> void:
+    if follow_target == null:
+        return
+    var pos:= follow_target.global_position
+    var center:= cell_for_position(pos )
+    _last_center = center
+    for dx in range(- visible_radius, visible_radius + 1 ):
+        for dy in range(- visible_radius, visible_radius + 1 ):
+            var cell:= center + Vector2i(dx, dy )
+            if not chunks.has(cell ):
+                continue
+            var lod:= _desired_lod(cell, center )
+            if active_nodes.has(cell ) and int(active_lod.get(cell, 0 ) ) == lod:
+                continue
+            if active_nodes.has(cell ):
+                _deactivate_cell(cell )
+            var path:= _path_for(cell, lod )
+            if not resource_cache.has(path ):
+                if force_sync:
+                    _ensure_loaded_sync(cell, lod )
+            if resource_cache.has(path ):
+                _activate_cell(cell, lod )
+    for cell in active_nodes.keys():
+        if not _is_visible_cell(cell, center ):
+            _deactivate_cell(cell )
+    var wanted:Array =[]
+    for dx in range(- load_radius, load_radius + 1 ):
+        for dy in range(- load_radius, load_radius + 1 ):
+            var cell:= center + Vector2i(dx, dy )
+            if not chunks.has(cell ):
+                continue
+            var lods:Array =[0 ]
+            if lod_policy > 0 and _has_lod1(cell ):
+                lods.append(1 )
+            for lod in lods:
+                var path:= _path_for(cell, lod )
+                if path == "" or resource_cache.has(path ) or failed.has(path ) or _already_pending(path ):
+                    continue
+                var prio:= float(dx * dx + dy * dy ) +(0.35 if lod == 1 else 0.0 )
+                wanted.append([cell, lod, prio ] )
+    wanted.sort_custom(func(a, b ):return a[2 ] < b[2 ] )
+    for item in wanted:
+        if pending.size() >= max_parallel_requests:
+            break
+        _start_threaded(item[0 ], item[1 ] )
+    for cell in chunks.keys():
+        if not _inside_load_ring(cell, center, 1 ):
+            for lod in[0, 1 ]:
+                var path:= _path_for(cell, lod )
+                if path != "":
+                    resource_cache.erase(path )
+                    failed.erase(path )
+func preload_initial(target:Node3D ) -> void:
+    follow_target = target
+    _update_cells(true )
+func _process(delta:float ) -> void:
+    if follow_target == null:
+        return
+    _poll_pending()
+    _timer -= delta
+    if _timer <= 0.0:
+        _timer = 0.08
+        _update_cells(false )
+func get_active_cell_count() -> int:
+    return active_nodes.size()
+func get_loaded_cell_count() -> int:
+    var cells:Dictionary ={}
+    for cell in chunks.keys():
+        for lod in[0, 1 ]:
+            var path:= _path_for(cell, lod )
+            if path != "" and resource_cache.has(path ):
+                cells[cell ] = true
+                break
+    return cells.size()
+func get_cached_cell_count() -> int:
+    return get_loaded_cell_count()
+func get_pending_count() -> int:
+    return pending.size()
+func get_active_triangles() -> int:
+    var total:= base_tris
+    for cell in active_nodes.keys():
+        total += _tris_for(cell, int(active_lod.get(cell, 0 ) ) )
+    return total
+func get_base_triangles() -> int:
+    var total:= base_tris
+    return total
+func get_active_lod1_count() -> int:
+    var n:= 0
+    for cell in active_nodes.keys():
+        if int(active_lod.get(cell, 0 ) ) == 1:
+            n += 1
+    return n
+func get_active_lod0_count() -> int:
+    var n:= 0
+    for cell in active_nodes.keys():
+        if int(active_lod.get(cell, 0 ) ) == 0:
+            n += 1
+    return n

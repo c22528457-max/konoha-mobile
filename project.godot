@@ -1,0 +1,25 @@
+config_version=5
+
+[application]
+config/name="木叶村 · 掌上漫游"
+config/description="木叶村同人场景的手机端探索原型（骁龙 7 Gen 1 及以上为目标）。"
+run/main_scene="res://scenes/main.tscn"
+boot_splash/bg_color=Color(0.105, 0.145, 0.2, 1.0)
+boot_splash/show_image=false
+config/icon="res://icon.svg"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[physics]
+3d/default_gravity=0.0
+
+[rendering]
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.72, 0.78, 0.85, 1.0)
