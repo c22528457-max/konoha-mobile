@@ -31,8 +31,59 @@ class JoystickView extends Control:
         draw_circle(knob_pos, radius * 0.36, Color(1.0, 0.54, 0.2, 0.88))
         draw_arc(knob_pos, radius * 0.36, 0.0, TAU, 40, Color(1.0, 1.0, 1.0, 0.8), 2.5, true)
         draw_circle(knob_pos, radius * 0.12, Color(1.0, 0.88, 0.68, 0.95))
-var root:Control
-var joy_view:JoystickView
+class MinimapView extends Control:
+    var world_min:= Vector2(-264.0, -496.0)
+    var world_max:= Vector2(288.0, 14.0)
+    var player_blender:= Vector2.ZERO
+    var heading:= 0.0
+    var markers:Array =[]
+    var map_background:Texture2D
+    var _bg_loaded:= false
+    func _ready() -> void:
+        mouse_filter = Control.MOUSE_FILTER_IGNORE
+        clip_contents = true
+        custom_minimum_size = Vector2(168, 168)
+    func set_player(pos:Vector2, yaw_rad:float) -> void:
+        player_blender = pos
+        heading = yaw_rad
+        queue_redraw()
+    func set_markers(m:Array) -> void:
+        markers = m
+        queue_redraw()
+    func _draw() -> void:
+        var r:= minf(size.x, size.y) * 0.5
+        var c:= size * 0.5
+        draw_circle(c, r + 3.0, Color(0.03, 0.05, 0.08, 0.72))
+        draw_circle(c, r, Color(0.17, 0.26, 0.22, 0.92))
+        if not _bg_loaded and ResourceLoader.exists("res://assets/ui/konoha_panorama.png"):
+            map_background = load("res://assets/ui/konoha_panorama.png")
+            _bg_loaded = true
+        if map_background != null:
+            draw_texture_rect(map_background, Rect2(Vector2.ZERO, size), false, Color(1, 1, 1, 0.22))
+        var span:= world_max - world_min
+        # grid
+        draw_arc(c, r, 0.0, TAU, 64, Color(1, 0.82, 0.55, 0.8), 2.0, true)
+        for m in markers:
+            if not(m is Dictionary):
+                continue
+            var p:= Vector2(float(m.get("bx", m.get("x", 0.0))), - float(m.get("by", m.get("z", 0.0))))
+            var q:= ((p - world_min) / span) * size
+            q.y = size.y - q.y
+            draw_circle(q, 2.4, Color(1.0, 0.78, 0.34, 0.9))
+        var norm:= ((player_blender - world_min) / span)
+        var p2:= Vector2(norm.x * size.x, (1.0 - norm.y) * size.y)
+        # 小苦无：旋转着的长条刀身 + 圆环
+        var dir:= Vector2(-sin(heading), -cos(heading))
+        if dir.length() < 0.01: dir = Vector2.UP
+        dir = dir.normalized()
+        var side:= Vector2(-dir.y, dir.x)
+        var tip:= p2 + dir * 8.5
+        var tail:= p2 - dir * 6.0
+        draw_line(tail, tip, Color(1, 0.9, 0.62, 0.98), 3.2, true)
+        draw_colored_polygon(PackedVector2Array([tip, p2 - dir * 1.5 + side * 3.3, p2 - dir * 4.0, p2 - dir * 1.5 - side * 3.3]), Color(1, 0.78, 0.28, 0.98))
+        draw_arc(p2 - dir * 7.0, 2.6, 0.0, TAU, 16, Color(0.95, 0.92, 0.82, 0.95), 1.6, true)
+        draw_circle(tip, 1.6, Color(1, 1, 1, 0.95))
+
 var info_panel:PanelContainer
 var title_label:Label
 var objective_label:Label
@@ -118,6 +169,9 @@ func _build_ui() -> void:
     joy_view = JoystickView.new()
     joy_view.radius = JOY_RADIUS
     root.add_child(joy_view)
+    minimap_view = MinimapView.new()
+    minimap_view.name = "Minimap"
+    root.add_child(minimap_view)
     info_panel = PanelContainer.new()
     info_panel.add_theme_stylebox_override("panel", _panel_style(0.8))
     info_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -214,6 +268,9 @@ func _layout() -> void:
     if info_panel:
         info_panel.reset_size()
         info_panel.position = Vector2(20.0, 16.0)
+    if minimap_view:
+        minimap_view.position = Vector2(20.0, info_panel.position.y + info_panel.size.y + 12.0) if info_panel != null else Vector2(20.0, 16.0)
+        minimap_view.size = Vector2(168.0, 168.0)
     if quality_button and reset_button:
         var top_right:Control = quality_button.get_parent()
         top_right.reset_size()
@@ -228,6 +285,32 @@ func _layout() -> void:
     if toast_panel:
         toast_panel.reset_size()
         toast_panel.position = Vector2((sz.x - toast_panel.size.x) * 0.5, sz.y * 0.7)
+func update_minimap(player_blender:Vector2, yaw_rad:float, markers:Array =[]) -> void:
+    if minimap_view == null:
+        return
+    minimap_view.set_markers(markers)
+    minimap_view.set_player(player_blender, yaw_rad)
+func set_minimap_enabled(enabled:bool) -> void:
+    if minimap_view != null:
+        minimap_view.visible = enabled
+func set_minimap_markers(markers:Array) -> void:
+    if minimap_view != null:
+        minimap_view.set_markers(markers)
+func update_minimap_blender(pos:Vector2, yaw_rad:float, markers:Array =[]) -> void:
+    update_minimap(pos, yaw_rad, markers)
+func set_minimap_bounds(mn:Vector2, mx:Vector2) -> void:
+    if minimap_view != null:
+        minimap_view.world_min = mn
+        minimap_view.world_max = mx
+        minimap_view.queue_redraw()
+func get_minimap_center() -> Vector2:
+    if minimap_view == null:
+        return Vector2(-2000.0, -2000.0)
+    return minimap_view.position + minimap_view.size * 0.5
+func get_minimap_radius() -> float:
+    return 84.0
+func get_minimap_lower_y() -> float:
+    return get_minimap_center().y + get_minimap_radius()
 func set_quality_index(index:int) -> void:
     quality_index = clampi(index, 0, QUALITY_NAMES.size() - 1)
     if quality_button:

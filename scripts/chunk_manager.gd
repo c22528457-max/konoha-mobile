@@ -33,9 +33,6 @@ var _timer:= 0.0
 var _last_center:= Vector2i(99999, 99999)
 var _visible_cells:Dictionary ={}
 var _render_budget:= 0
-var loose_cleanup:Dictionary ={}
-var _cleanup_cache:Dictionary ={}
-var _cleanup_failed:Dictionary ={}
 var total_requests_started:= 0
 var total_chunks_instantiated:= 0
 func _ready() -> void:
@@ -52,7 +49,6 @@ func setup(p_manifest:Dictionary, p_colliders, mat:Material) -> void:
     colliders = _normalize_colliders(p_colliders)
     paper_material = mat
     cell_size = float(manifest.get("cell_size", 48.0))
-    _load_loose_cleanup()
     chunks.clear()
     for c in manifest.get("chunks", []):
         var cell:= Vector2i(int(c.cx), int(c.cy))
@@ -263,7 +259,6 @@ func _activate_cell(cell:Vector2i, lod:int) -> void:
     node.name = "Chunk_%d_%d%s" %[cell.x, cell.y, "_L1" if lod == 1 else ""]
     world_root.add_child(node)
     _apply_material(node)
-    _apply_loose_cleanup(node, cell, lod)
     _add_cell_colliders(cell)
     active_nodes[cell] = node
     active_lod[cell] = lod
@@ -311,118 +306,6 @@ func _add_base_colliders() -> void:
     cs.shape = _make_wall_shape(walls)
     body.add_child(cs)
     base_collider = body
-func _load_loose_cleanup() -> void:
-    loose_cleanup.clear()
-    _cleanup_cache.clear()
-    _cleanup_failed.clear()
-    var path:= "res://assets/loose_cleanup.json"
-    if not FileAccess.file_exists(path):
-        return
-    var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
-    if not(parsed is Dictionary):
-        return
-    var entries = parsed.get("cells", [])
-    if not(entries is Array):
-        return
-    for e in entries:
-        if not(e is Dictionary):
-            continue
-        var lod:= int(e.get("lod", 0))
-        var key:= "%d,%d,%d" %[int(e.get("cx", 0)), int(e.get("cy", 0)), lod]
-        var raw_remove = e.get("remove", [])
-        if not(raw_remove is Array):
-            continue
-        var remove:= PackedInt32Array()
-        remove.resize(raw_remove.size())
-        for i in range(raw_remove.size()):
-            remove[i] = int(raw_remove[i])
-        remove.sort()
-        loose_cleanup[key] ={
-            "vertex_count": int(e.get("vertex_count", 0)),
-            "index_count": int(e.get("index_count", 0)),
-            "index_probe": e.get("index_probe", []),
-            "remove": remove
-        }
-func _apply_loose_cleanup(root:Node, cell:Vector2i, lod:int) -> void:
-    var key:= "%d,%d,%d" %[cell.x, cell.y, lod]
-    if not loose_cleanup.has(key):
-        return
-    var stack:Array[Node] =[root]
-    while not stack.is_empty():
-        var n:Node = stack.pop_back()
-        for ch in n.get_children():
-            stack.append(ch)
-        if not(n is MeshInstance3D):
-            continue
-        var mi:= n as MeshInstance3D
-        if not(mi.mesh is ArrayMesh):
-            continue
-        var cleaned = _cleaned_mesh(mi.mesh as ArrayMesh, loose_cleanup[key], key)
-        if cleaned != null:
-            mi.mesh = cleaned
-func _cleaned_mesh(mesh:ArrayMesh, entry:Dictionary, key:String) -> Mesh:
-    if _cleanup_cache.has(key):
-        return _cleanup_cache[key]
-    if _cleanup_failed.has(key):
-        return null
-    if mesh.get_surface_count() != 1:
-        _cleanup_failed[key] = true
-        return null
-    var arrays:= mesh.surface_get_arrays(0)
-    var src = arrays[Mesh.ARRAY_INDEX]
-    if not(src is PackedInt32Array):
-        _cleanup_failed[key] = true
-        return null
-    var src_idx:= src as PackedInt32Array
-    var vertices = arrays[Mesh.ARRAY_VERTEX]
-    if not(vertices is PackedVector3Array):
-        _cleanup_failed[key] = true
-        return null
-    var remove:PackedInt32Array = entry.get("remove", PackedInt32Array())
-    var tri_count:= int(src.size() / 3)
-    if src.size() != int(entry.get("index_count", 0)) or vertices.size() != int(entry.get("vertex_count", 0)):
-        push_warning("ChunkManager:loose_cleanup 网格数量不匹配，跳过 " + key)
-        _cleanup_failed[key] = true
-        return null
-    if not remove.is_empty() and int(remove[remove.size() - 1]) >= tri_count:
-        _cleanup_failed[key] = true
-        return null
-    var probe = entry.get("index_probe", [])
-    if not(probe is Array):
-        _cleanup_failed[key] = true
-        return null
-    for sample in probe:
-        if not(sample is Array) or sample.size() < 2:
-            _cleanup_failed[key] = true
-            return null
-        var probe_pos:= int(sample[0])
-        if probe_pos < 0 or probe_pos >= src_idx.size() or int(src_idx[probe_pos]) != int(sample[1]):
-            _cleanup_failed[key] = true
-            return null
-    var kept:= PackedInt32Array()
-    var cursor:= 0
-    var ri:= 0
-    while ri < remove.size():
-        var rstart:= int(remove[ri])
-        var rend:= rstart
-        while ri + 1 < remove.size() and int(remove[ri + 1]) == rend + 1:
-            ri += 1
-            rend += 1
-        var start:= rstart * 3
-        if start > cursor:
-            kept.append_array(src_idx.slice(cursor, start))
-        cursor = (rend + 1) * 3
-        ri += 1
-    if cursor < src_idx.size():
-        kept.append_array(src_idx.slice(cursor))
-    arrays[Mesh.ARRAY_INDEX] = kept
-    var cleaned:= ArrayMesh.new()
-    cleaned.add_surface_from_arrays(mesh.surface_get_primitive_type(0), arrays)
-    var mat:= mesh.surface_get_material(0)
-    if mat != null:
-        cleaned.surface_set_material(0, mat)
-    _cleanup_cache[key] = cleaned
-    return cleaned
 func _add_cell_colliders(cell:Vector2i) -> void:
     if collider_bodies.has(cell) or tree_bodies.has(cell):
         return
@@ -540,7 +423,6 @@ func _update_cells(force_sync:= false) -> void:
                 if path != "":
                     resource_cache.erase(path)
                     failed.erase(path)
-                    _cleanup_cache.erase("%d,%d,%d" %[cell.x, cell.y, lod])
     for cell in collider_bodies.keys():
         if not _inside_load_ring(cell, center) or not chunks.has(cell):
             _remove_cell_colliders(cell)

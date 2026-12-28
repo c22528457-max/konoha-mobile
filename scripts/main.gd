@@ -164,6 +164,8 @@ func start_game(automatic:= false) -> void:
     if start_screen != null:
         start_screen.dismiss()
     if hud != null:
+        hud.set_minimap_enabled(true)
+    if hud != null:
         hud.visible = true
         hud.hide_loading()
     if player != null:
@@ -284,6 +286,10 @@ func _load_assets_and_world() -> void:
     else:
         config ={}
     landmarks = config.get("landmarks", [])
+    if hud != null:
+        hud.set_minimap_bounds(bounds_min_b - Vector2(20.0, 20.0), bounds_max_b + Vector2(20.0, 20.0))
+        hud.set_minimap_markers(landmarks)
+        hud.set_minimap_enabled(false)
     for lm in landmarks:
         discovered[str(lm.name)] = false
     discovered_count = 0
@@ -534,6 +540,8 @@ func _process(delta:float) -> void:
     var sprinting:bool =(hud != null and hud.sprint_on) or Input.is_key_pressed(KEY_SHIFT)
     player.set_move_input(world_dir, sprinting)
     _clamp_player_to_bounds()
+    if hud != null and player != null:
+        hud.update_minimap(Vector2(player.global_position.x, - player.global_position.z), camera_rig.yaw, landmarks)
     _update_discovery(true)
     _stats_timer -= delta
     if _stats_timer <= 0.0:
