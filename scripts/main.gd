@@ -58,6 +58,7 @@ var fps_limit:= 60
 var game_started:= false
 var _ui_modal_open:= false
 var _cli_max_fps_present:= false
+var _resolution_locked:= false
 var _adaptive_enabled:= true
 var _adaptive_grace:= 4.0
 var _adaptive_timer:= 0.0
@@ -81,8 +82,6 @@ func _ready() -> void:
     automation_input_guard = capture_mode or _args.has("bench")
     _adaptive_enabled = not automation_input_guard
     _cli_max_fps_present = false
-    if Engine.max_fps > 0:
-        _cli_max_fps_present = true
     for raw_arg in OS.get_cmdline_args():
         var sarg:= str(raw_arg)
         if sarg == "--max-fps" or sarg.begins_with("--max-fps="):
@@ -183,21 +182,32 @@ func _open_settings() -> void:
     settings_panel.open_panel()
 func _on_settings_opened() -> void:
     _ui_modal_open = true
-    if player != null and game_started:
-        player.set_move_input(Vector3.ZERO, false)
+    _cancel_touch_controls()
 func _on_settings_closed() -> void:
     _ui_modal_open = false
+    _cancel_touch_controls()
+func _cancel_touch_controls() -> void:
+    # 设置面板会吞掉后续触摸事件，必须主动清掉摇杆/触摸状态，否则关闭设置后会继续移动。
+    joy_touch = -1
+    joy_vec = Vector2.ZERO
+    cam_touches.clear()
+    pinch_start_dist = 0.0
+    mouse_buttons_down.clear()
+    if hud != null:
+        hud.hide_joystick()
+    if player != null:
+        player.set_move_input(Vector3.ZERO, false)
 func _on_fps_selected(value:int) -> void:
     if automation_input_guard:
         return
-    fps_limit = clampi(value, 30, 240)
+    fps_limit = clampi(value, 0, 240)
     apply_fps_limit(fps_limit)
     settings_panel.set_values(fps_limit, target_render_scale)
     _save_settings()
 func _on_resolution_selected(value:float) -> void:
     if automation_input_guard:
         return
-    set_render_target(value)
+    set_render_target(value, true, true)
     settings_panel.set_values(fps_limit, target_render_scale)
     _save_settings()
 func apply_fps_limit(value:int) -> void:
@@ -206,7 +216,7 @@ func apply_fps_limit(value:int) -> void:
     Engine.max_fps = maxi(0, value)
     fps_limit = maxi(0, value)
 func _read_saved_settings() -> Dictionary:
-    var out:={"fps_limit":60, "render_scale":-1.0, "quality_index":-1 }
+    var out:={"fps_limit":60, "render_scale":-1.0, "render_manual":false, "quality_index":-1 }
     if automation_input_guard:
         return out
     var cf:= ConfigFile.new()
@@ -218,6 +228,7 @@ func _read_saved_settings() -> Dictionary:
     var rs:= float(cf.get_value("performance", "render_scale", -1.0))
     if rs >= 0.5 and rs <= 2.0:
         out.render_scale = rs
+        out.render_manual = bool(cf.get_value("performance", "render_manual", true))
     var q:= int(cf.get_value("performance", "quality_index", -1))
     if q >= 0 and q <= 2:
         out.quality_index = q
@@ -228,6 +239,7 @@ func _save_settings() -> void:
     var cf:= ConfigFile.new()
     cf.set_value("performance", "fps_limit", fps_limit)
     cf.set_value("performance", "render_scale", target_render_scale)
+    cf.set_value("performance", "render_manual", _resolution_locked)
     cf.set_value("performance", "quality_index", quality_index)
     cf.save("user://settings.cfg")
 func _setup_environment() -> void:
@@ -300,7 +312,7 @@ func _load_assets_and_world() -> void:
             qidx = 2
     apply_quality(qidx)
     if not _args.has("quality") and not automation_input_guard and float(saved.get("render_scale", -1.0)) > 0.0:
-        set_render_target(float(saved["render_scale"]))
+        set_render_target(float(saved["render_scale"]), true, bool(saved.get("render_manual", true)))
     fps_limit = int(saved.get("fps_limit", 60))
     if automation_input_guard:
         fps_limit = 60 if capture_mode else 0
@@ -368,7 +380,7 @@ func apply_quality(index:int) -> void:
     quality_index = clampi(index, 0, QUALITY_NAMES.size() - 1)
     if hud != null:
         hud.set_quality_index(quality_index)
-    set_render_target(float(QUALITY_SCALES[quality_index]))
+    set_render_target(float(QUALITY_SCALES[quality_index]), true, false)
     if chunk_manager != null:
         chunk_manager.set_lod_policy(_lod_policy_for_quality(quality_index))
 func _reset_adaptive_state() -> void:
@@ -377,9 +389,10 @@ func _reset_adaptive_state() -> void:
     _adaptive_frames = 0
     _adaptive_slow_windows = 0
     _adaptive_fast_windows = 0
-func set_render_target(scale:float, update_panel:= true) -> void:
+func set_render_target(scale:float, update_panel:= true, manual:= false) -> void:
     target_render_scale = clampf(scale, 0.5, 2.0)
     effective_render_scale = target_render_scale
+    _resolution_locked = manual
     _reset_adaptive_state()
     var vp:= get_viewport()
     if vp != null:
@@ -544,13 +557,21 @@ func _update_stats() -> void:
     var base_scale:float = target_render_scale
     var adaptive_tag:= "" if absf(effective_render_scale - base_scale) < 0.005 else "·自适应"
     var fps_tag:= "不限" if fps_limit <= 0 else str(fps_limit)
-    var text:= "FPS %d · 帧率上限 %s · 街区 %d(LOD1:%d) · 场景 %.1f 万面\n实际绘制 %.1f 万面 · 调用 %d · 画质：%s（%.0f%%%s）" %[
-        Engine.get_frames_per_second(), fps_tag,
-        chunk_manager.get_active_cell_count(), lod1_count, tris / 10000.0,
-        drawn / 10000.0, calls, QUALITY_NAMES[quality_index], effective_render_scale * 100.0, adaptive_tag]
+    var refresh:= DisplayServer.screen_get_refresh_rate()
+    var refresh_tag:= (" · 屏幕 %dHz" % int(round(refresh))) if refresh > 0.0 else ""
+    var budget_tag:= ""
+    var budget:= int(chunk_manager.get_render_budget())
+    if budget > 0:
+        budget_tag = "（上限 %.1f 万）" %[budget / 10000.0]
+    var render_size:= _hud_viewport_size() * effective_render_scale
+    var text:= "FPS %d · 帧率上限 %s%s · 街区 %d(LOD1:%d) · 场景 %.1f 万面%s\n实际绘制 %.1f 万面 · 调用 %d · 3D %.0f×%.0f · 画质：%s（%.0f%%%s）" %[
+        Engine.get_frames_per_second(), fps_tag, refresh_tag,
+        chunk_manager.get_active_cell_count(), lod1_count, tris / 10000.0, budget_tag,
+        drawn / 10000.0, calls, render_size.x, render_size.y,
+        QUALITY_NAMES[quality_index], effective_render_scale * 100.0, adaptive_tag]
     hud.update_stats(text)
 func _update_adaptive_resolution(delta:float) -> void:
-    if not _adaptive_enabled or not startup_done or chunk_manager == null:
+    if not _adaptive_enabled or _resolution_locked or not startup_done or chunk_manager == null:
         return
     if _adaptive_grace > 0.0:
         _adaptive_grace -= delta

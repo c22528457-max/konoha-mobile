@@ -3,7 +3,7 @@ signal fps_selected(value:int)
 signal resolution_selected(value:float)
 signal opened
 signal closed
-const FPS_OPTIONS:=[30, 45, 60, 90, 120, 144]
+const FPS_OPTIONS:=[30, 45, 60, 90, 120, 144, 0]
 const RES_OPTIONS:=[0.5, 0.6, 0.75, 0.8, 0.9, 1.0, 1.2, 1.5, 2.0]
 var root:Control
 var panel:PanelContainer
@@ -14,6 +14,8 @@ var _fps_buttons:Dictionary ={}
 var _res_buttons:Dictionary ={}
 var current_fps:= 60
 var current_resolution:= 0.8
+var _fps_info_label:Label
+var _res_info_label:Label
 func _ready() -> void:
     layer = 40
     visible = false
@@ -99,13 +101,16 @@ func _build_ui() -> void:
     title_row.add_child(badge)
     vb.add_child(_label("帧率上限", 23, Color("#f2f6fb")))
     vb.add_child(_label("限制最高帧率，降低发热、耗电与掉帧。屏幕刷新率低于所选值时，实际帧率不会超过屏幕刷新率。", 14, Color("#a9bad0")))
+    _fps_info_label = _label("", 13, Color("#8fa3bd"))
+    _fps_info_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    vb.add_child(_fps_info_label)
     var fps_flow:= HFlowContainer.new()
     fps_flow.add_theme_constant_override("h_separation", 8)
     fps_flow.add_theme_constant_override("v_separation", 8)
     vb.add_child(fps_flow)
     for fps in FPS_OPTIONS:
         var b:= Button.new()
-        b.text = str(fps)
+        b.text = "不限" if int(fps) == 0 else str(fps)
         _style_choice(b)
         b.pressed.connect(func():_select_fps(int(fps)))
         fps_flow.add_child(b)
@@ -114,7 +119,10 @@ func _build_ui() -> void:
     spacer.custom_minimum_size = Vector2(0, 6)
     vb.add_child(spacer)
     vb.add_child(_label("3D 渲染分辨率", 23, Color("#f2f6fb")))
-    vb.add_child(_label("格式为“逻辑视口 × 比例”。最高 200% 超采样适合顶配手机；低帧率时仍会自动降低渲染比例保护流畅度。", 14, Color("#a9bad0")))
+    vb.add_child(_label("格式为“逻辑视口 × 比例”。手动选定后会固定 3D 渲染比例，不再被自动降分辨率覆盖；切回画质按钮会恢复该档默认值。", 14, Color("#a9bad0")))
+    _res_info_label = _label("", 13, Color("#8fa3bd"))
+    _res_info_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    vb.add_child(_res_info_label)
     var res_flow:= HFlowContainer.new()
     res_flow.add_theme_constant_override("h_separation", 8)
     res_flow.add_theme_constant_override("v_separation", 8)
@@ -161,6 +169,17 @@ func set_values(fps:int, resolution:float) -> void:
         (_fps_buttons[k] as Button).set_pressed_no_signal(int(k) == fps)
     for k in _res_buttons.keys():
         (_res_buttons[k] as Button).set_pressed_no_signal(absf(float(k) - resolution) < 0.001)
+    if _fps_info_label != null:
+        var refresh:= DisplayServer.screen_get_refresh_rate()
+        if refresh > 0.0:
+            _fps_info_label.text = "当前屏幕刷新率：%d Hz。实际帧率不会超过屏幕刷新率；「不限」会尽量跑满。" %[int(round(refresh))]
+        else:
+            _fps_info_label.text = "未读取到屏幕刷新率；实际帧率以设备为准。"
+    if _res_info_label != null:
+        var vp_size:= get_viewport().get_visible_rect().size
+        var rw:= int(round(vp_size.x * resolution))
+        var rh:= int(round(vp_size.y * resolution))
+        _res_info_label.text = "当前 3D 渲染：%d × %d（逻辑视口 %d × %d）" %[rw, rh, int(round(vp_size.x)), int(round(vp_size.y))]
 func _select_fps(fps:int) -> void:
     current_fps = fps
     set_values(current_fps, current_resolution)
