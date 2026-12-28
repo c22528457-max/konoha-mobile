@@ -329,7 +329,13 @@ func _load_loose_cleanup() -> void:
             continue
         var lod:= int(e.get("lod", 0))
         var key:= "%d,%d,%d" %[int(e.get("cx", 0)), int(e.get("cy", 0)), lod]
-        var remove:= PackedInt32Array(e.get("remove", []))
+        var raw_remove = e.get("remove", [])
+        if not(raw_remove is Array):
+            continue
+        var remove:= PackedInt32Array()
+        remove.resize(raw_remove.size())
+        for i in range(raw_remove.size()):
+            remove[i] = int(raw_remove[i])
         remove.sort()
         loose_cleanup[key] ={
             "vertex_count": int(e.get("vertex_count", 0)),

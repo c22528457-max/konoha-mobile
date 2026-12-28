@@ -197,6 +197,9 @@ func _cancel_touch_controls() -> void:
         hud.hide_joystick()
     if player != null:
         player.set_move_input(Vector3.ZERO, false)
+func _notification(what:int) -> void:
+    if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+        _cancel_touch_controls()
 func _on_fps_selected(value:int) -> void:
     if automation_input_guard:
         return
