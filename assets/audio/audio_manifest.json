@@ -1,0 +1,95 @@
+{
+  "schema": "konoha.audio/1",
+  "bgm": {
+    "file": "bgm_village_theme.wav",
+    "seconds": 24.0,
+    "sample_rate": 32000,
+    "channels": 2,
+    "loop": true,
+    "seam_abs_difference": 0.00458,
+    "title": "木叶晨风（原创占位曲）",
+    "note": "原创合成占位曲；未使用任何未经授权的《青鸟》录音或旋律。"
+  },
+  "bgm_preferred_drop_in": {
+    "files": [
+      "bgm_qingniao_low.ogg",
+      "bgm_qingniao_low.mp3",
+      "bgm_qingniao_low.wav"
+    ],
+    "location": "godot/assets/audio/",
+    "note": "运行时优先播放该文件；当前机器未找到《青鸟降调版》音频文件，因此没有伪造该曲。"
+  },
+  "footsteps": {
+    "stone": [
+      {
+        "file": "step_stone_01.wav",
+        "seconds": 0.17,
+        "duration": 0.17
+      },
+      {
+        "file": "step_stone_02.wav",
+        "seconds": 0.17,
+        "duration": 0.17
+      },
+      {
+        "file": "step_stone_03.wav",
+        "seconds": 0.17,
+        "duration": 0.17
+      },
+      {
+        "file": "step_stone_04.wav",
+        "seconds": 0.17,
+        "duration": 0.17
+      }
+    ],
+    "gravel": [
+      {
+        "file": "step_gravel_01.wav",
+        "seconds": 0.29,
+        "duration": 0.29
+      },
+      {
+        "file": "step_gravel_02.wav",
+        "seconds": 0.29,
+        "duration": 0.29
+      },
+      {
+        "file": "step_gravel_03.wav",
+        "seconds": 0.29,
+        "duration": 0.29
+      },
+      {
+        "file": "step_gravel_04.wav",
+        "seconds": 0.29,
+        "duration": 0.29
+      }
+    ],
+    "grass": [
+      {
+        "file": "step_grass_01.wav",
+        "seconds": 0.24,
+        "duration": 0.24
+      },
+      {
+        "file": "step_grass_02.wav",
+        "seconds": 0.24,
+        "duration": 0.24
+      },
+      {
+        "file": "step_grass_03.wav",
+        "seconds": 0.24,
+        "duration": 0.24
+      },
+      {
+        "file": "step_grass_04.wav",
+        "seconds": 0.24,
+        "duration": 0.24
+      }
+    ]
+  },
+  "surface_codes": {
+    "stone": 0,
+    "gravel": 1,
+    "grass": 2
+  }
+}

@@ -4,9 +4,9 @@
  "coordinate_note": "center_godot uses Godot axes (x, y, z) derived from Blender (x, y, z) -> Godot (x, z, -y)",
  "base": {
   "file": "base.glb",
-  "tris": 308794,
-  "verts": 436304,
-  "bytes": 20553288,
+  "tris": 455170,
+  "verts": 650285,
+  "bytes": 29245024,
   "center_blender": [
    0,
    0,
@@ -509,7 +509,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -665,7 +665,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -821,7 +821,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.0,
+    0.01,
     0.0
    ]
   },
@@ -1029,7 +1029,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -1107,7 +1107,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -1185,7 +1185,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.0,
+    0.01,
     0.0
    ]
   },
@@ -1237,7 +1237,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -1523,7 +1523,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.0,
+    0.01,
     0.0
    ]
   },
@@ -1783,7 +1783,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -1965,7 +1965,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -2069,7 +2069,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.02,
+    0.03,
     0.0
    ]
   },
@@ -2285,9 +2285,9 @@
    "cx": -6,
    "cy": -7,
    "file": "chunks/chunk_-6_-7.glb",
-   "tris": 5660,
-   "verts": 4061,
-   "bytes": 600052,
+   "tris": 5728,
+   "verts": 4128,
+   "bytes": 607900,
    "center_blender": [
     -264.0,
     -312.0
@@ -2299,7 +2299,7 @@
    ],
    "objects_local": 1,
    "objects_foliage": 26,
-   "tris_estimate": 5660,
+   "tris_estimate": 5728,
    "stage_seconds": [
     0.04,
     0.0,
@@ -2311,9 +2311,9 @@
    "cx": -6,
    "cy": -6,
    "file": "chunks/chunk_-6_-6.glb",
-   "tris": 7971,
-   "verts": 6943,
-   "bytes": 809712,
+   "tris": 8193,
+   "verts": 7298,
+   "bytes": 830720,
    "center_blender": [
     -264.0,
     -264.0
@@ -2325,7 +2325,7 @@
    ],
    "objects_local": 4,
    "objects_foliage": 27,
-   "tris_estimate": 7971,
+   "tris_estimate": 8193,
    "stage_seconds": [
     0.15,
     0.0,
@@ -2337,9 +2337,9 @@
    "cx": -6,
    "cy": -5,
    "file": "chunks/chunk_-6_-5.glb",
-   "tris": 7670,
-   "verts": 5742,
-   "bytes": 814252,
+   "tris": 7814,
+   "verts": 5884,
+   "bytes": 833748,
    "center_blender": [
     -264.0,
     -216.0
@@ -2351,7 +2351,7 @@
    ],
    "objects_local": 3,
    "objects_foliage": 26,
-   "tris_estimate": 7670,
+   "tris_estimate": 7814,
    "stage_seconds": [
     0.1,
     0.0,
@@ -2363,9 +2363,9 @@
    "cx": -6,
    "cy": -4,
    "file": "chunks/chunk_-6_-4.glb",
-   "tris": 5964,
-   "verts": 4964,
-   "bytes": 612372,
+   "tris": 6097,
+   "verts": 5193,
+   "bytes": 624416,
    "center_blender": [
     -264.0,
     -168.0
@@ -2377,7 +2377,7 @@
    ],
    "objects_local": 3,
    "objects_foliage": 21,
-   "tris_estimate": 5964,
+   "tris_estimate": 6097,
    "stage_seconds": [
     0.1,
     0.0,
@@ -2389,9 +2389,9 @@
    "cx": -6,
    "cy": -3,
    "file": "chunks/chunk_-6_-3.glb",
-   "tris": 5944,
-   "verts": 4194,
-   "bytes": 634648,
+   "tris": 6044,
+   "verts": 4325,
+   "bytes": 644424,
    "center_blender": [
     -264.0,
     -120.0
@@ -2403,7 +2403,7 @@
    ],
    "objects_local": 2,
    "objects_foliage": 23,
-   "tris_estimate": 5944,
+   "tris_estimate": 6044,
    "stage_seconds": [
     0.07,
     0.0,
@@ -2615,7 +2615,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -2692,7 +2692,7 @@
    "tris_estimate": 8606,
    "stage_seconds": [
     0.0,
-    0.0,
+    0.01,
     0.03,
     0.0
    ]
@@ -2701,9 +2701,9 @@
    "cx": -5,
    "cy": -8,
    "file": "chunks/chunk_-5_-8.glb",
-   "tris": 7407,
-   "verts": 6301,
-   "bytes": 737152,
+   "tris": 7620,
+   "verts": 6550,
+   "bytes": 755260,
    "center_blender": [
     -216.0,
     -360.0
@@ -2715,11 +2715,11 @@
    ],
    "objects_local": 3,
    "objects_foliage": 25,
-   "tris_estimate": 7407,
+   "tris_estimate": 7620,
    "stage_seconds": [
-    0.15,
+    0.23,
     0.0,
-    0.02,
+    0.03,
     0.0
    ]
   },
@@ -2727,9 +2727,9 @@
    "cx": -5,
    "cy": -7,
    "file": "chunks/chunk_-5_-7.glb",
-   "tris": 66395,
-   "verts": 96833,
-   "bytes": 4122684,
+   "tris": 66457,
+   "verts": 96864,
+   "bytes": 4127484,
    "center_blender": [
     -216.0,
     -312.0
@@ -2741,26 +2741,26 @@
    ],
    "objects_local": 3,
    "objects_foliage": 9,
-   "tris_estimate": 66395,
+   "tris_estimate": 66457,
    "stage_seconds": [
-    7.85,
-    0.06,
+    8.06,
+    0.01,
     0.22,
     0.0
    ],
    "lod1_file": "chunks/chunk_-5_-7_lod1.glb",
    "lod1_tris": 63086,
    "lod1_bytes": 3788684,
-   "lod1_ratio": 0.9502,
-   "lod1_source_tris": 66395
+   "lod1_ratio": 0.9493,
+   "lod1_source_tris": 66457
   },
   {
    "cx": -5,
    "cy": -6,
    "file": "chunks/chunk_-5_-6.glb",
-   "tris": 25881,
-   "verts": 23166,
-   "bytes": 2654464,
+   "tris": 26408,
+   "verts": 23937,
+   "bytes": 2712580,
    "center_blender": [
     -216.0,
     -264.0
@@ -2772,26 +2772,26 @@
    ],
    "objects_local": 8,
    "objects_foliage": 429,
-   "tris_estimate": 25881,
+   "tris_estimate": 26408,
    "stage_seconds": [
-    1.45,
-    0.02,
+    1.4,
+    0.01,
     0.08,
     0.0
    ],
    "lod1_file": "chunks/chunk_-5_-6_lod1.glb",
-   "lod1_tris": 11646,
-   "lod1_bytes": 850516,
+   "lod1_tris": 11883,
+   "lod1_bytes": 875860,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 25881
+   "lod1_source_tris": 26408
   },
   {
    "cx": -5,
    "cy": -5,
    "file": "chunks/chunk_-5_-5.glb",
-   "tris": 19192,
-   "verts": 15424,
-   "bytes": 1939580,
+   "tris": 19732,
+   "verts": 16214,
+   "bytes": 1988000,
    "center_blender": [
     -216.0,
     -216.0
@@ -2803,26 +2803,26 @@
    ],
    "objects_local": 5,
    "objects_foliage": 383,
-   "tris_estimate": 19192,
+   "tris_estimate": 19732,
    "stage_seconds": [
-    0.75,
+    0.72,
     0.01,
     0.06,
     0.0
    ],
    "lod1_file": "chunks/chunk_-5_-5_lod1.glb",
-   "lod1_tris": 8636,
-   "lod1_bytes": 745464,
-   "lod1_ratio": 0.45,
-   "lod1_source_tris": 19192
+   "lod1_tris": 8878,
+   "lod1_bytes": 768500,
+   "lod1_ratio": 0.4499,
+   "lod1_source_tris": 19732
   },
   {
    "cx": -5,
    "cy": -4,
    "file": "chunks/chunk_-5_-4.glb",
-   "tris": 5610,
-   "verts": 6038,
-   "bytes": 525384,
+   "tris": 5971,
+   "verts": 6535,
+   "bytes": 562940,
    "center_blender": [
     -216.0,
     -168.0
@@ -2834,9 +2834,9 @@
    ],
    "objects_local": 7,
    "objects_foliage": 11,
-   "tris_estimate": 5610,
+   "tris_estimate": 5971,
    "stage_seconds": [
-    0.29,
+    0.28,
     0.0,
     0.02,
     0.0
@@ -2862,9 +2862,9 @@
    "objects_foliage": 2,
    "tris_estimate": 80492,
    "stage_seconds": [
-    4.37,
-    0.06,
-    0.29,
+    4.26,
+    0.01,
+    0.28,
     0.0
    ],
    "lod1_file": "chunks/chunk_-5_-3_lod1.glb",
@@ -2877,9 +2877,9 @@
    "cx": -5,
    "cy": -2,
    "file": "chunks/chunk_-5_-2.glb",
-   "tris": 5111,
-   "verts": 4093,
-   "bytes": 530072,
+   "tris": 5262,
+   "verts": 4283,
+   "bytes": 541584,
    "center_blender": [
     -216.0,
     -72.0
@@ -2891,7 +2891,7 @@
    ],
    "objects_local": 3,
    "objects_foliage": 24,
-   "tris_estimate": 5111,
+   "tris_estimate": 5262,
    "stage_seconds": [
     0.12,
     0.0,
@@ -2903,9 +2903,9 @@
    "cx": -5,
    "cy": -1,
    "file": "chunks/chunk_-5_-1.glb",
-   "tris": 20762,
-   "verts": 12714,
-   "bytes": 2313312,
+   "tris": 20832,
+   "verts": 12749,
+   "bytes": 2319036,
    "center_blender": [
     -216.0,
     -24.0
@@ -2917,18 +2917,18 @@
    ],
    "objects_local": 1,
    "objects_foliage": 565,
-   "tris_estimate": 20762,
+   "tris_estimate": 20832,
    "stage_seconds": [
     0.05,
     0.01,
-    0.08,
+    0.06,
     0.0
    ],
    "lod1_file": "chunks/chunk_-5_-1_lod1.glb",
-   "lod1_tris": 9341,
-   "lod1_bytes": 1026520,
+   "lod1_tris": 9373,
+   "lod1_bytes": 1030384,
    "lod1_ratio": 0.4499,
-   "lod1_source_tris": 20762
+   "lod1_source_tris": 20832
   },
   {
    "cx": -5,
@@ -2978,7 +2978,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.03,
+    0.02,
     0.0
    ]
   },
@@ -3030,7 +3030,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -3082,7 +3082,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -3142,9 +3142,9 @@
    "cx": -4,
    "cy": -9,
    "file": "chunks/chunk_-4_-9.glb",
-   "tris": 44014,
-   "verts": 40093,
-   "bytes": 4324780,
+   "tris": 44195,
+   "verts": 40230,
+   "bytes": 4342732,
    "center_blender": [
     -168.0,
     -408.0
@@ -3156,26 +3156,26 @@
    ],
    "objects_local": 4,
    "objects_foliage": 643,
-   "tris_estimate": 44014,
+   "tris_estimate": 44195,
    "stage_seconds": [
-    6.04,
-    0.03,
+    5.37,
+    0.02,
     0.14,
     0.0
    ],
    "lod1_file": "chunks/chunk_-4_-9_lod1.glb",
-   "lod1_tris": 19806,
-   "lod1_bytes": 1305936,
+   "lod1_tris": 19886,
+   "lod1_bytes": 1314796,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 44014
+   "lod1_source_tris": 44195
   },
   {
    "cx": -4,
    "cy": -8,
    "file": "chunks/chunk_-4_-8.glb",
-   "tris": 9686,
-   "verts": 10759,
-   "bytes": 886260,
+   "tris": 10251,
+   "verts": 11419,
+   "bytes": 933936,
    "center_blender": [
     -168.0,
     -360.0
@@ -3187,10 +3187,10 @@
    ],
    "objects_local": 10,
    "objects_foliage": 22,
-   "tris_estimate": 9686,
+   "tris_estimate": 10251,
    "stage_seconds": [
-    0.48,
-    0.01,
+    0.47,
+    0.0,
     0.03,
     0.0
    ]
@@ -3199,9 +3199,9 @@
    "cx": -4,
    "cy": -7,
    "file": "chunks/chunk_-4_-7.glb",
-   "tris": 7620,
-   "verts": 8466,
-   "bytes": 676812,
+   "tris": 8083,
+   "verts": 9049,
+   "bytes": 715928,
    "center_blender": [
     -168.0,
     -312.0
@@ -3213,9 +3213,9 @@
    ],
    "objects_local": 7,
    "objects_foliage": 15,
-   "tris_estimate": 7620,
+   "tris_estimate": 8083,
    "stage_seconds": [
-    0.37,
+    0.36,
     0.0,
     0.03,
     0.0
@@ -3225,9 +3225,9 @@
    "cx": -4,
    "cy": -6,
    "file": "chunks/chunk_-4_-6.glb",
-   "tris": 8395,
-   "verts": 7728,
-   "bytes": 822244,
+   "tris": 8693,
+   "verts": 8122,
+   "bytes": 850672,
    "center_blender": [
     -168.0,
     -264.0
@@ -3239,9 +3239,9 @@
    ],
    "objects_local": 5,
    "objects_foliage": 30,
-   "tris_estimate": 8395,
+   "tris_estimate": 8693,
    "stage_seconds": [
-    0.25,
+    0.24,
     0.0,
     0.03,
     0.0
@@ -3251,9 +3251,9 @@
    "cx": -4,
    "cy": -5,
    "file": "chunks/chunk_-4_-5.glb",
-   "tris": 29392,
-   "verts": 43857,
-   "bytes": 2273924,
+   "tris": 29983,
+   "verts": 44469,
+   "bytes": 2334428,
    "center_blender": [
     -168.0,
     -216.0
@@ -3265,26 +3265,26 @@
    ],
    "objects_local": 11,
    "objects_foliage": 19,
-   "tris_estimate": 29392,
+   "tris_estimate": 29983,
    "stage_seconds": [
-    2.61,
-    0.02,
+    2.54,
+    0.0,
     0.1,
     0.0
    ],
    "lod1_file": "chunks/chunk_-4_-5_lod1.glb",
    "lod1_tris": 16917,
    "lod1_bytes": 969224,
-   "lod1_ratio": 0.5756,
-   "lod1_source_tris": 29392
+   "lod1_ratio": 0.5642,
+   "lod1_source_tris": 29983
   },
   {
    "cx": -4,
    "cy": -4,
    "file": "chunks/chunk_-4_-4.glb",
-   "tris": 7236,
-   "verts": 8672,
-   "bytes": 631284,
+   "tris": 7762,
+   "verts": 9164,
+   "bytes": 681184,
    "center_blender": [
     -168.0,
     -168.0
@@ -3296,9 +3296,9 @@
    ],
    "objects_local": 9,
    "objects_foliage": 11,
-   "tris_estimate": 7236,
+   "tris_estimate": 7762,
    "stage_seconds": [
-    0.48,
+    0.46,
     0.0,
     0.03,
     0.0
@@ -3308,9 +3308,9 @@
    "cx": -4,
    "cy": -3,
    "file": "chunks/chunk_-4_-3.glb",
-   "tris": 12579,
-   "verts": 10718,
-   "bytes": 1292304,
+   "tris": 12960,
+   "verts": 11068,
+   "bytes": 1330740,
    "center_blender": [
     -168.0,
     -120.0
@@ -3322,10 +3322,10 @@
    ],
    "objects_local": 7,
    "objects_foliage": 208,
-   "tris_estimate": 12579,
+   "tris_estimate": 12960,
    "stage_seconds": [
-    0.36,
-    0.01,
+    0.35,
+    0.0,
     0.04,
     0.0
    ]
@@ -3334,9 +3334,9 @@
    "cx": -4,
    "cy": -2,
    "file": "chunks/chunk_-4_-2.glb",
-   "tris": 15082,
-   "verts": 20550,
-   "bytes": 1192400,
+   "tris": 15599,
+   "verts": 21072,
+   "bytes": 1243472,
    "center_blender": [
     -168.0,
     -72.0
@@ -3348,18 +3348,18 @@
    ],
    "objects_local": 11,
    "objects_foliage": 30,
-   "tris_estimate": 15082,
+   "tris_estimate": 15599,
    "stage_seconds": [
-    0.91,
-    0.01,
+    0.89,
+    0.0,
     0.05,
     0.0
    ],
    "lod1_file": "chunks/chunk_-4_-2_lod1.glb",
-   "lod1_tris": 6786,
-   "lod1_bytes": 407248,
-   "lod1_ratio": 0.4499,
-   "lod1_source_tris": 15082
+   "lod1_tris": 7019,
+   "lod1_bytes": 425600,
+   "lod1_ratio": 0.45,
+   "lod1_source_tris": 15599
   },
   {
    "cx": -4,
@@ -3492,7 +3492,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -3570,7 +3570,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -3578,9 +3578,9 @@
    "cx": -3,
    "cy": -10,
    "file": "chunks/chunk_-3_-10.glb",
-   "tris": 5590,
-   "verts": 4910,
-   "bytes": 557680,
+   "tris": 7000,
+   "verts": 6664,
+   "bytes": 697304,
    "center_blender": [
     -120.0,
     -456.0
@@ -3592,7 +3592,7 @@
    ],
    "objects_local": 3,
    "objects_foliage": 22,
-   "tris_estimate": 5590,
+   "tris_estimate": 7000,
    "stage_seconds": [
     0.17,
     0.0,
@@ -3604,9 +3604,9 @@
    "cx": -3,
    "cy": -9,
    "file": "chunks/chunk_-3_-9.glb",
-   "tris": 4931,
-   "verts": 7014,
-   "bytes": 389572,
+   "tris": 6901,
+   "verts": 9131,
+   "bytes": 577012,
    "center_blender": [
     -120.0,
     -408.0
@@ -3618,9 +3618,9 @@
    ],
    "objects_local": 7,
    "objects_foliage": 4,
-   "tris_estimate": 4931,
+   "tris_estimate": 6901,
    "stage_seconds": [
-    0.39,
+    0.4,
     0.0,
     0.02,
     0.0
@@ -3630,9 +3630,9 @@
    "cx": -3,
    "cy": -8,
    "file": "chunks/chunk_-3_-8.glb",
-   "tris": 6164,
-   "verts": 7779,
-   "bytes": 518228,
+   "tris": 6606,
+   "verts": 8241,
+   "bytes": 564680,
    "center_blender": [
     -120.0,
     -360.0
@@ -3644,11 +3644,11 @@
    ],
    "objects_local": 7,
    "objects_foliage": 10,
-   "tris_estimate": 6164,
+   "tris_estimate": 6606,
    "stage_seconds": [
-    0.45,
+    0.41,
     0.0,
-    0.03,
+    0.02,
     0.0
    ]
   },
@@ -3656,9 +3656,9 @@
    "cx": -3,
    "cy": -7,
    "file": "chunks/chunk_-3_-7.glb",
-   "tris": 6447,
-   "verts": 7155,
-   "bytes": 580400,
+   "tris": 6868,
+   "verts": 7528,
+   "bytes": 618816,
    "center_blender": [
     -120.0,
     -312.0
@@ -3670,11 +3670,11 @@
    ],
    "objects_local": 7,
    "objects_foliage": 12,
-   "tris_estimate": 6447,
+   "tris_estimate": 6868,
    "stage_seconds": [
-    0.52,
-    0.01,
-    0.03,
+    0.41,
+    0.0,
+    0.04,
     0.0
    ]
   },
@@ -3682,9 +3682,9 @@
    "cx": -3,
    "cy": -6,
    "file": "chunks/chunk_-3_-6.glb",
-   "tris": 11936,
-   "verts": 11818,
-   "bytes": 1151428,
+   "tris": 12549,
+   "verts": 12497,
+   "bytes": 1220196,
    "center_blender": [
     -120.0,
     -264.0
@@ -3696,11 +3696,11 @@
    ],
    "objects_local": 10,
    "objects_foliage": 104,
-   "tris_estimate": 11936,
+   "tris_estimate": 12549,
    "stage_seconds": [
-    0.74,
-    0.01,
-    0.06,
+    0.59,
+    0.0,
+    0.04,
     0.0
    ]
   },
@@ -3708,9 +3708,9 @@
    "cx": -3,
    "cy": -5,
    "file": "chunks/chunk_-3_-5.glb",
-   "tris": 7782,
-   "verts": 7931,
-   "bytes": 753976,
+   "tris": 8191,
+   "verts": 8458,
+   "bytes": 792728,
    "center_blender": [
     -120.0,
     -216.0
@@ -3722,9 +3722,9 @@
    ],
    "objects_local": 8,
    "objects_foliage": 20,
-   "tris_estimate": 7782,
+   "tris_estimate": 8191,
    "stage_seconds": [
-    0.51,
+    0.45,
     0.0,
     0.03,
     0.0
@@ -3734,9 +3734,9 @@
    "cx": -3,
    "cy": -4,
    "file": "chunks/chunk_-3_-4.glb",
-   "tris": 9915,
-   "verts": 11378,
-   "bytes": 867816,
+   "tris": 10535,
+   "verts": 12033,
+   "bytes": 925632,
    "center_blender": [
     -120.0,
     -168.0
@@ -3748,11 +3748,11 @@
    ],
    "objects_local": 11,
    "objects_foliage": 23,
-   "tris_estimate": 9915,
+   "tris_estimate": 10535,
    "stage_seconds": [
-    0.72,
-    0.01,
-    0.03,
+    0.65,
+    0.0,
+    0.04,
     0.0
    ]
   },
@@ -3760,9 +3760,9 @@
    "cx": -3,
    "cy": -3,
    "file": "chunks/chunk_-3_-3.glb",
-   "tris": 57634,
-   "verts": 43053,
-   "bytes": 6229008,
+   "tris": 58452,
+   "verts": 44162,
+   "bytes": 6315516,
    "center_blender": [
     -120.0,
     -120.0
@@ -3774,26 +3774,26 @@
    ],
    "objects_local": 11,
    "objects_foliage": 331,
-   "tris_estimate": 57634,
+   "tris_estimate": 58452,
    "stage_seconds": [
-    2.57,
-    0.03,
-    0.18,
+    2.4,
+    0.01,
+    0.17,
     0.0
    ],
    "lod1_file": "chunks/chunk_-3_-3_lod1.glb",
-   "lod1_tris": 25934,
-   "lod1_bytes": 2316672,
+   "lod1_tris": 26303,
+   "lod1_bytes": 2348936,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 57634
+   "lod1_source_tris": 58452
   },
   {
    "cx": -3,
    "cy": -2,
    "file": "chunks/chunk_-3_-2.glb",
-   "tris": 14338,
-   "verts": 10063,
-   "bytes": 1546720,
+   "tris": 14656,
+   "verts": 10276,
+   "bytes": 1576616,
    "center_blender": [
     -120.0,
     -72.0
@@ -3805,11 +3805,11 @@
    ],
    "objects_local": 7,
    "objects_foliage": 80,
-   "tris_estimate": 14338,
+   "tris_estimate": 14656,
    "stage_seconds": [
     0.41,
-    0.01,
-    0.04,
+    0.0,
+    0.05,
     0.0
    ]
   },
@@ -3817,9 +3817,9 @@
    "cx": -3,
    "cy": -1,
    "file": "chunks/chunk_-3_-1.glb",
-   "tris": 37396,
-   "verts": 25367,
-   "bytes": 4231392,
+   "tris": 37464,
+   "verts": 25416,
+   "bytes": 4236432,
    "center_blender": [
     -120.0,
     -24.0
@@ -3831,18 +3831,18 @@
    ],
    "objects_local": 2,
    "objects_foliage": 966,
-   "tris_estimate": 37396,
+   "tris_estimate": 37464,
    "stage_seconds": [
-    0.33,
+    0.3,
     0.02,
     0.11,
     0.0
    ],
    "lod1_file": "chunks/chunk_-3_-1_lod1.glb",
-   "lod1_tris": 16827,
-   "lod1_bytes": 1680144,
+   "lod1_tris": 16857,
+   "lod1_bytes": 1682420,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 37396
+   "lod1_source_tris": 37464
   },
   {
    "cx": -3,
@@ -4030,9 +4030,9 @@
    "cx": -2,
    "cy": -10,
    "file": "chunks/chunk_-2_-10.glb",
-   "tris": 7048,
-   "verts": 6795,
-   "bytes": 681912,
+   "tris": 9033,
+   "verts": 9574,
+   "bytes": 879652,
    "center_blender": [
     -72.0,
     -456.0
@@ -4044,7 +4044,7 @@
    ],
    "objects_local": 4,
    "objects_foliage": 20,
-   "tris_estimate": 7048,
+   "tris_estimate": 9033,
    "stage_seconds": [
     0.27,
     0.0,
@@ -4056,9 +4056,9 @@
    "cx": -2,
    "cy": -9,
    "file": "chunks/chunk_-2_-9.glb",
-   "tris": 6103,
-   "verts": 8207,
-   "bytes": 511880,
+   "tris": 7416,
+   "verts": 9904,
+   "bytes": 634040,
    "center_blender": [
     -72.0,
     -408.0
@@ -4070,11 +4070,11 @@
    ],
    "objects_local": 9,
    "objects_foliage": 8,
-   "tris_estimate": 6103,
+   "tris_estimate": 7416,
    "stage_seconds": [
-    0.59,
+    0.58,
     0.0,
-    0.02,
+    0.03,
     0.0
    ]
   },
@@ -4082,9 +4082,9 @@
    "cx": -2,
    "cy": -8,
    "file": "chunks/chunk_-2_-8.glb",
-   "tris": 9459,
-   "verts": 11959,
-   "bytes": 776820,
+   "tris": 10221,
+   "verts": 12794,
+   "bytes": 845628,
    "center_blender": [
     -72.0,
     -360.0
@@ -4096,11 +4096,11 @@
    ],
    "objects_local": 12,
    "objects_foliage": 11,
-   "tris_estimate": 9459,
+   "tris_estimate": 10221,
    "stage_seconds": [
     0.83,
-    0.01,
-    0.03,
+    0.0,
+    0.04,
     0.0
    ]
   },
@@ -4108,9 +4108,9 @@
    "cx": -2,
    "cy": -7,
    "file": "chunks/chunk_-2_-7.glb",
-   "tris": 4627,
-   "verts": 4880,
-   "bytes": 415224,
+   "tris": 4915,
+   "verts": 5152,
+   "bytes": 447836,
    "center_blender": [
     -72.0,
     -312.0
@@ -4122,7 +4122,7 @@
    ],
    "objects_local": 5,
    "objects_foliage": 10,
-   "tris_estimate": 4627,
+   "tris_estimate": 4915,
    "stage_seconds": [
     0.34,
     0.0,
@@ -4134,9 +4134,9 @@
    "cx": -2,
    "cy": -6,
    "file": "chunks/chunk_-2_-6.glb",
-   "tris": 15203,
-   "verts": 13049,
-   "bytes": 1545088,
+   "tris": 15739,
+   "verts": 13617,
+   "bytes": 1599856,
    "center_blender": [
     -72.0,
     -264.0
@@ -4148,26 +4148,26 @@
    ],
    "objects_local": 10,
    "objects_foliage": 236,
-   "tris_estimate": 15203,
+   "tris_estimate": 15739,
    "stage_seconds": [
-    0.69,
+    0.68,
     0.01,
     0.05,
     0.0
    ],
    "lod1_file": "chunks/chunk_-2_-6_lod1.glb",
-   "lod1_tris": 6841,
-   "lod1_bytes": 599288,
+   "lod1_tris": 7082,
+   "lod1_bytes": 623388,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 15203
+   "lod1_source_tris": 15739
   },
   {
    "cx": -2,
    "cy": -5,
    "file": "chunks/chunk_-2_-5.glb",
-   "tris": 15241,
-   "verts": 17017,
-   "bytes": 1330564,
+   "tris": 15771,
+   "verts": 17988,
+   "bytes": 1380096,
    "center_blender": [
     -72.0,
     -216.0
@@ -4179,26 +4179,26 @@
    ],
    "objects_local": 8,
    "objects_foliage": 41,
-   "tris_estimate": 15241,
+   "tris_estimate": 15771,
    "stage_seconds": [
-    1.23,
-    0.01,
+    1.19,
+    0.0,
     0.06,
     0.0
    ],
    "lod1_file": "chunks/chunk_-2_-5_lod1.glb",
-   "lod1_tris": 6858,
-   "lod1_bytes": 426328,
-   "lod1_ratio": 0.45,
-   "lod1_source_tris": 15241
+   "lod1_tris": 7096,
+   "lod1_bytes": 446156,
+   "lod1_ratio": 0.4499,
+   "lod1_source_tris": 15771
   },
   {
    "cx": -2,
    "cy": -4,
    "file": "chunks/chunk_-2_-4.glb",
-   "tris": 10763,
-   "verts": 12282,
-   "bytes": 779240,
+   "tris": 11276,
+   "verts": 12791,
+   "bytes": 826436,
    "center_blender": [
     -72.0,
     -168.0
@@ -4210,10 +4210,10 @@
    ],
    "objects_local": 9,
    "objects_foliage": 7,
-   "tris_estimate": 10763,
+   "tris_estimate": 11276,
    "stage_seconds": [
-    0.63,
-    0.01,
+    0.61,
+    0.0,
     0.04,
     0.0
    ]
@@ -4222,9 +4222,9 @@
    "cx": -2,
    "cy": -3,
    "file": "chunks/chunk_-2_-3.glb",
-   "tris": 20909,
-   "verts": 20351,
-   "bytes": 1987836,
+   "tris": 21848,
+   "verts": 21571,
+   "bytes": 2072428,
    "center_blender": [
     -72.0,
     -120.0
@@ -4236,26 +4236,26 @@
    ],
    "objects_local": 12,
    "objects_foliage": 296,
-   "tris_estimate": 20909,
+   "tris_estimate": 21848,
    "stage_seconds": [
-    1.3,
-    0.02,
+    1.27,
+    0.01,
     0.07,
     0.0
    ],
    "lod1_file": "chunks/chunk_-2_-3_lod1.glb",
-   "lod1_tris": 9409,
-   "lod1_bytes": 664192,
-   "lod1_ratio": 0.45,
-   "lod1_source_tris": 20909
+   "lod1_tris": 9830,
+   "lod1_bytes": 700124,
+   "lod1_ratio": 0.4499,
+   "lod1_source_tris": 21848
   },
   {
    "cx": -2,
    "cy": -2,
    "file": "chunks/chunk_-2_-2.glb",
-   "tris": 96813,
-   "verts": 56926,
-   "bytes": 11383876,
+   "tris": 97187,
+   "verts": 57256,
+   "bytes": 11430832,
    "center_blender": [
     -72.0,
     -72.0
@@ -4267,18 +4267,18 @@
    ],
    "objects_local": 6,
    "objects_foliage": 825,
-   "tris_estimate": 96813,
+   "tris_estimate": 97187,
    "stage_seconds": [
-    0.63,
-    0.03,
-    0.37,
+    0.55,
+    0.02,
+    0.28,
     0.0
    ],
    "lod1_file": "chunks/chunk_-2_-2_lod1.glb",
-   "lod1_tris": 43564,
-   "lod1_bytes": 4998968,
+   "lod1_tris": 43733,
+   "lod1_bytes": 5016524,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 96813
+   "lod1_source_tris": 97187
   },
   {
    "cx": -2,
@@ -4300,9 +4300,9 @@
    "objects_foliage": 17,
    "tris_estimate": 54181,
    "stage_seconds": [
-    7.16,
-    0.06,
-    0.21,
+    6.18,
+    0.01,
+    0.18,
     0.0
    ],
    "lod1_file": "chunks/chunk_-2_-1_lod1.glb",
@@ -4333,7 +4333,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.05,
+    0.04,
     0.0
    ]
   },
@@ -4497,9 +4497,9 @@
    "cx": -1,
    "cy": -10,
    "file": "chunks/chunk_-1_-10.glb",
-   "tris": 71753,
-   "verts": 80784,
-   "bytes": 7578072,
+   "tris": 74087,
+   "verts": 84111,
+   "bytes": 7832580,
    "center_blender": [
     -24.0,
     -456.0
@@ -4511,26 +4511,26 @@
    ],
    "objects_local": 7,
    "objects_foliage": 1263,
-   "tris_estimate": 71753,
+   "tris_estimate": 74087,
    "stage_seconds": [
-    5.19,
-    0.06,
-    0.25,
+    4.55,
+    0.03,
+    0.23,
     0.0
    ],
    "lod1_file": "chunks/chunk_-1_-10_lod1.glb",
-   "lod1_tris": 32287,
-   "lod1_bytes": 2848996,
+   "lod1_tris": 33339,
+   "lod1_bytes": 2956348,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 71753
+   "lod1_source_tris": 74087
   },
   {
    "cx": -1,
    "cy": -9,
    "file": "chunks/chunk_-1_-9.glb",
-   "tris": 7280,
-   "verts": 9720,
-   "bytes": 598308,
+   "tris": 7885,
+   "verts": 10521,
+   "bytes": 656900,
    "center_blender": [
     -24.0,
     -408.0
@@ -4542,10 +4542,10 @@
    ],
    "objects_local": 11,
    "objects_foliage": 8,
-   "tris_estimate": 7280,
+   "tris_estimate": 7885,
    "stage_seconds": [
-    0.94,
-    0.01,
+    0.84,
+    0.0,
     0.03,
     0.0
    ]
@@ -4554,9 +4554,9 @@
    "cx": -1,
    "cy": -8,
    "file": "chunks/chunk_-1_-8.glb",
-   "tris": 6742,
-   "verts": 7979,
-   "bytes": 598024,
+   "tris": 7191,
+   "verts": 8443,
+   "bytes": 643084,
    "center_blender": [
     -24.0,
     -360.0
@@ -4568,9 +4568,9 @@
    ],
    "objects_local": 9,
    "objects_foliage": 12,
-   "tris_estimate": 6742,
+   "tris_estimate": 7191,
    "stage_seconds": [
-    0.74,
+    0.67,
     0.0,
     0.03,
     0.0
@@ -4580,9 +4580,9 @@
    "cx": -1,
    "cy": -7,
    "file": "chunks/chunk_-1_-7.glb",
-   "tris": 5880,
-   "verts": 7244,
-   "bytes": 507476,
+   "tris": 6328,
+   "verts": 7785,
+   "bytes": 548828,
    "center_blender": [
     -24.0,
     -312.0
@@ -4594,9 +4594,9 @@
    ],
    "objects_local": 8,
    "objects_foliage": 8,
-   "tris_estimate": 5880,
+   "tris_estimate": 6328,
    "stage_seconds": [
-    0.69,
+    0.64,
     0.0,
     0.02,
     0.0
@@ -4606,9 +4606,9 @@
    "cx": -1,
    "cy": -6,
    "file": "chunks/chunk_-1_-6.glb",
-   "tris": 6839,
-   "verts": 7603,
-   "bytes": 633092,
+   "tris": 7260,
+   "verts": 8053,
+   "bytes": 675576,
    "center_blender": [
     -24.0,
     -264.0
@@ -4620,9 +4620,9 @@
    ],
    "objects_local": 8,
    "objects_foliage": 15,
-   "tris_estimate": 6839,
+   "tris_estimate": 7260,
    "stage_seconds": [
-    0.69,
+    0.63,
     0.0,
     0.03,
     0.0
@@ -4632,9 +4632,9 @@
    "cx": -1,
    "cy": -5,
    "file": "chunks/chunk_-1_-5.glb",
-   "tris": 248600,
-   "verts": 355876,
-   "bytes": 25246552,
+   "tris": 262821,
+   "verts": 381274,
+   "bytes": 26950324,
    "center_blender": [
     -24.0,
     -216.0
@@ -4646,26 +4646,26 @@
    ],
    "objects_local": 197,
    "objects_foliage": 505,
-   "tris_estimate": 248600,
+   "tris_estimate": 262821,
    "stage_seconds": [
-    4.54,
-    0.09,
-    0.86,
+    4.11,
+    0.04,
+    0.87,
     0.0
    ],
    "lod1_file": "chunks/chunk_-1_-5_lod1.glb",
-   "lod1_tris": 111870,
-   "lod1_bytes": 9047932,
+   "lod1_tris": 118269,
+   "lod1_bytes": 9810824,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 248600
+   "lod1_source_tris": 262821
   },
   {
    "cx": -1,
    "cy": -4,
    "file": "chunks/chunk_-1_-4.glb",
-   "tris": 115800,
-   "verts": 196617,
-   "bytes": 11427628,
+   "tris": 124351,
+   "verts": 213030,
+   "bytes": 12432688,
    "center_blender": [
     -24.0,
     -168.0
@@ -4677,26 +4677,26 @@
    ],
    "objects_local": 128,
    "objects_foliage": 288,
-   "tris_estimate": 115800,
+   "tris_estimate": 124351,
    "stage_seconds": [
-    1.93,
-    0.04,
+    1.77,
+    0.02,
     0.42,
     0.0
    ],
    "lod1_file": "chunks/chunk_-1_-4_lod1.glb",
-   "lod1_tris": 52110,
-   "lod1_bytes": 3967900,
+   "lod1_tris": 55957,
+   "lod1_bytes": 4416824,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 115800
+   "lod1_source_tris": 124351
   },
   {
    "cx": -1,
    "cy": -3,
    "file": "chunks/chunk_-1_-3.glb",
-   "tris": 11712,
-   "verts": 13071,
-   "bytes": 1006752,
+   "tris": 12106,
+   "verts": 13560,
+   "bytes": 1038916,
    "center_blender": [
     -24.0,
     -120.0
@@ -4708,11 +4708,11 @@
    ],
    "objects_local": 8,
    "objects_foliage": 35,
-   "tris_estimate": 11712,
+   "tris_estimate": 12106,
    "stage_seconds": [
-    1.07,
-    0.01,
-    0.06,
+    1.0,
+    0.0,
+    0.04,
     0.0
    ]
   },
@@ -4720,9 +4720,9 @@
    "cx": -1,
    "cy": -2,
    "file": "chunks/chunk_-1_-2.glb",
-   "tris": 3105,
-   "verts": 2813,
-   "bytes": 299352,
+   "tris": 3220,
+   "verts": 2948,
+   "bytes": 308484,
    "center_blender": [
     -24.0,
     -72.0
@@ -4734,9 +4734,9 @@
    ],
    "objects_local": 2,
    "objects_foliage": 8,
-   "tris_estimate": 3105,
+   "tris_estimate": 3220,
    "stage_seconds": [
-    0.19,
+    0.18,
     0.0,
     0.01,
     0.0
@@ -4746,9 +4746,9 @@
    "cx": -1,
    "cy": -1,
    "file": "chunks/chunk_-1_-1.glb",
-   "tris": 21180,
-   "verts": 21178,
-   "bytes": 1849032,
+   "tris": 21265,
+   "verts": 21224,
+   "bytes": 1858284,
    "center_blender": [
     -24.0,
     -24.0
@@ -4760,26 +4760,26 @@
    ],
    "objects_local": 6,
    "objects_foliage": 2,
-   "tris_estimate": 21180,
+   "tris_estimate": 21265,
    "stage_seconds": [
-    0.81,
-    0.02,
+    0.74,
+    0.0,
     0.07,
     0.0
    ],
    "lod1_file": "chunks/chunk_-1_-1_lod1.glb",
-   "lod1_tris": 9531,
-   "lod1_bytes": 602828,
+   "lod1_tris": 9569,
+   "lod1_bytes": 606496,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 21180
+   "lod1_source_tris": 21265
   },
   {
    "cx": -1,
    "cy": 0,
    "file": "chunks/chunk_-1_0.glb",
-   "tris": 66826,
-   "verts": 43858,
-   "bytes": 7184828,
+   "tris": 71093,
+   "verts": 51544,
+   "bytes": 7598936,
    "center_blender": [
     -24.0,
     24.0
@@ -4791,26 +4791,26 @@
    ],
    "objects_local": 7,
    "objects_foliage": 410,
-   "tris_estimate": 66826,
+   "tris_estimate": 71093,
    "stage_seconds": [
-    6.51,
-    0.02,
-    0.2,
+    4.64,
+    0.01,
+    0.21,
     0.0
    ],
    "lod1_file": "chunks/chunk_-1_0_lod1.glb",
-   "lod1_tris": 30071,
-   "lod1_bytes": 3111396,
+   "lod1_tris": 31991,
+   "lod1_bytes": 3284964,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 66826
+   "lod1_source_tris": 71093
   },
   {
    "cx": -1,
    "cy": 1,
    "file": "chunks/chunk_-1_1.glb",
-   "tris": 9234,
-   "verts": 6903,
-   "bytes": 959776,
+   "tris": 9352,
+   "verts": 7118,
+   "bytes": 969132,
    "center_blender": [
     -24.0,
     72.0
@@ -4822,10 +4822,10 @@
    ],
    "objects_local": 1,
    "objects_foliage": 115,
-   "tris_estimate": 9234,
+   "tris_estimate": 9352,
    "stage_seconds": [
     0.14,
-    0.01,
+    0.0,
     0.03,
     0.0
    ]
@@ -4912,9 +4912,9 @@
    "cx": 0,
    "cy": -11,
    "file": "chunks/chunk_0_-11.glb",
-   "tris": 1379,
-   "verts": 2088,
-   "bytes": 95088,
+   "tris": 1510,
+   "verts": 2210,
+   "bytes": 106092,
    "center_blender": [
     24.0,
     -504.0
@@ -4926,9 +4926,9 @@
    ],
    "objects_local": 1,
    "objects_foliage": 1,
-   "tris_estimate": 1379,
+   "tris_estimate": 1510,
    "stage_seconds": [
-    0.17,
+    0.16,
     0.0,
     0.01,
     0.0
@@ -4938,9 +4938,9 @@
    "cx": 0,
    "cy": -10,
    "file": "chunks/chunk_0_-10.glb",
-   "tris": 8860,
-   "verts": 7191,
-   "bytes": 912792,
+   "tris": 9782,
+   "verts": 8192,
+   "bytes": 999036,
    "center_blender": [
     24.0,
     -456.0
@@ -4952,9 +4952,9 @@
    ],
    "objects_local": 4,
    "objects_foliage": 30,
-   "tris_estimate": 8860,
+   "tris_estimate": 9782,
    "stage_seconds": [
-    0.39,
+    0.37,
     0.0,
     0.03,
     0.0
@@ -4964,9 +4964,9 @@
    "cx": 0,
    "cy": -9,
    "file": "chunks/chunk_0_-9.glb",
-   "tris": 4362,
-   "verts": 6022,
-   "bytes": 358768,
+   "tris": 4708,
+   "verts": 6410,
+   "bytes": 389988,
    "center_blender": [
     24.0,
     -408.0
@@ -4978,9 +4978,9 @@
    ],
    "objects_local": 6,
    "objects_foliage": 5,
-   "tris_estimate": 4362,
+   "tris_estimate": 4708,
    "stage_seconds": [
-    0.59,
+    0.63,
     0.0,
     0.02,
     0.0
@@ -4990,9 +4990,9 @@
    "cx": 0,
    "cy": -8,
    "file": "chunks/chunk_0_-8.glb",
-   "tris": 3730,
-   "verts": 4806,
-   "bytes": 310064,
+   "tris": 4002,
+   "verts": 5131,
+   "bytes": 333616,
    "center_blender": [
     24.0,
     -360.0
@@ -5004,9 +5004,9 @@
    ],
    "objects_local": 4,
    "objects_foliage": 7,
-   "tris_estimate": 3730,
+   "tris_estimate": 4002,
    "stage_seconds": [
-    0.43,
+    0.46,
     0.0,
     0.02,
     0.0
@@ -5016,9 +5016,9 @@
    "cx": 0,
    "cy": -7,
    "file": "chunks/chunk_0_-7.glb",
-   "tris": 5879,
-   "verts": 6811,
-   "bytes": 523628,
+   "tris": 6340,
+   "verts": 7203,
+   "bytes": 574712,
    "center_blender": [
     24.0,
     -312.0
@@ -5030,9 +5030,9 @@
    ],
    "objects_local": 7,
    "objects_foliage": 8,
-   "tris_estimate": 5879,
+   "tris_estimate": 6340,
    "stage_seconds": [
-    0.76,
+    0.82,
     0.0,
     0.02,
     0.0
@@ -5042,9 +5042,9 @@
    "cx": 0,
    "cy": -6,
    "file": "chunks/chunk_0_-6.glb",
-   "tris": 10431,
-   "verts": 11212,
-   "bytes": 955064,
+   "tris": 11040,
+   "verts": 11836,
+   "bytes": 1015080,
    "center_blender": [
     24.0,
     -264.0
@@ -5056,10 +5056,10 @@
    ],
    "objects_local": 10,
    "objects_foliage": 22,
-   "tris_estimate": 10431,
+   "tris_estimate": 11040,
    "stage_seconds": [
-    1.02,
-    0.01,
+    1.05,
+    0.0,
     0.04,
     0.0
    ]
@@ -5068,9 +5068,9 @@
    "cx": 0,
    "cy": -5,
    "file": "chunks/chunk_0_-5.glb",
-   "tris": 33303,
-   "verts": 29933,
-   "bytes": 2770524,
+   "tris": 33487,
+   "verts": 30145,
+   "bytes": 2789760,
    "center_blender": [
     24.0,
     -216.0
@@ -5082,26 +5082,26 @@
    ],
    "objects_local": 9,
    "objects_foliage": 13,
-   "tris_estimate": 33303,
+   "tris_estimate": 33487,
    "stage_seconds": [
     0.97,
-    0.03,
-    0.11,
+    0.0,
+    0.1,
     0.0
    ],
    "lod1_file": "chunks/chunk_0_-5_lod1.glb",
-   "lod1_tris": 14985,
-   "lod1_bytes": 1298608,
+   "lod1_tris": 15069,
+   "lod1_bytes": 1306060,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 33303
+   "lod1_source_tris": 33487
   },
   {
    "cx": 0,
    "cy": -4,
    "file": "chunks/chunk_0_-4.glb",
-   "tris": 5886,
-   "verts": 7893,
-   "bytes": 482564,
+   "tris": 6379,
+   "verts": 8452,
+   "bytes": 526952,
    "center_blender": [
     24.0,
     -168.0
@@ -5113,10 +5113,10 @@
    ],
    "objects_local": 7,
    "objects_foliage": 6,
-   "tris_estimate": 5886,
+   "tris_estimate": 6379,
    "stage_seconds": [
-    0.77,
-    0.01,
+    0.76,
+    0.0,
     0.02,
     0.0
    ]
@@ -5125,9 +5125,9 @@
    "cx": 0,
    "cy": -3,
    "file": "chunks/chunk_0_-3.glb",
-   "tris": 9590,
-   "verts": 13924,
-   "bytes": 640964,
+   "tris": 11152,
+   "verts": 14932,
+   "bytes": 864148,
    "center_blender": [
     24.0,
     -120.0
@@ -5139,11 +5139,11 @@
    ],
    "objects_local": 9,
    "objects_foliage": 1,
-   "tris_estimate": 9590,
+   "tris_estimate": 11152,
    "stage_seconds": [
-    1.46,
-    0.01,
-    0.03,
+    1.55,
+    0.0,
+    0.06,
     0.0
    ]
   },
@@ -5151,9 +5151,9 @@
    "cx": 0,
    "cy": -2,
    "file": "chunks/chunk_0_-2.glb",
-   "tris": 29864,
-   "verts": 32813,
-   "bytes": 2444148,
+   "tris": 30147,
+   "verts": 33217,
+   "bytes": 2475308,
    "center_blender": [
     24.0,
     -72.0
@@ -5165,26 +5165,26 @@
    ],
    "objects_local": 8,
    "objects_foliage": 8,
-   "tris_estimate": 29864,
+   "tris_estimate": 30147,
    "stage_seconds": [
-    1.86,
-    0.03,
+    1.81,
+    0.0,
     0.1,
     0.0
    ],
    "lod1_file": "chunks/chunk_0_-2_lod1.glb",
-   "lod1_tris": 13438,
-   "lod1_bytes": 817428,
+   "lod1_tris": 13566,
+   "lod1_bytes": 829900,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 29864
+   "lod1_source_tris": 30147
   },
   {
    "cx": 0,
    "cy": -1,
    "file": "chunks/chunk_0_-1.glb",
-   "tris": 43256,
-   "verts": 76750,
-   "bytes": 4025908,
+   "tris": 43652,
+   "verts": 77624,
+   "bytes": 4071148,
    "center_blender": [
     24.0,
     -24.0
@@ -5196,18 +5196,18 @@
    ],
    "objects_local": 4,
    "objects_foliage": 6,
-   "tris_estimate": 43256,
+   "tris_estimate": 43652,
    "stage_seconds": [
-    4.51,
-    0.04,
+    4.41,
+    0.01,
     0.15,
     0.0
    ],
    "lod1_file": "chunks/chunk_0_-1_lod1.glb",
-   "lod1_tris": 19465,
-   "lod1_bytes": 1449040,
+   "lod1_tris": 19643,
+   "lod1_bytes": 1465012,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 43256
+   "lod1_source_tris": 43652
   },
   {
    "cx": 0,
@@ -5229,8 +5229,8 @@
    "objects_foliage": 112,
    "tris_estimate": 31680,
    "stage_seconds": [
-    0.32,
-    0.01,
+    0.3,
+    0.0,
     0.1,
     0.0
    ],
@@ -5340,7 +5340,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -5400,9 +5400,9 @@
    "cx": 1,
    "cy": -10,
    "file": "chunks/chunk_1_-10.glb",
-   "tris": 10403,
-   "verts": 9986,
-   "bytes": 969888,
+   "tris": 12748,
+   "verts": 12837,
+   "bytes": 1202588,
    "center_blender": [
     72.0,
     -456.0
@@ -5414,9 +5414,9 @@
    ],
    "objects_local": 6,
    "objects_foliage": 23,
-   "tris_estimate": 10403,
+   "tris_estimate": 12748,
    "stage_seconds": [
-    0.57,
+    0.54,
     0.0,
     0.04,
     0.0
@@ -5426,9 +5426,9 @@
    "cx": 1,
    "cy": -9,
    "file": "chunks/chunk_1_-9.glb",
-   "tris": 11601,
-   "verts": 12427,
-   "bytes": 953168,
+   "tris": 12407,
+   "verts": 13623,
+   "bytes": 1034660,
    "center_blender": [
     72.0,
     -408.0
@@ -5440,10 +5440,10 @@
    ],
    "objects_local": 9,
    "objects_foliage": 11,
-   "tris_estimate": 11601,
+   "tris_estimate": 12407,
    "stage_seconds": [
-    0.79,
-    0.01,
+    0.84,
+    0.0,
     0.04,
     0.0
    ]
@@ -5452,9 +5452,9 @@
    "cx": 1,
    "cy": -8,
    "file": "chunks/chunk_1_-8.glb",
-   "tris": 10601,
-   "verts": 11070,
-   "bytes": 848132,
+   "tris": 10735,
+   "verts": 11244,
+   "bytes": 863504,
    "center_blender": [
     72.0,
     -360.0
@@ -5466,10 +5466,10 @@
    ],
    "objects_local": 5,
    "objects_foliage": 12,
-   "tris_estimate": 10601,
+   "tris_estimate": 10735,
    "stage_seconds": [
-    0.62,
-    0.01,
+    0.57,
+    0.0,
     0.04,
     0.0
    ]
@@ -5478,9 +5478,9 @@
    "cx": 1,
    "cy": -7,
    "file": "chunks/chunk_1_-7.glb",
-   "tris": 18044,
-   "verts": 14594,
-   "bytes": 1568820,
+   "tris": 18164,
+   "verts": 14770,
+   "bytes": 1584396,
    "center_blender": [
     72.0,
     -312.0
@@ -5492,26 +5492,26 @@
    ],
    "objects_local": 6,
    "objects_foliage": 13,
-   "tris_estimate": 18044,
+   "tris_estimate": 18164,
    "stage_seconds": [
-    0.67,
-    0.02,
+    0.7,
+    0.0,
     0.06,
     0.0
    ],
    "lod1_file": "chunks/chunk_1_-7_lod1.glb",
-   "lod1_tris": 8119,
-   "lod1_bytes": 739720,
+   "lod1_tris": 8173,
+   "lod1_bytes": 744720,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 18044
+   "lod1_source_tris": 18164
   },
   {
    "cx": 1,
    "cy": -6,
    "file": "chunks/chunk_1_-6.glb",
-   "tris": 15507,
-   "verts": 15122,
-   "bytes": 1194348,
+   "tris": 15718,
+   "verts": 15440,
+   "bytes": 1214940,
    "center_blender": [
     72.0,
     -264.0
@@ -5523,18 +5523,18 @@
    ],
    "objects_local": 8,
    "objects_foliage": 10,
-   "tris_estimate": 15507,
+   "tris_estimate": 15718,
    "stage_seconds": [
-    0.76,
-    0.01,
+    0.71,
+    0.0,
     0.05,
     0.0
    ],
    "lod1_file": "chunks/chunk_1_-6_lod1.glb",
-   "lod1_tris": 6978,
-   "lod1_bytes": 572720,
+   "lod1_tris": 7073,
+   "lod1_bytes": 581032,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 15507
+   "lod1_source_tris": 15718
   },
   {
    "cx": 1,
@@ -5556,9 +5556,9 @@
    "objects_foliage": 753,
    "tris_estimate": 154362,
    "stage_seconds": [
-    4.29,
-    0.07,
-    0.49,
+    4.03,
+    0.03,
+    0.47,
     0.0
    ],
    "lod1_file": "chunks/chunk_1_-5_lod1.glb",
@@ -5571,9 +5571,9 @@
    "cx": 1,
    "cy": -4,
    "file": "chunks/chunk_1_-4.glb",
-   "tris": 92790,
-   "verts": 66398,
-   "bytes": 9947120,
+   "tris": 93144,
+   "verts": 66695,
+   "bytes": 9984512,
    "center_blender": [
     72.0,
     -168.0
@@ -5585,26 +5585,26 @@
    ],
    "objects_local": 14,
    "objects_foliage": 358,
-   "tris_estimate": 92790,
+   "tris_estimate": 93144,
    "stage_seconds": [
-    4.24,
-    0.05,
-    0.3,
+    3.57,
+    0.01,
+    0.27,
     0.0
    ],
    "lod1_file": "chunks/chunk_1_-4_lod1.glb",
-   "lod1_tris": 41755,
-   "lod1_bytes": 4155584,
+   "lod1_tris": 41913,
+   "lod1_bytes": 4173320,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 92790
+   "lod1_source_tris": 93144
   },
   {
    "cx": 1,
    "cy": -3,
    "file": "chunks/chunk_1_-3.glb",
-   "tris": 29684,
-   "verts": 31173,
-   "bytes": 2825672,
+   "tris": 30049,
+   "verts": 31436,
+   "bytes": 2872592,
    "center_blender": [
     72.0,
     -120.0
@@ -5616,26 +5616,26 @@
    ],
    "objects_local": 10,
    "objects_foliage": 27,
-   "tris_estimate": 29684,
+   "tris_estimate": 30049,
    "stage_seconds": [
-    2.91,
-    0.03,
-    0.1,
+    2.44,
+    0.0,
+    0.09,
     0.0
    ],
    "lod1_file": "chunks/chunk_1_-3_lod1.glb",
-   "lod1_tris": 13356,
-   "lod1_bytes": 876816,
-   "lod1_ratio": 0.4499,
-   "lod1_source_tris": 29684
+   "lod1_tris": 13521,
+   "lod1_bytes": 894816,
+   "lod1_ratio": 0.45,
+   "lod1_source_tris": 30049
   },
   {
    "cx": 1,
    "cy": -2,
    "file": "chunks/chunk_1_-2.glb",
-   "tris": 31265,
-   "verts": 21111,
-   "bytes": 3486460,
+   "tris": 31554,
+   "verts": 21413,
+   "bytes": 3514492,
    "center_blender": [
     72.0,
     -72.0
@@ -5647,26 +5647,26 @@
    ],
    "objects_local": 7,
    "objects_foliage": 732,
-   "tris_estimate": 31265,
+   "tris_estimate": 31554,
    "stage_seconds": [
-    0.69,
-    0.03,
-    0.11,
+    0.59,
+    0.02,
+    0.09,
     0.0
    ],
    "lod1_file": "chunks/chunk_1_-2_lod1.glb",
-   "lod1_tris": 14068,
-   "lod1_bytes": 1477300,
+   "lod1_tris": 14199,
+   "lod1_bytes": 1486900,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 31265
+   "lod1_source_tris": 31554
   },
   {
    "cx": 1,
    "cy": -1,
    "file": "chunks/chunk_1_-1.glb",
-   "tris": 57062,
-   "verts": 72724,
-   "bytes": 5885888,
+   "tris": 57245,
+   "verts": 72975,
+   "bytes": 5901824,
    "center_blender": [
     72.0,
     -24.0
@@ -5678,18 +5678,18 @@
    ],
    "objects_local": 5,
    "objects_foliage": 810,
-   "tris_estimate": 57062,
+   "tris_estimate": 57245,
    "stage_seconds": [
-    5.02,
-    0.05,
-    0.19,
+    4.7,
+    0.03,
+    0.32,
     0.0
    ],
    "lod1_file": "chunks/chunk_1_-1_lod1.glb",
-   "lod1_tris": 25677,
-   "lod1_bytes": 2135440,
+   "lod1_tris": 25760,
+   "lod1_bytes": 2140396,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 57062
+   "lod1_source_tris": 57245
   },
   {
    "cx": 1,
@@ -5713,7 +5713,7 @@
    "stage_seconds": [
     0.0,
     0.01,
-    0.1,
+    0.17,
     0.0
    ],
    "lod1_file": "chunks/chunk_1_0_lod1.glb",
@@ -5744,7 +5744,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.02,
+    0.03,
     0.0
    ]
   },
@@ -5770,7 +5770,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.02,
+    0.03,
     0.0
    ]
   },
@@ -5796,7 +5796,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.0,
+    0.01,
     0.0
    ]
   },
@@ -5822,7 +5822,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.0,
+    0.01,
     0.0
    ]
   },
@@ -5848,7 +5848,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.0,
+    0.01,
     0.0
    ]
   },
@@ -5882,9 +5882,9 @@
    "cx": 2,
    "cy": -10,
    "file": "chunks/chunk_2_-10.glb",
-   "tris": 7589,
-   "verts": 5523,
-   "bytes": 806504,
+   "tris": 8406,
+   "verts": 6623,
+   "bytes": 893364,
    "center_blender": [
     120.0,
     -456.0
@@ -5896,9 +5896,9 @@
    ],
    "objects_local": 2,
    "objects_foliage": 31,
-   "tris_estimate": 7589,
+   "tris_estimate": 8406,
    "stage_seconds": [
-    0.22,
+    0.31,
     0.0,
     0.03,
     0.0
@@ -5908,9 +5908,9 @@
    "cx": 2,
    "cy": -9,
    "file": "chunks/chunk_2_-9.glb",
-   "tris": 9022,
-   "verts": 9642,
-   "bytes": 822276,
+   "tris": 11705,
+   "verts": 12963,
+   "bytes": 1085404,
    "center_blender": [
     120.0,
     -408.0
@@ -5922,11 +5922,11 @@
    ],
    "objects_local": 8,
    "objects_foliage": 22,
-   "tris_estimate": 9022,
+   "tris_estimate": 11705,
    "stage_seconds": [
-    1.01,
+    1.5,
     0.0,
-    0.03,
+    0.04,
     0.0
    ]
   },
@@ -5934,9 +5934,9 @@
    "cx": 2,
    "cy": -8,
    "file": "chunks/chunk_2_-8.glb",
-   "tris": 13749,
-   "verts": 13960,
-   "bytes": 1147716,
+   "tris": 14237,
+   "verts": 14701,
+   "bytes": 1195052,
    "center_blender": [
     120.0,
     -360.0
@@ -5948,10 +5948,10 @@
    ],
    "objects_local": 8,
    "objects_foliage": 14,
-   "tris_estimate": 13749,
+   "tris_estimate": 14237,
    "stage_seconds": [
-    1.01,
-    0.01,
+    0.94,
+    0.0,
     0.05,
     0.0
    ]
@@ -5960,9 +5960,9 @@
    "cx": 2,
    "cy": -7,
    "file": "chunks/chunk_2_-7.glb",
-   "tris": 5127,
-   "verts": 4701,
-   "bytes": 496124,
+   "tris": 5304,
+   "verts": 4909,
+   "bytes": 518976,
    "center_blender": [
     120.0,
     -312.0
@@ -5974,9 +5974,9 @@
    ],
    "objects_local": 3,
    "objects_foliage": 18,
-   "tris_estimate": 5127,
+   "tris_estimate": 5304,
    "stage_seconds": [
-    0.36,
+    0.34,
     0.0,
     0.02,
     0.0
@@ -5986,9 +5986,9 @@
    "cx": 2,
    "cy": -6,
    "file": "chunks/chunk_2_-6.glb",
-   "tris": 6496,
-   "verts": 7440,
-   "bytes": 587304,
+   "tris": 6886,
+   "verts": 7809,
+   "bytes": 625616,
    "center_blender": [
     120.0,
     -264.0
@@ -6000,9 +6000,9 @@
    ],
    "objects_local": 6,
    "objects_foliage": 17,
-   "tris_estimate": 6496,
+   "tris_estimate": 6886,
    "stage_seconds": [
-    0.77,
+    0.74,
     0.0,
     0.03,
     0.0
@@ -6012,9 +6012,9 @@
    "cx": 2,
    "cy": -5,
    "file": "chunks/chunk_2_-5.glb",
-   "tris": 23825,
-   "verts": 21723,
-   "bytes": 1911924,
+   "tris": 24308,
+   "verts": 22183,
+   "bytes": 1961520,
    "center_blender": [
     120.0,
     -216.0
@@ -6026,26 +6026,26 @@
    ],
    "objects_local": 12,
    "objects_foliage": 18,
-   "tris_estimate": 23825,
+   "tris_estimate": 24308,
    "stage_seconds": [
-    1.27,
-    0.02,
+    1.18,
+    0.0,
     0.08,
     0.0
    ],
    "lod1_file": "chunks/chunk_2_-5_lod1.glb",
-   "lod1_tris": 10721,
-   "lod1_bytes": 890624,
+   "lod1_tris": 10938,
+   "lod1_bytes": 909092,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 23825
+   "lod1_source_tris": 24308
   },
   {
    "cx": 2,
    "cy": -4,
    "file": "chunks/chunk_2_-4.glb",
-   "tris": 9465,
-   "verts": 11238,
-   "bytes": 825308,
+   "tris": 10118,
+   "verts": 12042,
+   "bytes": 888272,
    "center_blender": [
     120.0,
     -168.0
@@ -6057,11 +6057,11 @@
    ],
    "objects_local": 11,
    "objects_foliage": 17,
-   "tris_estimate": 9465,
+   "tris_estimate": 10118,
    "stage_seconds": [
-    1.41,
-    0.01,
-    0.03,
+    1.31,
+    0.0,
+    0.05,
     0.0
    ]
   },
@@ -6069,9 +6069,9 @@
    "cx": 2,
    "cy": -3,
    "file": "chunks/chunk_2_-3.glb",
-   "tris": 6982,
-   "verts": 7860,
-   "bytes": 645324,
+   "tris": 7439,
+   "verts": 8405,
+   "bytes": 687128,
    "center_blender": [
     120.0,
     -120.0
@@ -6083,9 +6083,9 @@
    ],
    "objects_local": 9,
    "objects_foliage": 15,
-   "tris_estimate": 6982,
+   "tris_estimate": 7439,
    "stage_seconds": [
-    1.14,
+    1.04,
     0.0,
     0.03,
     0.0
@@ -6095,9 +6095,9 @@
    "cx": 2,
    "cy": -2,
    "file": "chunks/chunk_2_-2.glb",
-   "tris": 5877,
-   "verts": 7753,
-   "bytes": 506672,
+   "tris": 6300,
+   "verts": 8297,
+   "bytes": 545380,
    "center_blender": [
     120.0,
     -72.0
@@ -6109,11 +6109,11 @@
    ],
    "objects_local": 8,
    "objects_foliage": 13,
-   "tris_estimate": 5877,
+   "tris_estimate": 6300,
    "stage_seconds": [
-    1.0,
+    0.95,
     0.0,
-    0.04,
+    0.02,
     0.0
    ]
   },
@@ -6137,8 +6137,8 @@
    "objects_foliage": 31,
    "tris_estimate": 12294,
    "stage_seconds": [
-    1.43,
-    0.01,
+    1.31,
+    0.0,
     0.04,
     0.0
    ]
@@ -6329,9 +6329,9 @@
    "cx": 3,
    "cy": -10,
    "file": "chunks/chunk_3_-10.glb",
-   "tris": 5527,
-   "verts": 3617,
-   "bytes": 605580,
+   "tris": 5560,
+   "verts": 3688,
+   "bytes": 608836,
    "center_blender": [
     168.0,
     -456.0
@@ -6343,9 +6343,9 @@
    ],
    "objects_local": 1,
    "objects_foliage": 29,
-   "tris_estimate": 5527,
+   "tris_estimate": 5560,
    "stage_seconds": [
-    0.13,
+    0.11,
     0.0,
     0.02,
     0.0
@@ -6355,9 +6355,9 @@
    "cx": 3,
    "cy": -9,
    "file": "chunks/chunk_3_-9.glb",
-   "tris": 9170,
-   "verts": 6178,
-   "bytes": 978300,
+   "tris": 9250,
+   "verts": 6218,
+   "bytes": 985184,
    "center_blender": [
     168.0,
     -408.0
@@ -6369,9 +6369,9 @@
    ],
    "objects_local": 1,
    "objects_foliage": 39,
-   "tris_estimate": 9170,
+   "tris_estimate": 9250,
    "stage_seconds": [
-    0.14,
+    0.13,
     0.0,
     0.03,
     0.0
@@ -6381,9 +6381,9 @@
    "cx": 3,
    "cy": -8,
    "file": "chunks/chunk_3_-8.glb",
-   "tris": 8194,
-   "verts": 6926,
-   "bytes": 824428,
+   "tris": 8438,
+   "verts": 7105,
+   "bytes": 847568,
    "center_blender": [
     168.0,
     -360.0
@@ -6395,9 +6395,9 @@
    ],
    "objects_local": 4,
    "objects_foliage": 28,
-   "tris_estimate": 8194,
+   "tris_estimate": 8438,
    "stage_seconds": [
-    0.54,
+    0.5,
     0.0,
     0.03,
     0.0
@@ -6407,9 +6407,9 @@
    "cx": 3,
    "cy": -7,
    "file": "chunks/chunk_3_-7.glb",
-   "tris": 8012,
-   "verts": 6983,
-   "bytes": 797724,
+   "tris": 8254,
+   "verts": 7218,
+   "bytes": 822140,
    "center_blender": [
     168.0,
     -312.0
@@ -6421,10 +6421,10 @@
    ],
    "objects_local": 4,
    "objects_foliage": 29,
-   "tris_estimate": 8012,
+   "tris_estimate": 8254,
    "stage_seconds": [
-    0.56,
-    0.01,
+    0.5,
+    0.0,
     0.03,
     0.0
    ]
@@ -6433,9 +6433,9 @@
    "cx": 3,
    "cy": -6,
    "file": "chunks/chunk_3_-6.glb",
-   "tris": 9577,
-   "verts": 10067,
-   "bytes": 917096,
+   "tris": 10100,
+   "verts": 10743,
+   "bytes": 962696,
    "center_blender": [
     168.0,
     -264.0
@@ -6447,11 +6447,11 @@
    ],
    "objects_local": 10,
    "objects_foliage": 27,
-   "tris_estimate": 9577,
+   "tris_estimate": 10100,
    "stage_seconds": [
-    1.31,
-    0.01,
-    0.03,
+    1.22,
+    0.0,
+    0.04,
     0.0
    ]
   },
@@ -6459,9 +6459,9 @@
    "cx": 3,
    "cy": -5,
    "file": "chunks/chunk_3_-5.glb",
-   "tris": 144663,
-   "verts": 96315,
-   "bytes": 16207020,
+   "tris": 145260,
+   "verts": 96941,
+   "bytes": 16264548,
    "center_blender": [
     168.0,
     -216.0
@@ -6473,26 +6473,26 @@
    ],
    "objects_local": 9,
    "objects_foliage": 1025,
-   "tris_estimate": 144663,
+   "tris_estimate": 145260,
    "stage_seconds": [
-    3.02,
-    0.05,
-    0.45,
+    2.79,
+    0.03,
+    0.43,
     0.0
    ],
    "lod1_file": "chunks/chunk_3_-5_lod1.glb",
-   "lod1_tris": 65098,
-   "lod1_bytes": 6657668,
+   "lod1_tris": 65367,
+   "lod1_bytes": 6671552,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 144663
+   "lod1_source_tris": 145260
   },
   {
    "cx": 3,
    "cy": -4,
    "file": "chunks/chunk_3_-4.glb",
-   "tris": 19304,
-   "verts": 18970,
-   "bytes": 1542756,
+   "tris": 19858,
+   "verts": 19782,
+   "bytes": 1592628,
    "center_blender": [
     168.0,
     -168.0
@@ -6504,26 +6504,26 @@
    ],
    "objects_local": 13,
    "objects_foliage": 14,
-   "tris_estimate": 19304,
+   "tris_estimate": 19858,
    "stage_seconds": [
-    1.53,
-    0.02,
-    0.06,
+    1.4,
+    0.0,
+    0.07,
     0.0
    ],
    "lod1_file": "chunks/chunk_3_-4_lod1.glb",
-   "lod1_tris": 8685,
-   "lod1_bytes": 695192,
+   "lod1_tris": 8935,
+   "lod1_bytes": 714644,
    "lod1_ratio": 0.4499,
-   "lod1_source_tris": 19304
+   "lod1_source_tris": 19858
   },
   {
    "cx": 3,
    "cy": -3,
    "file": "chunks/chunk_3_-3.glb",
-   "tris": 6010,
-   "verts": 6855,
-   "bytes": 547780,
+   "tris": 6410,
+   "verts": 7431,
+   "bytes": 582320,
    "center_blender": [
     168.0,
     -120.0
@@ -6535,9 +6535,9 @@
    ],
    "objects_local": 8,
    "objects_foliage": 16,
-   "tris_estimate": 6010,
+   "tris_estimate": 6410,
    "stage_seconds": [
-    1.08,
+    1.01,
     0.0,
     0.02,
     0.0
@@ -6547,9 +6547,9 @@
    "cx": 3,
    "cy": -2,
    "file": "chunks/chunk_3_-2.glb",
-   "tris": 5681,
-   "verts": 7434,
-   "bytes": 417884,
+   "tris": 6201,
+   "verts": 8434,
+   "bytes": 468208,
    "center_blender": [
     168.0,
     -72.0
@@ -6561,10 +6561,10 @@
    ],
    "objects_local": 5,
    "objects_foliage": 2,
-   "tris_estimate": 5681,
+   "tris_estimate": 6201,
    "stage_seconds": [
-    1.47,
-    0.01,
+    1.36,
+    0.0,
     0.02,
     0.0
    ]
@@ -6799,7 +6799,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -6833,9 +6833,9 @@
    "cx": 4,
    "cy": -8,
    "file": "chunks/chunk_4_-8.glb",
-   "tris": 8333,
-   "verts": 7378,
-   "bytes": 825924,
+   "tris": 8628,
+   "verts": 7644,
+   "bytes": 850772,
    "center_blender": [
     216.0,
     -360.0
@@ -6847,9 +6847,9 @@
    ],
    "objects_local": 5,
    "objects_foliage": 25,
-   "tris_estimate": 8333,
+   "tris_estimate": 8628,
    "stage_seconds": [
-    0.71,
+    0.66,
     0.0,
     0.03,
     0.0
@@ -6859,9 +6859,9 @@
    "cx": 4,
    "cy": -7,
    "file": "chunks/chunk_4_-7.glb",
-   "tris": 6992,
-   "verts": 7519,
-   "bytes": 624476,
+   "tris": 7429,
+   "verts": 8089,
+   "bytes": 668556,
    "center_blender": [
     216.0,
     -312.0
@@ -6873,10 +6873,10 @@
    ],
    "objects_local": 5,
    "objects_foliage": 13,
-   "tris_estimate": 6992,
+   "tris_estimate": 7429,
    "stage_seconds": [
-    0.97,
-    0.01,
+    0.89,
+    0.0,
     0.03,
     0.0
    ]
@@ -6885,9 +6885,9 @@
    "cx": 4,
    "cy": -6,
    "file": "chunks/chunk_4_-6.glb",
-   "tris": 4884,
-   "verts": 6454,
-   "bytes": 413904,
+   "tris": 5238,
+   "verts": 6929,
+   "bytes": 451260,
    "center_blender": [
     216.0,
     -264.0
@@ -6899,9 +6899,9 @@
    ],
    "objects_local": 7,
    "objects_foliage": 9,
-   "tris_estimate": 4884,
+   "tris_estimate": 5238,
    "stage_seconds": [
-    0.97,
+    0.9,
     0.0,
     0.02,
     0.0
@@ -6911,9 +6911,9 @@
    "cx": 4,
    "cy": -5,
    "file": "chunks/chunk_4_-5.glb",
-   "tris": 5399,
-   "verts": 6536,
-   "bytes": 458628,
+   "tris": 5809,
+   "verts": 7063,
+   "bytes": 493880,
    "center_blender": [
     216.0,
     -216.0
@@ -6925,9 +6925,9 @@
    ],
    "objects_local": 7,
    "objects_foliage": 6,
-   "tris_estimate": 5399,
+   "tris_estimate": 5809,
    "stage_seconds": [
-    1.0,
+    0.93,
     0.0,
     0.02,
     0.0
@@ -6937,9 +6937,9 @@
    "cx": 4,
    "cy": -4,
    "file": "chunks/chunk_4_-4.glb",
-   "tris": 5289,
-   "verts": 6127,
-   "bytes": 479228,
+   "tris": 5682,
+   "verts": 6472,
+   "bytes": 520972,
    "center_blender": [
     216.0,
     -168.0
@@ -6951,9 +6951,9 @@
    ],
    "objects_local": 7,
    "objects_foliage": 7,
-   "tris_estimate": 5289,
+   "tris_estimate": 5682,
    "stage_seconds": [
-    1.05,
+    0.94,
     0.0,
     0.02,
     0.0
@@ -6963,9 +6963,9 @@
    "cx": 4,
    "cy": -3,
    "file": "chunks/chunk_4_-3.glb",
-   "tris": 48140,
-   "verts": 93070,
-   "bytes": 4282916,
+   "tris": 48751,
+   "verts": 94212,
+   "bytes": 4354232,
    "center_blender": [
     216.0,
     -120.0
@@ -6977,26 +6977,26 @@
    ],
    "objects_local": 6,
    "objects_foliage": 13,
-   "tris_estimate": 48140,
+   "tris_estimate": 48751,
    "stage_seconds": [
-    6.9,
-    0.05,
+    6.43,
+    0.01,
     0.17,
     0.0
    ],
    "lod1_file": "chunks/chunk_4_-3_lod1.glb",
-   "lod1_tris": 21663,
-   "lod1_bytes": 1458164,
+   "lod1_tris": 21937,
+   "lod1_bytes": 1481852,
    "lod1_ratio": 0.45,
-   "lod1_source_tris": 48140
+   "lod1_source_tris": 48751
   },
   {
    "cx": 4,
    "cy": -2,
    "file": "chunks/chunk_4_-2.glb",
-   "tris": 8662,
-   "verts": 10241,
-   "bytes": 745156,
+   "tris": 9269,
+   "verts": 10854,
+   "bytes": 804508,
    "center_blender": [
     216.0,
     -72.0
@@ -7008,10 +7008,10 @@
    ],
    "objects_local": 10,
    "objects_foliage": 17,
-   "tris_estimate": 8662,
+   "tris_estimate": 9269,
    "stage_seconds": [
-    1.48,
-    0.01,
+    1.37,
+    0.0,
     0.03,
     0.0
    ]
@@ -7272,7 +7272,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -7280,9 +7280,9 @@
    "cx": 5,
    "cy": -8,
    "file": "chunks/chunk_5_-8.glb",
-   "tris": 6554,
-   "verts": 4797,
-   "bytes": 691996,
+   "tris": 6645,
+   "verts": 4956,
+   "bytes": 701708,
    "center_blender": [
     264.0,
     -360.0
@@ -7294,9 +7294,9 @@
    ],
    "objects_local": 2,
    "objects_foliage": 28,
-   "tris_estimate": 6554,
+   "tris_estimate": 6645,
    "stage_seconds": [
-    0.29,
+    0.26,
     0.0,
     0.02,
     0.0
@@ -7306,9 +7306,9 @@
    "cx": 5,
    "cy": -7,
    "file": "chunks/chunk_5_-7.glb",
-   "tris": 9340,
-   "verts": 8598,
-   "bytes": 899668,
+   "tris": 9743,
+   "verts": 8981,
+   "bytes": 930712,
    "center_blender": [
     264.0,
     -312.0
@@ -7320,9 +7320,9 @@
    ],
    "objects_local": 7,
    "objects_foliage": 23,
-   "tris_estimate": 9340,
+   "tris_estimate": 9743,
    "stage_seconds": [
-    1.14,
+    0.98,
     0.0,
     0.03,
     0.0
@@ -7332,9 +7332,9 @@
    "cx": 5,
    "cy": -6,
    "file": "chunks/chunk_5_-6.glb",
-   "tris": 5967,
-   "verts": 6799,
-   "bytes": 523940,
+   "tris": 6334,
+   "verts": 7134,
+   "bytes": 566996,
    "center_blender": [
     264.0,
     -264.0
@@ -7346,11 +7346,11 @@
    ],
    "objects_local": 6,
    "objects_foliage": 13,
-   "tris_estimate": 5967,
+   "tris_estimate": 6334,
    "stage_seconds": [
-    1.05,
-    0.01,
-    0.03,
+    0.85,
+    0.0,
+    0.02,
     0.0
    ]
   },
@@ -7358,9 +7358,9 @@
    "cx": 5,
    "cy": -5,
    "file": "chunks/chunk_5_-5.glb",
-   "tris": 7033,
-   "verts": 8237,
-   "bytes": 621108,
+   "tris": 7541,
+   "verts": 8758,
+   "bytes": 670916,
    "center_blender": [
     264.0,
     -216.0
@@ -7372,9 +7372,9 @@
    ],
    "objects_local": 9,
    "objects_foliage": 13,
-   "tris_estimate": 7033,
+   "tris_estimate": 7541,
    "stage_seconds": [
-    1.52,
+    1.27,
     0.0,
     0.03,
     0.0
@@ -7384,9 +7384,9 @@
    "cx": 5,
    "cy": -4,
    "file": "chunks/chunk_5_-4.glb",
-   "tris": 4197,
-   "verts": 4880,
-   "bytes": 384208,
+   "tris": 4446,
+   "verts": 5222,
+   "bytes": 409460,
    "center_blender": [
     264.0,
     -168.0
@@ -7398,9 +7398,9 @@
    ],
    "objects_local": 5,
    "objects_foliage": 7,
-   "tris_estimate": 4197,
+   "tris_estimate": 4446,
    "stage_seconds": [
-    0.74,
+    0.69,
     0.0,
     0.02,
     0.0
@@ -7410,9 +7410,9 @@
    "cx": 5,
    "cy": -3,
    "file": "chunks/chunk_5_-3.glb",
-   "tris": 7977,
-   "verts": 6257,
-   "bytes": 825576,
+   "tris": 8162,
+   "verts": 6436,
+   "bytes": 843684,
    "center_blender": [
     264.0,
     -120.0
@@ -7424,9 +7424,9 @@
    ],
    "objects_local": 4,
    "objects_foliage": 27,
-   "tris_estimate": 7977,
+   "tris_estimate": 8162,
    "stage_seconds": [
-    0.59,
+    0.55,
     0.0,
     0.03,
     0.0
@@ -7454,7 +7454,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.03,
+    0.02,
     0.0
    ]
   },
@@ -7610,7 +7610,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -7636,7 +7636,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -7774,9 +7774,9 @@
    "cx": 6,
    "cy": -6,
    "file": "chunks/chunk_6_-6.glb",
-   "tris": 3314,
-   "verts": 2916,
-   "bytes": 329212,
+   "tris": 3429,
+   "verts": 3070,
+   "bytes": 340124,
    "center_blender": [
     312.0,
     -264.0
@@ -7788,9 +7788,9 @@
    ],
    "objects_local": 3,
    "objects_foliage": 10,
-   "tris_estimate": 3314,
+   "tris_estimate": 3429,
    "stage_seconds": [
-    0.31,
+    0.29,
     0.0,
     0.01,
     0.0
@@ -7800,9 +7800,9 @@
    "cx": 6,
    "cy": -5,
    "file": "chunks/chunk_6_-5.glb",
-   "tris": 4939,
-   "verts": 4169,
-   "bytes": 490180,
+   "tris": 5105,
+   "verts": 4353,
+   "bytes": 506752,
    "center_blender": [
     312.0,
     -216.0
@@ -7814,9 +7814,9 @@
    ],
    "objects_local": 3,
    "objects_foliage": 14,
-   "tris_estimate": 4939,
+   "tris_estimate": 5105,
    "stage_seconds": [
-    0.47,
+    0.43,
     0.0,
     0.02,
     0.0
@@ -7844,7 +7844,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.02,
+    0.03,
     0.0
    ]
   },
@@ -7922,7 +7922,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -7974,7 +7974,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.04,
+    0.03,
     0.0
    ]
   },
@@ -8156,7 +8156,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.0,
+    0.01,
     0.0
    ]
   },
@@ -8338,7 +8338,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -8390,7 +8390,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -8468,7 +8468,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -8494,7 +8494,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -8546,7 +8546,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -8572,7 +8572,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -8650,7 +8650,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -8676,7 +8676,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -8702,7 +8702,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -8728,7 +8728,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -8988,7 +8988,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -9248,7 +9248,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -9274,7 +9274,7 @@
    "stage_seconds": [
     0.0,
     0.0,
-    0.01,
+    0.0,
     0.0
    ]
   },
@@ -9391,21 +9391,35 @@
   "x_min": -264.0,
   "y_min": -496.0,
   "fallback": -20.0,
-  "min_z": -24.505,
-  "max_z": -9.105,
-  "misses": 2051,
-  "format": "float32 little-endian, rows y_min..y_max, cols x_min..x_max"
+  "min_z": -24.494,
+  "max_z": -9.104,
+  "misses": 2047,
+  "filled_holes": 2047,
+  "height_source": "original undecimated ground mesh",
+  "surface_file": "terrain/ground_surface.json",
+  "surface_bin": "terrain/ground_surface.bin",
+  "surface_codes": {
+   "stone": 0,
+   "gravel": 1,
+   "grass": 2
+  },
+  "surface_counts": {
+   "2": 53784,
+   "1": 7196,
+   "0": 10314
+  },
+  "format": "float32 little-endian, rows y_min..y_max, cols x_min..x_max; holes filled at build time"
  },
  "foliage_proxy_templates": 69,
  "source_tris": 224259693,
- "mobile_tris": 3138993,
+ "mobile_tris": 3363240,
  "lod1": {
   "count": 37,
   "threshold": 15000,
   "ratio": 0.45,
-  "tris_sum": 912422,
-  "source_tris_sum": 1945663,
-  "bytes_sum": 78245664,
-  "reduction_of_source": 0.531
+  "tris_sum": 930056,
+  "source_tris_sum": 1985504,
+  "bytes_sum": 80128472,
+  "reduction_of_source": 0.5316
  }
 }
