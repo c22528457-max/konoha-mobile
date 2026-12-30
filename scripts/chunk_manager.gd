@@ -145,39 +145,19 @@ func _cell_priority(cell:Vector2i, center:Vector2i) -> float:
     var score:= tris * (1.0 + minf(local_objects, 64.0) * HOUSE_PRIORITY_PER_OBJECT)
     return score / (1.0 + maxf(0.0, dist - 1.0) * 0.12)
 func _compute_visible_cells(center:Vector2i) -> void:
-    # 保证原来的 3x3 视野不缩水；额外一圈按“面数预算增加三分之一”填入，
-    # 优先选房屋/大地块，用来补齐此前看不到的房屋。
+    # 完整加载 5×5 视野，不再按“面数预算”丢弃外圈街区。
+    # 这样房子和相邻街区不会因为预算被截掉；实际面数会明显高于旧版。
     var selected:Dictionary ={}
-    var baseline_tris:= base_tris
-    for dx in range(- BASE_VISIBLE_RADIUS, BASE_VISIBLE_RADIUS + 1):
-        for dy in range(- BASE_VISIBLE_RADIUS, BASE_VISIBLE_RADIUS + 1):
+    var total:= base_tris
+    for dx in range(- MAX_VISIBLE_RADIUS, MAX_VISIBLE_RADIUS + 1):
+        for dy in range(- MAX_VISIBLE_RADIUS, MAX_VISIBLE_RADIUS + 1):
             var cell:= center + Vector2i(dx, dy)
             if not chunks.has(cell):
                 continue
             selected[cell] = true
-            baseline_tris += _tris_for(cell, 0)
-    var extra_budget:= int(floor(float(baseline_tris) * (RENDER_BUDGET_GROWTH - 1.0)))
-    var candidates:Array =[]
-    for dx in range(- MAX_VISIBLE_RADIUS, MAX_VISIBLE_RADIUS + 1):
-        for dy in range(- MAX_VISIBLE_RADIUS, MAX_VISIBLE_RADIUS + 1):
-            if absi(dx) <= BASE_VISIBLE_RADIUS and absi(dy) <= BASE_VISIBLE_RADIUS:
-                continue
-            var cell2:= center + Vector2i(dx, dy)
-            if not chunks.has(cell2):
-                continue
-            candidates.append([_cell_priority(cell2, center), cell2])
-    candidates.sort_custom(func(a, b):return a[0] > b[0])
-    var spent:= 0
-    for item in candidates:
-        var cell3:Vector2i = item[1]
-        var cost:= _tris_for(cell3, _desired_lod(cell3, center))
-        if cost <= 0:
-            cost = 1
-        if spent + cost <= extra_budget:
-            selected[cell3] = true
-            spent += cost
+            total += _tris_for(cell, _desired_lod(cell, center))
     _visible_cells = selected
-    _render_budget = baseline_tris + extra_budget
+    _render_budget = total
 func _is_visible_cell(cell:Vector2i, center:Vector2i) -> bool:
     if _visible_cells.is_empty():
         return absi(cell.x - center.x) <= BASE_VISIBLE_RADIUS and absi(cell.y - center.y) <= BASE_VISIBLE_RADIUS

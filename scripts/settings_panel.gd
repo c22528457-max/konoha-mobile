@@ -139,7 +139,7 @@ func _build_ui() -> void:
     footer.add_theme_constant_override("separation", 14)
     footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
     vb.add_child(footer)
-    var note:= _label("提示：画质按钮同时决定 LOD 档位与默认分辨率；单独选分辨率不会改变 LOD 档位。", 13, Color("#8fa3bd"))
+    var note:= _label("提示：画质按钮决定默认 3D 分辨率；场景始终使用完整 LOD0，不再切远距 LOD1。", 13, Color("#8fa3bd"))
     note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     footer.add_child(note)
@@ -170,11 +170,12 @@ func set_values(fps:int, resolution:float) -> void:
     for k in _res_buttons.keys():
         (_res_buttons[k] as Button).set_pressed_no_signal(absf(float(k) - resolution) < 0.001)
     if _fps_info_label != null:
+        var cap_text:= "不限" if fps <= 0 else str(fps)
         var refresh:= DisplayServer.screen_get_refresh_rate()
         if refresh > 0.0:
-            _fps_info_label.text = "当前屏幕刷新率：%d Hz。实际帧率不会超过屏幕刷新率；「不限」会尽量跑满。" %[int(round(refresh))]
+            _fps_info_label.text = "当前帧率上限：%s 帧 · 当前屏幕刷新率：%d Hz。实际帧率不会超过屏幕刷新率；「不限」会自动请求最高刷新率。" %[cap_text, int(round(refresh))]
         else:
-            _fps_info_label.text = "未读取到屏幕刷新率；实际帧率以设备为准。"
+            _fps_info_label.text = "当前帧率上限：%s 帧；未读取到屏幕刷新率。" %[cap_text]
     if _res_info_label != null:
         var vp_size:= get_viewport().get_visible_rect().size
         var rw:= int(round(vp_size.x * resolution))

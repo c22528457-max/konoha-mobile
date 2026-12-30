@@ -55,6 +55,10 @@ var automation_input_guard:= false
 var effective_render_scale:= 0.8
 var target_render_scale:= 0.8
 var fps_limit:= 60
+var _display_rate_pending:= false
+var _display_rate_target:= 60
+var _display_rate_retry:= 0.0
+var _display_rate_attempts:= 0
 var game_started:= false
 var _ui_modal_open:= false
 var _cli_max_fps_present:= false
@@ -202,6 +206,8 @@ func _cancel_touch_controls() -> void:
 func _notification(what:int) -> void:
     if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
         _cancel_touch_controls()
+    elif what == NOTIFICATION_APPLICATION_FOCUS_IN or what == NOTIFICATION_WM_WINDOW_FOCUS_IN:
+        _request_display_refresh_rate(fps_limit)
 func _on_fps_selected(value:int) -> void:
     if automation_input_guard:
         return
@@ -209,6 +215,12 @@ func _on_fps_selected(value:int) -> void:
     apply_fps_limit(fps_limit)
     settings_panel.set_values(fps_limit, target_render_scale)
     _save_settings()
+    _refresh_fps_panel_later()
+func _refresh_fps_panel_later() -> void:
+    # 屏幕模式切换完成后，把设置面板里的“当前屏幕刷新率”刷新为真实值。
+    await get_tree().create_timer(0.6).timeout
+    if settings_panel != null:
+        settings_panel.set_values(fps_limit, target_render_scale)
 func _on_resolution_selected(value:float) -> void:
     if automation_input_guard:
         return
@@ -220,6 +232,93 @@ func apply_fps_limit(value:int) -> void:
         return
     Engine.max_fps = maxi(0, value)
     fps_limit = maxi(0, value)
+    _request_display_refresh_rate(fps_limit)
+func _request_display_refresh_rate(fps:int) -> void:
+    # Android 15 起，应用不主动请求时系统可能一直停在 60Hz。这里通过
+    # Surface.setFrameRate 把 90/120/144 的帧率上限真正传给显示系统。
+    if not OS.has_feature("android"):
+        return
+    _display_rate_target = fps
+    _display_rate_pending = true
+    _display_rate_retry = 0.0
+    _display_rate_attempts = 0
+    _try_apply_display_refresh_rate()
+func _try_apply_display_refresh_rate() -> void:
+    if not _display_rate_pending:
+        return
+    _display_rate_retry = 0.5
+    _display_rate_attempts += 1
+    if _apply_display_refresh_rate(_display_rate_target) or _display_rate_attempts >= 12:
+        _display_rate_pending = false
+func _android_max_refresh_rate(runtime) -> float:
+    var best:= 0.0
+    var activity = runtime.getActivity()
+    if activity == null or JavaClassWrapper.get_exception() != null:
+        return 0.0
+    var display = activity.getDisplay()
+    if display == null or JavaClassWrapper.get_exception() != null:
+        return 0.0
+    var modes = display.getSupportedModes()
+    if modes == null or JavaClassWrapper.get_exception() != null:
+        return 0.0
+    for mode in modes:
+        if mode == null:
+            continue
+        var r = mode.getRefreshRate()
+        if JavaClassWrapper.get_exception() != null:
+            return best
+        if r is float or r is int:
+            best = maxf(best, float(r))
+    return best
+func _apply_display_refresh_rate(fps:int) -> bool:
+    if not OS.has_feature("android"):
+        return false
+    if not Engine.has_singleton("AndroidRuntime"):
+        return false
+    var runtime = Engine.get_singleton("AndroidRuntime")
+    if runtime == null:
+        return false
+    var version = JavaClassWrapper.wrap("android.os.Build$VERSION")
+    if version == null or JavaClassWrapper.get_exception() != null:
+        return false
+    var sdk:= int(version.SDK_INT)
+    if sdk < 30:
+        return false
+    var context = runtime.getApplicationContext()
+    if context == null or JavaClassWrapper.get_exception() != null:
+        return false
+    var godot_class = JavaClassWrapper.wrap("org.godotengine.godot.Godot")
+    if godot_class == null or JavaClassWrapper.get_exception() != null:
+        return false
+    var godot = godot_class.getInstance(context)
+    if godot == null or JavaClassWrapper.get_exception() != null:
+        return false
+    var render_view = godot.getRenderView()
+    if render_view == null or JavaClassWrapper.get_exception() != null:
+        return false
+    var view = render_view.getView()
+    if view == null or JavaClassWrapper.get_exception() != null:
+        return false
+    var holder = view.getHolder()
+    if holder == null or JavaClassWrapper.get_exception() != null:
+        return false
+    var surface = holder.getSurface()
+    if surface == null or JavaClassWrapper.get_exception() != null:
+        return false
+    var valid = surface.isValid()
+    if JavaClassWrapper.get_exception() != null or not valid:
+        return false
+    var rate:= float(fps)
+    if fps <= 0:
+        rate = _android_max_refresh_rate(runtime)
+        if rate <= 0.0:
+            rate = 144.0
+    if sdk >= 31:
+        # CHANGE_FRAME_RATE_ALWAYS = 1，确保切换档位时屏幕真的换模式。
+        surface.setFrameRate(rate, 0, 1)
+    else:
+        surface.setFrameRate(rate, 0)
+    return JavaClassWrapper.get_exception() == null
 func _read_saved_settings() -> Dictionary:
     var out:={"fps_limit":60, "render_scale":-1.0, "render_manual":false, "quality_index":-1 }
     if automation_input_guard:
@@ -409,11 +508,9 @@ func set_render_target(scale:float, update_panel:= true, manual:= false) -> void
         vp.scaling_3d_scale = target_render_scale
     if update_panel and settings_panel != null:
         settings_panel.set_values(fps_limit, target_render_scale)
-func _lod_policy_for_quality(index:int) -> int:
-    if index <= 0:
-        return 2
-    if index == 1:
-        return 1
+func _lod_policy_for_quality(_index:int) -> int:
+    # 房屋碎片主要来自远距离 LOD1。这里始终使用完整 LOD0；
+    # 画质按钮只负责默认 3D 渲染分辨率。
     return 0
 func _on_quality_changed(index:int, _quality_name:String) -> void:
     if automation_input_guard:
@@ -515,6 +612,10 @@ func _handle_screen_drag(e:InputEventScreenDrag) -> void:
 func _process(delta:float) -> void:
     if not startup_done or player == null or camera_rig == null:
         return
+    if _display_rate_pending:
+        _display_rate_retry -= delta
+        if _display_rate_retry <= 0.0:
+            _try_apply_display_refresh_rate()
     if not game_started:
         return
     if _ui_modal_open:
