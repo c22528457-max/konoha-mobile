@@ -1,27 +1,33 @@
-# 木叶村 · 掌上漫游（Godot 源码重建）
+# 木叶村 · 忍界生存战（KonohaMobile）0.8.1 Godot 源码重建
 
-从 `konoha-mobile-release-test.apk`（2026-12-28 版）中提取并重建的 Godot 工程：
+从 `KonohaMobile-0.8.1.apk`（包名 `com.konoha.village.explore`，versionName `0.8.1`，versionCode 11）中提取并重建的 Godot 4.8 工程源码。
 
-- `project.godot`：从二进制工程配置还原。
-- `scripts/*.gd`：从 APK 的 GDScript 字节码重建的源码（格式经过整理，可能含少量可读性差异）。
-- `shaders/paper.gdshader`、`assets/*.json`、`assets/terrain/*`、`assets/audio/*`、`assets/ui/konoha_panorama.png`：随包资源。
-- `assets/colliders.res`：随包的碰撞数据资源（`.res` 二进制）。
-- `scenes/main.tscn`：根据主场景中的 `KonohaMobile` 节点重建。
+## 已还原
 
-说明：APK 中只保留了模型场景的二进制导入产物（`.godot/imported/chunk_*.scn`、`base.glb-*.scn`），未包含原始 `.glb` 文件；若需要完整运行场景，需要从原工程补充 `assets/base.glb` 与 `assets/chunks/*.glb`。
+- `project.godot`：从 APK 的 `project.binary` 还原（名称、版本 0.8.1、主场景、特性、窗口和渲染配置）。
+- `scripts/*.gd`：22 个脚本，从 APK 的 GDScript 字节码（`.gdc`）重建。
+- `scenes/main.tscn`：从主场景二进制还原，根节点 `KonohaMain` 挂载 `scripts/main.gd`。
+- `shaders/`：`paper.gdshader`、`paper_fast.gdshader`、`ui_gradient.gdshader`。
+- `assets/*.json`：`game.json`、`manifest.json`、角色清单、可破坏区块清单、地形高度、树木实例、火影岩地图数据。
+- `assets/collision/`：529 个区块碰撞数据（`.bin`）。
+- `assets/audio/`：21 个音效/BGM，由随包 QOA（`.sample`）解码为 WAV。
+- `assets/ui/icon.svg`：随包图标。
 
-## 2026-12-29 修改（0.2.2）
+## 未包含
 
-- **场景面数**：可见街区不再按 1/3 面数预算丢弃外圈，5×5 视野全部以完整 LOD0 加载；画质按钮只决定默认 3D 分辨率，不再切远距 LOD1。HUD 的“场景”面数和“上限”会同步提高，出生点约 130 万面。
-- **高刷新率**：帧率档位 30/45/60/90/120/144/不限；设置帧率时通过 Android `Surface.setFrameRate` 主动请求屏幕切换到对应刷新率（Android 15+ 不请求会一直停在 60Hz），HUD 和设置面板会显示当前屏幕 Hz。选择“不限”会请求设备支持的最高刷新率。
-- **注意**：房屋墙体和地面碎片是上一版减面资产里已经存在的缺口，APK 里没有更高精度的源模型；只提高加载面数不能凭空恢复被减掉的三角面，需要重新从原始 Blender 源文件导出高模。
+APK 里只保留了模型和图片的二进制导入产物（`.godot/imported/` 下的 `.scn`、`.ctex`），没有原始 `.glb` 和原图。因此仓库未包含：
 
-## 2026-12-28 修改
+- `assets/actors/*.glb`、`assets/chunks/*.glb`、`assets/base*.glb`、`assets/terrain.glb`、`assets/maps/hokage_rock/*.glb` 等模型；
+- 角色/怪物贴图、场景贴图、`assets/ui/vista_hero.*`、`assets/ui/heroes/*.png` 等图片；
+- `.godot/` 导入缓存。
 
-- **移动键**：打开设置时清空摇杆/触摸状态并隐藏摇杆，关闭设置时再清一次，避免设置面板吞掉触摸抬起事件后角色持续移动。
-- **帧率选择**：`project.godot` 中关闭 Android Swappy 的自动降帧模式（`swappy_mode=0`），帧率上限改为更精确地按 `Engine.max_fps` 执行；设置面板增加「不限」与当前屏幕刷新率提示。
-- **分辨率**：手动选择 3D 渲染分辨率后会固定该比例，不再被自适应降分辨率覆盖；HUD 与设置面板会显示实际 3D 渲染像素尺寸。切回画质按钮会恢复该档位默认分辨率。
-- **房屋显示**：可见区块从 3×3 扩展为带面数预算的外圈，额外区块的三角面预算约为原 3×3 视野的 1/3；外圈按「区块三角面数 + 本地物件（房屋）数量」优先级选择，本地物件多的房屋区块不切 LOD1。
-- **地面碎块**：已移除运行时的三角形删除逻辑，避免把地形/河岸的面误删成破洞；地形面优先保留完整。
-- **桥**：视频中卡住玩家的木桥位于地图 (-242, 217) 一带。该桥桥面比河床高约 1.6 米，原高度场仍是河床高度，角色会陷在桥面以下并卡住；现在把桥面走廊抬到桥板高度（-22.80），并在两端做缓坡衔接原地形。移除了额外的平顶桥高度覆盖，避免制造新的桥头陡坎。
-- **小地图**：HUD 左上信息面板下方新增实时小地图；底图由地形高度/地表数据生成，地标用圆点标出，玩家位置和朝向用旋转的小苦无实时显示（镜头朝北时苦无尖朝上）。
+当前工程可用来阅读/检查脚本，但不能直接跑出完整画面；补齐上述资源后可恢复。
+
+## 还原说明
+
+- GDScript 由 token 化字节码重建，语句、常量、缩进按原字节码恢复；空白和部分括号间距与原始手写源码可能有细微差别。
+- 22 个脚本均通过 Godot 4.8 `--check-only` 语法检查。
+- 0.8.1 包含战斗模式、4 个可玩角色（鸣人/佐助/小樱/斑）、六道佩恩 Boss/过场、探索与英雄选择等脚本。
+- 版本号以 `project.godot` 和 `assets/game.json` 中的 `0.8.1` 为准。
+
+旧版（0.2.x）重建源码保留在 Git 历史及 `v0.2.2` 标签中。

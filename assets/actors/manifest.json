@@ -1,0 +1,2063 @@
+{
+  "schema": "konoha-mobile.model_assets.v1",
+  "generated_at": "2026-12-29T12:07:33+08:00",
+  "workspace": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\work\\konoha-mobile",
+  "generator": "Blender 5.1.1 headless + Python/Pillow GLB tooling",
+  "coordinate_system": {
+    "up": "+Y",
+    "handedness": "right-handed (glTF 2.0)",
+    "forward": "-Z",
+    "note": "所有输出模型正面朝 glTF -Z = Godot -Z（Godot 的默认 forward）。根节点 TRS 均为 identity（已烘焙），Godot 直接实例化即可，无需额外旋转。",
+    "origin": "X/Z 包围盒中心为 0，最低点 Y=0（bottom-center）；0.001 m 容差内验证通过。",
+    "units": "meter"
+  },
+  "outputs": [
+    "hero_naruto.glb",
+    "hero_sasuke.glb",
+    "hero_sakura.glb",
+    "hero_madara.glb",
+    "monster_rhino.glb",
+    "monster_crab.glb",
+    "monster_panda.glb",
+    "monster_chameleon.glb"
+  ],
+  "heroes": [
+    "hero_naruto",
+    "hero_sasuke",
+    "hero_sakura",
+    "hero_madara"
+  ],
+  "monsters": [
+    "monster_rhino",
+    "monster_crab",
+    "monster_panda",
+    "monster_chameleon"
+  ],
+  "assets": {
+    "hero_naruto": {
+      "id": "hero_naruto",
+      "role": "hero",
+      "file": "hero_naruto.glb",
+      "file_size_bytes": 215652,
+      "sha256": "851edfa37e66b72633a1617ad8ca9130bfcb5e3b194ccb0a453fcb499dfdcf23",
+      "source": {
+        "file": "naruto_shippuden-_naruto.glb",
+        "sha256": "515d27cff2e910d02bf86cf37010ae1197536581fc79161937b2cd9faa04ef7c",
+        "size_bytes": 237232,
+        "node_order": "glTF nodes 2–5: Object_2..Object_5（mesh Object_0..Object_3），全部合并为 1 个 mesh",
+        "extraction": "整个独立 Naruto 模型（4 个 mesh 全部保留并合并）"
+      },
+      "tris": 3537,
+      "verts": 4404,
+      "triangle_budget": 35000,
+      "triangle_budget_ok": true,
+      "dimensions_m": {
+        "width_x": 1.6027,
+        "height_y": 1.7375,
+        "depth_z": 0.4432
+      },
+      "bbox_min_m": [
+        -0.8013,
+        0.0,
+        -0.2216
+      ],
+      "bbox_max_m": [
+        0.8013,
+        1.7375,
+        0.2216
+      ],
+      "origin": {
+        "x_center_m": 0.0,
+        "z_center_m": 0.0,
+        "min_y_m": 0.0,
+        "description": "X/Z bbox center at 0, lowest point Y=0 (bottom-center)"
+      },
+      "facing": "-Z",
+      "facing_description": "front faces glTF -Z = Godot -Z (game-forward). Root node transforms are identity; no extra rotation needed in Godot.",
+      "source_facing": "+Z",
+      "rotation_applied_about_up_deg": 180.0,
+      "uniform_scale_applied": 1.00117,
+      "scale_applied": 1.00117,
+      "unit": "meter",
+      "size_targets": {
+        "height_m": [
+          1.65,
+          1.8
+        ]
+      },
+      "size_target_met": true,
+      "size_note": "原高 1.7355 m，微调 ×1.00117 → 1.7375 m；T-pose 双臂展开宽 1.60 m。",
+      "materials": 4,
+      "texture_count": 3,
+      "textures": [
+        {
+          "image": "tex_00",
+          "roles": [
+            "baseColor"
+          ],
+          "materials": [
+            "nrt_eye.png.001_nrt_eye.png"
+          ],
+          "size": "128x64",
+          "mime": "image/png",
+          "bytes": 6232
+        },
+        {
+          "image": "tex_01",
+          "roles": [
+            "baseColor"
+          ],
+          "materials": [
+            "nrt_tex01.png_nrt_tex01.png"
+          ],
+          "size": "256x256",
+          "mime": "image/png",
+          "bytes": 17514
+        },
+        {
+          "image": "tex_02",
+          "roles": [
+            "baseColor"
+          ],
+          "materials": [
+            "nrt_tex02.png_nrt_tex02.png",
+            "nrta_tex2.png_nrt_tex02.png"
+          ],
+          "size": "256x256",
+          "mime": "image/png",
+          "bytes": 25316
+        }
+      ],
+      "max_texture_dim": 256,
+      "extensions_used": [],
+      "extensions_required": [],
+      "animations": [],
+      "skeleton": null,
+      "nodes": 1,
+      "meshes": 1,
+      "scenes": 1,
+      "animations_note": "源文件无骨骼、无动画；输出为静态单 mesh（保留 T-pose）。",
+      "modifications": [
+        "4 个 mesh 合并为 1 个（4 个材质槽，3 张 PNG 保持原分辨率/原字节）",
+        "绕竖直轴旋转 180°（+Z → -Z）",
+        "等比缩放 ×1.00117",
+        "包围盒 X/Z 居中、最低点 Y=0"
+      ],
+      "risks": [
+        "T-pose 静态模型，无骨骼/动画；游戏内需程序化摆动或后续绑定",
+        "贴图仅 128×64 / 256×256，近景会偏糊（源文件即如此）"
+      ],
+      "preview": "previews/hero_naruto.png",
+      "blender_reimport": {
+        "tris": 3537,
+        "verts": 4404,
+        "dims_m": [
+          1.6026,
+          1.7375,
+          0.4432
+        ],
+        "origin_ok": true,
+        "cameras": 0,
+        "lights": 0,
+        "animations": []
+      }
+    },
+    "hero_sasuke": {
+      "id": "hero_sasuke",
+      "role": "hero",
+      "file": "hero_sasuke.glb",
+      "file_size_bytes": 396788,
+      "sha256": "906dc249bb8f64f9c6dd9f7b511d313c3d7f9236da1e776563116d87a7dac4bf",
+      "source": {
+        "file": "narutoteam7.glb",
+        "sha256": "05aa92d236d2b77e0604fd914d7d30e05b103e1d238d1357577d0ab7aff4c428",
+        "size_bytes": 2167088,
+        "node_order": "narutoteam7.glb 单一 mesh Object_2 → 按 X 聚类的第 3 簇（从左往右第 3 个）；原始 X 20.49..112.27",
+        "extraction": "仅取第 3 个角色（佐助）的所有面；其余 3 人剔除；包含其手中的刀，以及刀旁 1 个 6 顶点游离小片"
+      },
+      "tris": 17296,
+      "verts": 12166,
+      "triangle_budget": 35000,
+      "triangle_budget_ok": true,
+      "dimensions_m": {
+        "width_x": 0.9256,
+        "height_y": 1.75,
+        "depth_z": 0.67
+      },
+      "bbox_min_m": [
+        -0.4628,
+        0.0,
+        -0.335
+      ],
+      "bbox_max_m": [
+        0.4628,
+        1.75,
+        0.335
+      ],
+      "origin": {
+        "x_center_m": 0.0,
+        "z_center_m": 0.0,
+        "min_y_m": 0.0,
+        "description": "X/Z bbox center at 0, lowest point Y=0 (bottom-center)"
+      },
+      "facing": "-Z",
+      "facing_description": "front faces glTF -Z = Godot -Z (game-forward). Root node transforms are identity; no extra rotation needed in Godot.",
+      "source_facing": "+Z",
+      "rotation_applied_about_up_deg": 180.0,
+      "uniform_scale_applied": 0.010085,
+      "scale_applied": 0.010085,
+      "unit": "meter",
+      "size_targets": {
+        "height_m": [
+          1.65,
+          1.8
+        ]
+      },
+      "size_target_met": true,
+      "size_note": "第 3 簇原始高 173.52（约 cm）→ ×0.010085 → 1.75 m；含刀宽 0.9256 m、深 0.67 m。",
+      "materials": 1,
+      "texture_count": 0,
+      "textures": [],
+      "max_texture_dim": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "animations": [],
+      "skeleton": null,
+      "nodes": 1,
+      "meshes": 1,
+      "scenes": 1,
+      "animations_note": "源无骨骼/动画；为原模型中佐助的持刀静态姿势（非 T-pose）。输出单 mesh。",
+      "modifications": [
+        "从 Team7 合并网格中按 X 聚类拆出第 3 簇（17,296 面 / 12,166 顶点）",
+        "绕竖直轴旋转 180°",
+        "等比缩放 ×0.010085 → 高 1.75 m",
+        "包围盒 X/Z 居中、最低点 Y=0",
+        "未添加任何贴图/上色（源无贴图）"
+      ],
+      "risks": [
+        "【无贴图/纯白】源 narutoteam7.glb 没有贴图、UV、顶点色，材质仅为默认白色；无法还原佐助的蓝/黑配色",
+        "静态动作姿势，无骨骼与动画",
+        "身份由轮廓判定（持刀、绳结腰带、高领、长刘海）；详见 team7 顺序章节"
+      ],
+      "preview": "previews/hero_sasuke.png",
+      "blender_reimport": {
+        "tris": 17296,
+        "verts": 12166,
+        "dims_m": [
+          0.9256,
+          1.75,
+          0.67
+        ],
+        "origin_ok": true,
+        "cameras": 0,
+        "lights": 0,
+        "animations": []
+      }
+    },
+    "hero_sakura": {
+      "id": "hero_sakura",
+      "role": "hero",
+      "file": "hero_sakura.glb",
+      "file_size_bytes": 395404,
+      "sha256": "8bd5821ae484fac61f96ce4a1f9097d57d1c3e6ac40ed89eb75619e0205eba81",
+      "source": {
+        "file": "narutoteam7.glb",
+        "sha256": "05aa92d236d2b77e0604fd914d7d30e05b103e1d238d1357577d0ab7aff4c428",
+        "size_bytes": 2167088,
+        "node_order": "narutoteam7.glb 单一 mesh Object_2 → 按 X 聚类的第 4 簇（从左往右第 4 个，不是第 2 个）；原始 X 130.09..192.72",
+        "extraction": "仅取第 4 个角色（小樱）的所有面；其余 3 人剔除；包含其短裙/短裤与绑带"
+      },
+      "tris": 17185,
+      "verts": 12136,
+      "triangle_budget": 35000,
+      "triangle_budget_ok": true,
+      "dimensions_m": {
+        "width_x": 0.6533,
+        "height_y": 1.66,
+        "depth_z": 0.4551
+      },
+      "bbox_min_m": [
+        -0.3266,
+        0.0,
+        -0.2275
+      ],
+      "bbox_max_m": [
+        0.3266,
+        1.66,
+        0.2275
+      ],
+      "origin": {
+        "x_center_m": 0.0,
+        "z_center_m": 0.0,
+        "min_y_m": 0.0,
+        "description": "X/Z bbox center at 0, lowest point Y=0 (bottom-center)"
+      },
+      "facing": "-Z",
+      "facing_description": "front faces glTF -Z = Godot -Z (game-forward). Root node transforms are identity; no extra rotation needed in Godot.",
+      "source_facing": "+Z",
+      "rotation_applied_about_up_deg": 180.0,
+      "uniform_scale_applied": 0.010431,
+      "scale_applied": 0.010431,
+      "unit": "meter",
+      "size_targets": {
+        "height_m": [
+          1.65,
+          1.8
+        ]
+      },
+      "size_target_met": true,
+      "size_note": "第 4 簇原始高 159.14（约 cm）→ ×0.010431 → 1.66 m；宽 0.6533 m、深 0.4551 m。",
+      "materials": 1,
+      "texture_count": 0,
+      "textures": [],
+      "max_texture_dim": 0,
+      "extensions_used": [],
+      "extensions_required": [],
+      "animations": [],
+      "skeleton": null,
+      "nodes": 1,
+      "meshes": 1,
+      "scenes": 1,
+      "animations_note": "源无骨骼/动画；为原模型中小樱的结印静态姿势。输出单 mesh。",
+      "modifications": [
+        "从 Team7 合并网格中按 X 聚类拆出第 4 簇（17,185 面 / 12,136 顶点）",
+        "绕竖直轴旋转 180°",
+        "等比缩放 ×0.010431 → 高 1.66 m",
+        "包围盒 X/Z 居中、最低点 Y=0",
+        "未添加任何贴图/上色（源无贴图）"
+      ],
+      "risks": [
+        "【无贴图/纯白】源模型无贴图/顶点色，无法还原小樱的粉发/红衣配色",
+        "静态动作姿势，无骨骼与动画",
+        "“小樱通常是第 2 个”的前提不成立：本文件第 2 个是鸣人，第 4 个才是小樱；已按身份提取第 4 簇（见报告 3 节）"
+      ],
+      "preview": "previews/hero_sakura.png",
+      "blender_reimport": {
+        "tris": 17185,
+        "verts": 12136,
+        "dims_m": [
+          0.6532,
+          1.66,
+          0.455
+        ],
+        "origin_ok": true,
+        "cameras": 0,
+        "lights": 0,
+        "animations": []
+      }
+    },
+    "hero_madara": {
+      "id": "hero_madara",
+      "role": "hero",
+      "file": "hero_madara.glb",
+      "file_size_bytes": 2840476,
+      "sha256": "a42b09dacb98c7357c7edd6a3fcb59119eebc354e96278a82bd455e1714d0b62",
+      "source": {
+        "file": "jump_force__uchiha_madara___3d_model_by_misakimo.glb",
+        "sha256": "8783ee0930bc69e237a1477884f868711967b415d5f9c8892b7c44b042f4ec50",
+        "size_bytes": 29759308,
+        "node_order": "保留 12/22 个 mesh/node：Object_259(face), Object_260(眉毛/发际), Object_261(口腔), Object_277(头发 hair.001), Object_278(眼睛 Material #125), Object_279(body), Object_280(cloth), Object_281(skirt), Object_282(pants), Object_283(armor_up), Object_284(armor_down.001), Object_286(武器/团扇+长柄)",
+        "extraction": "Madara 本体（form0 衣装+面部）+ 背后团扇/长柄武器；剔除须佐能乎手臂 2 件、损坏态重复衣装 5 件、3 套眼部变体、其余变体材质"
+      },
+      "tris": 65225,
+      "verts": 39666,
+      "triangle_budget": 90000,
+      "triangle_budget_ok": true,
+      "dimensions_m": {
+        "width_x": 1.3911,
+        "height_y": 1.9717,
+        "depth_z": 0.5782
+      },
+      "bbox_min_m": [
+        -0.6956,
+        0.0,
+        -0.2891
+      ],
+      "bbox_max_m": [
+        0.6956,
+        1.9717,
+        0.2891
+      ],
+      "origin": {
+        "x_center_m": 0.0,
+        "z_center_m": 0.0,
+        "min_y_m": 0.0,
+        "description": "X/Z bbox center at 0, lowest point Y=0 (bottom-center)"
+      },
+      "facing": "-Z",
+      "facing_description": "front faces glTF -Z = Godot -Z (game-forward). Root node transforms are identity; no extra rotation needed in Godot.",
+      "source_facing": "+Z",
+      "rotation_applied_about_up_deg": 180.0,
+      "uniform_scale_applied": 0.399496,
+      "scale_applied": 0.399496,
+      "unit": "meter",
+      "size_targets": {
+        "character_height_m": 1.85,
+        "bbox_height_incl_weapon_m": 1.9717,
+        "tris_max": 90000
+      },
+      "size_target_met": true,
+      "size_note": "角色本体（脚底→发顶）4.6308 → ×0.399496 → 1.85 m；背后武器顶端使包围盒高 1.9717 m；包围盒宽 1.3911 m、深 0.5782 m。",
+      "materials": 12,
+      "texture_count": 22,
+      "textures": [
+        {
+          "image": "tex_07",
+          "roles": [
+            "normal"
+          ],
+          "materials": [
+            "MI_chr1050_armor_up"
+          ],
+          "size": "512x512",
+          "mime": "image/jpeg",
+          "bytes": 50510
+        },
+        {
+          "image": "tex_06",
+          "roles": [
+            "baseColor"
+          ],
+          "materials": [
+            "MI_chr1050_armor_up"
+          ],
+          "size": "512x512",
+          "mime": "image/jpeg",
+          "bytes": 42731
+        },
+        {
+          "image": "tex_02",
+          "roles": [
+            "normal"
+          ],
+          "materials": [
+            "MI_chr1050_face"
+          ],
+          "size": "512x512",
+          "mime": "image/jpeg",
+          "bytes": 48669
+        },
+        {
+          "image": "tex_00",
+          "roles": [
+            "baseColor"
+          ],
+          "materials": [
+            "MI_chr1050_face"
+          ],
+          "size": "512x512",
+          "mime": "image/jpeg",
+          "bytes": 31176
+        },
+        {
+          "image": "tex_01",
+          "roles": [
+            "metallicRoughness"
+          ],
+          "materials": [
+            "MI_chr1050_face"
+          ],
+          "size": "256x256",
+          "mime": "image/jpeg",
+          "bytes": 6590
+        },
+        {
+          "image": "tex_03",
+          "roles": [
+            "baseColor"
+          ],
+          "materials": [
+            "MI_chr1050_hair",
+            "MI_chr1050_hair.001"
+          ],
+          "size": "512x512",
+          "mime": "image/jpeg",
+          "bytes": 20488
+        },
+        {
+          "image": "tex_14",
+          "roles": [
+            "normal"
+          ],
+          "materials": [
+            "MI_chr1050_hair.001"
+          ],
+          "size": "512x512",
+          "mime": "image/jpeg",
+          "bytes": 57920
+        },
+        {
+          "image": "tex_17",
+          "roles": [
+            "specularTexture"
+          ],
+          "materials": [
+            "Material_125"
+          ],
+          "size": "256x256",
+          "mime": "image/png",
+          "bytes": 17911
+        },
+        {
+          "image": "Image_15",
+          "roles": [
+            "baseColor"
+          ],
+          "materials": [
+            "Material_125"
+          ],
+          "size": "512x512",
+          "mime": "image/png",
+          "bytes": 66455
+        },
+        {
+          "image": "tex_16",
+          "roles": [
+            "metallicRoughness"
+          ],
+          "materials": [
+            "Material_125"
+          ],
+          "size": "256x256",
+          "mime": "image/jpeg",
+          "bytes": 1451
+        },
+        {
+          "image": "tex_19",
+          "roles": [
+            "normal"
+          ],
+          "materials": [
+            "MI_chr1050_body"
+          ],
+          "size": "512x512",
+          "mime": "image/jpeg",
+          "bytes": 41099
+        },
+        {
+          "image": "tex_18",
+          "roles": [
+            "baseColor"
+          ],
+          "materials": [
+            "MI_chr1050_body"
+          ],
+          "size": "512x512",
+          "mime": "image/jpeg",
+          "bytes": 36185
+        },
+        {
+          "image": "tex_11",
+          "roles": [
+            "normal"
+          ],
+          "materials": [
+            "MI_chr1050_cloth"
+          ],
+          "size": "512x512",
+          "mime": "image/jpeg",
+          "bytes": 61268
+        },
+        {
+          "image": "tex_10",
+          "roles": [
+            "baseColor"
+          ],
+          "materials": [
+            "MI_chr1050_cloth"
+          ],
+          "size": "512x512",
+          "mime": "image/jpeg",
+          "bytes": 35211
+        },
+        {
+          "image": "tex_13",
+          "roles": [
+            "normal"
+          ],
+          "materials": [
+            "MI_chr1050_skirt"
+          ],
+          "size": "512x512",
+          "mime": "image/jpeg",
+          "bytes": 44387
+        },
+        {
+          "image": "tex_12",
+          "roles": [
+            "baseColor"
+          ],
+          "materials": [
+            "MI_chr1050_skirt"
+          ],
+          "size": "512x512",
+          "mime": "image/jpeg",
+          "bytes": 36029
+        },
+        {
+          "image": "tex_21",
+          "roles": [
+            "normal"
+          ],
+          "materials": [
+            "MI_chr1050_pants"
+          ],
+          "size": "512x512",
+          "mime": "image/jpeg",
+          "bytes": 61898
+        },
+        {
+          "image": "tex_20",
+          "roles": [
+            "baseColor"
+          ],
+          "materials": [
+            "MI_chr1050_pants"
+          ],
+          "size": "512x512",
+          "mime": "image/jpeg",
+          "bytes": 40874
+        },
+        {
+          "image": "tex_09",
+          "roles": [
+            "normal"
+          ],
+          "materials": [
+            "MI_chr1050_armor_down.001"
+          ],
+          "size": "512x512",
+          "mime": "image/jpeg",
+          "bytes": 57290
+        },
+        {
+          "image": "tex_08",
+          "roles": [
+            "baseColor"
+          ],
+          "materials": [
+            "MI_chr1050_armor_down.001"
+          ],
+          "size": "512x512",
+          "mime": "image/jpeg",
+          "bytes": 47309
+        },
+        {
+          "image": "tex_23",
+          "roles": [
+            "normal"
+          ],
+          "materials": [
+            "MI_chr1050_weapon"
+          ],
+          "size": "512x256",
+          "mime": "image/jpeg",
+          "bytes": 16385
+        },
+        {
+          "image": "tex_22",
+          "roles": [
+            "baseColor"
+          ],
+          "materials": [
+            "MI_chr1050_weapon"
+          ],
+          "size": "512x256",
+          "mime": "image/jpeg",
+          "bytes": 23813
+        }
+      ],
+      "max_texture_dim": 512,
+      "extensions_used": [
+        "KHR_materials_clearcoat",
+        "KHR_materials_specular"
+      ],
+      "extensions_required": [],
+      "animations": [],
+      "skeleton": null,
+      "nodes": 1,
+      "meshes": 1,
+      "scenes": 1,
+      "animations_note": "源文件 0 段动画；253 骨骼仅用于绑定静止姿态，已在导出前烘焙并移除（不导出骨架）。",
+      "modifications": [
+        "仅保留 12 个 mesh；剔除：须佐手臂 2 件（Object_266/271，12,268 tris）、damage 变体 5 件（7,255 tris）、眼_01/02/00 变体 3 件（6,336 tris）",
+        "将 Armature 修改器在 rest pose 下烘焙进网格，删除 253 关节骨架与自定义形状 Icosphere",
+        "头发 hair.001 Decimate(Collapse) 0.5：54,464 → 27,232 tris；模型总面数 92,457 → 65,225 tris",
+        "12 mesh 合并为 1 个（12 材质槽）",
+        "贴图：22 张（21 JPEG + 1 张原 512 PNG 眼部虹膜），单张 ≤512；全部为内嵌 PNG/JPEG，无外部依赖",
+        "绕竖直轴旋转 180°；等比缩放 ×0.399496；包围盒 X/Z 居中、最低点 Y=0"
+      ],
+      "risks": [
+        "保留 12 个材质 slot（22 张贴图），draw call 偏多，不符合现有 docs 的“单角色≤1材质/图集”建议；如需进一步压缩可在 Godot 中合批或烘焙图集",
+        "源模型部分材质带 KHR_materials_specular/clearcoat，导出后仅部分保留（Material_125/pants/weapon）；其余材质以基础 PBR 参数+法线/基色贴图呈现，预览观感正常",
+        "源 PBR 参数中 hair.001/pants 金属度较高（0.907/0.924），在无反射环境光下可能更暗；建议 Godot 中提供环境反射或把 metallic 调低",
+        "头发经过 50% 减面（27,232 tris）；近看发梢细节略减，预览轮廓正常",
+        "静态 A-pose，无骨骼/动画"
+      ],
+      "preview": "previews/hero_madara.png",
+      "blender_reimport": {
+        "tris": 65225,
+        "verts": 39666,
+        "dims_m": [
+          1.3912,
+          1.9717,
+          0.5782
+        ],
+        "origin_ok": true,
+        "cameras": 0,
+        "lights": 0,
+        "animations": []
+      }
+    },
+    "monster_rhino": {
+      "id": "monster_rhino",
+      "role": "monster",
+      "file": "monster_rhino.glb",
+      "file_size_bytes": 119664,
+      "sha256": "5100c851bd993ba4b137aa026d0620d45f9da06d0b928cd804fd76a1f51d0959",
+      "source": {
+        "file": "xiniu.glb",
+        "sha256": "ca67bcbc91ed4364c7a5972bd5f12d547d177df4e326d917852196aa70889ac3",
+        "size_bytes": 351084,
+        "node_order": "仅 Object_6 / mesh Rhino_Rhino_boss_0（主犀牛）；剔除 node 50 XinZang_Heart_0 与 node 52 XinZangFangDa_Heart_0（两颗心脏部件）",
+        "extraction": "主犀牛网格；烘焙 49 关节绑定的 rest pose；删除骨架与 2 个心脏部件"
+      },
+      "tris": 1122,
+      "verts": 725,
+      "triangle_budget": 45000,
+      "triangle_budget_ok": true,
+      "dimensions_m": {
+        "width_x": 0.8218,
+        "height_y": 1.2,
+        "depth_z": 2.3616
+      },
+      "bbox_min_m": [
+        -0.4109,
+        0.0,
+        -1.1808
+      ],
+      "bbox_max_m": [
+        0.4109,
+        1.2,
+        1.1808
+      ],
+      "origin": {
+        "x_center_m": 0.0,
+        "z_center_m": 0.0,
+        "min_y_m": 0.0,
+        "description": "X/Z bbox center at 0, lowest point Y=0 (bottom-center)"
+      },
+      "facing": "-Z",
+      "facing_description": "front faces glTF -Z = Godot -Z (game-forward). Root node transforms are identity; no extra rotation needed in Godot.",
+      "source_facing": "+Z",
+      "rotation_applied_about_up_deg": 180.0,
+      "uniform_scale_applied": 12.014665,
+      "scale_applied": 12.014665,
+      "unit": "meter",
+      "size_targets": {
+        "length_m": [
+          1.6,
+          1.9
+        ],
+        "height_m": [
+          1.2,
+          1.5
+        ]
+      },
+      "size_target_met": false,
+      "size_note": "高度 1.20 m（目标下限）；长 2.3616 m（含尾/角，超出建议上限 1.9 m）；宽 0.8218 m。原因：源模型 长:高 = 1.97:1，等比缩放无法同时落在两组范围。",
+      "materials": 1,
+      "texture_count": 1,
+      "textures": [
+        {
+          "image": "tex_00",
+          "roles": [
+            "baseColor"
+          ],
+          "materials": [
+            "Rhino_boss"
+          ],
+          "size": "512x512",
+          "mime": "image/jpeg",
+          "bytes": 82389
+        }
+      ],
+      "max_texture_dim": 512,
+      "extensions_used": [],
+      "extensions_required": [],
+      "animations": [],
+      "skeleton": null,
+      "nodes": 1,
+      "meshes": 1,
+      "scenes": 1,
+      "animations_note": "源无动画；49 骨骼仅绑定静止姿态，已烘焙并移除。输出为静态单 mesh。",
+      "modifications": [
+        "仅保留主犀牛 1,122 tris（剔除 2 颗心脏共 1,536 tris；另有 2 个材质）",
+        "Armature 修改器烘焙 rest pose 后删除 49 关节骨架及导入器 Icosphere 辅助物",
+        "绕竖直轴旋转 180°（+Z → -Z）",
+        "等比缩放 ×12.014665，以高度 1.20 m 为基准",
+        "贴图 512² PNG → 512² JPEG q90（82,389 B，源 211,557 B）",
+        "包围盒 X/Z 居中、最低点 Y=0"
+      ],
+      "risks": [
+        "【尺寸规范冲突】长 2.36 m 超出 1.6–1.9 m 建议；若必须优先长度：整体缩放 ×0.804 → 长 1.90 m、高 0.965 m（低于 1.2 m 高度下限）。待 lead 决策，manifest 记录两种比例换算",
+        "极低模：1,122 tris / 725 顶点；近景轮廓较方，贴图 512×512，细节有限（源资产如此）",
+        "静态无动画，无骨骼"
+      ],
+      "preview": "previews/monster_rhino.png",
+      "blender_reimport": {
+        "tris": 1122,
+        "verts": 725,
+        "dims_m": [
+          0.8218,
+          1.2,
+          2.3616
+        ],
+        "origin_ok": true,
+        "cameras": 0,
+        "lights": 0,
+        "animations": []
+      }
+    },
+    "monster_crab": {
+      "id": "monster_crab",
+      "role": "monster",
+      "file": "monster_crab.glb",
+      "file_size_bytes": 1776692,
+      "sha256": "b479d3fd200edc84016fb2810de23187f8c6d7993ec9b754a18a2d1dc550319f",
+      "source": {
+        "file": "pangxie.glb",
+        "sha256": "9fca9c88bdb5e7d8cb21afc9debe03a06da600d795dbc27494cb832b988c91fa",
+        "size_bytes": 10769392,
+        "node_order": "Plane_Crab_0 / mesh Plane_Crab_0（单 mesh，33,674 tris）",
+        "extraction": "完整模型；源朝向 +X（正面有眼睛与巨钳），绕 Y 轴 +90° 后朝 -Z"
+      },
+      "tris": 33674,
+      "verts": 22625,
+      "triangle_budget": 45000,
+      "triangle_budget_ok": true,
+      "dimensions_m": {
+        "width_x": 1.35,
+        "height_y": 1.3853,
+        "depth_z": 2.2672
+      },
+      "bbox_min_m": [
+        -0.675,
+        0.0,
+        -1.1336
+      ],
+      "bbox_max_m": [
+        0.675,
+        1.3853,
+        1.1336
+      ],
+      "origin": {
+        "x_center_m": 0.0,
+        "z_center_m": -0.0,
+        "min_y_m": 0.0,
+        "description": "X/Z bbox center at 0, lowest point Y=0 (bottom-center)"
+      },
+      "facing": "-Z",
+      "facing_description": "front faces glTF -Z = Godot -Z (game-forward). Root node transforms are identity; no extra rotation needed in Godot.",
+      "source_facing": "+X",
+      "rotation_applied_about_up_deg": 90.0,
+      "uniform_scale_applied": 0.010317,
+      "scale_applied": 0.010317,
+      "unit": "meter",
+      "size_targets": {
+        "width_m": [
+          1.2,
+          1.5
+        ]
+      },
+      "size_target_met": true,
+      "size_note": "最终宽度（X，侧面/正面视宽）1.35 m；高 1.3853 m；纵深（长轴，头→尾）2.2672 m。源模型长轴沿 +X，旋转后成为纵深。",
+      "materials": 1,
+      "texture_count": 3,
+      "textures": [
+        {
+          "image": "tex_02",
+          "roles": [
+            "normal"
+          ],
+          "materials": [
+            "Crab"
+          ],
+          "size": "1024x1024",
+          "mime": "image/jpeg",
+          "bytes": 176741
+        },
+        {
+          "image": "tex_01",
+          "roles": [
+            "metallicRoughness",
+            "occlusion"
+          ],
+          "materials": [
+            "Crab"
+          ],
+          "size": "1024x1024",
+          "mime": "image/jpeg",
+          "bytes": 162376
+        },
+        {
+          "image": "tex_00",
+          "roles": [
+            "baseColor"
+          ],
+          "materials": [
+            "Crab"
+          ],
+          "size": "1024x1024",
+          "mime": "image/jpeg",
+          "bytes": 147505
+        }
+      ],
+      "max_texture_dim": 1024,
+      "extensions_used": [],
+      "extensions_required": [],
+      "animations": [],
+      "skeleton": null,
+      "nodes": 1,
+      "meshes": 1,
+      "scenes": 1,
+      "animations_note": "源无骨骼、无动画；输出为静态单 mesh。",
+      "modifications": [
+        "保留全部 33,674 tris（≤45,000 预算，无需减面）",
+        "绕竖直轴旋转 +90°（源 +X 正面 → glTF -Z）",
+        "等比缩放 ×0.010317；以最终宽度 1.35 m 为基准",
+        "贴图 3×2048² PNG → 3×1024² JPEG（baseColor q88 / MR+AO q88 / normal q90，共 486,622 B）",
+        "包围盒 X/Z 居中、最低点 Y=0"
+      ],
+      "risks": [
+        "形态提示：虽命名为“螃蟹/pangxie”，外形更接近蝎子/螯虾：长条躯干+举起的巨钳；源模型长轴 2.27 m，正面宽 1.35 m",
+        "33,674 tris 高于 docs 的旧怪物 LOD0 建议 28,000，但符合本次任务 ≤45,000 预算；未做 LOD",
+        "静态无动画；单材质但 3 张贴图（base/MR/normal），需 3 次采样",
+        "源正脸朝 +X，若后续游戏逻辑按 +X 惯用则需注意 manifest 的 facing 已统一为 -Z"
+      ],
+      "preview": "previews/monster_crab.png",
+      "blender_reimport": {
+        "tris": 33674,
+        "verts": 22625,
+        "dims_m": [
+          1.35,
+          1.3853,
+          2.2672
+        ],
+        "origin_ok": true,
+        "cameras": 0,
+        "lights": 0,
+        "animations": []
+      }
+    },
+    "monster_panda": {
+      "id": "monster_panda",
+      "role": "monster",
+      "file": "monster_panda.glb",
+      "file_size_bytes": 506500,
+      "sha256": "506b550a5cbc6fc38d0259b69ef25caa7e1e4c7433c21817fdde6693287cbec3",
+      "source": {
+        "file": "xiongmao.glb",
+        "sha256": "0a8c8a7ff4989dc7fdd3e7292d1a94669a76b4a75be65c9acea27b373d23933a",
+        "size_bytes": 1305652,
+        "node_order": "Object_5 / mesh Object_0（单 mesh，2,644 tris / 7,858 顶点）",
+        "extraction": "完整模型；材质由 KHR_materials_pbrSpecularGlossiness 清理为标准 PBR"
+      },
+      "tris": 2644,
+      "verts": 7858,
+      "triangle_budget": 45000,
+      "triangle_budget_ok": true,
+      "dimensions_m": {
+        "width_x": 1.407,
+        "height_y": 1.5686,
+        "depth_z": 2.3198
+      },
+      "bbox_min_m": [
+        -0.7035,
+        0.0,
+        -1.1599
+      ],
+      "bbox_max_m": [
+        0.7035,
+        1.5686,
+        1.1599
+      ],
+      "origin": {
+        "x_center_m": 0.0,
+        "z_center_m": 0.0,
+        "min_y_m": 0.0,
+        "description": "X/Z bbox center at 0, lowest point Y=0 (bottom-center)"
+      },
+      "facing": "-Z",
+      "facing_description": "front faces glTF -Z = Godot -Z (game-forward). Root node transforms are identity; no extra rotation needed in Godot.",
+      "source_facing": "+Z",
+      "rotation_applied_about_up_deg": 180.0,
+      "uniform_scale_applied": 0.999984,
+      "scale_applied": 0.999984,
+      "unit": "meter",
+      "size_targets": {
+        "height_m": [
+          1.3,
+          1.6
+        ]
+      },
+      "size_target_met": true,
+      "size_note": "高 1.5686 m（在 1.3–1.6 m 内，近上限）；宽 1.4070 m；长 2.3198 m（源比例，任务未限制长度）；源高 1.5686 m，缩放 ×0.999984。",
+      "materials": 1,
+      "texture_count": 1,
+      "textures": [
+        {
+          "image": "tex_00",
+          "roles": [
+            "baseColor"
+          ],
+          "materials": [
+            "Panda_CorePBR"
+          ],
+          "size": "1024x1024",
+          "mime": "image/jpeg",
+          "bytes": 111750
+        }
+      ],
+      "max_texture_dim": 1024,
+      "extensions_used": [],
+      "extensions_required": [],
+      "animations": [],
+      "skeleton": null,
+      "nodes": 1,
+      "meshes": 1,
+      "scenes": 1,
+      "animations_note": "源无骨骼、无动画；输出为静态单 mesh。",
+      "modifications": [
+        "保留全部 2,644 tris / 7,858 顶点",
+        "重建材质为 Panda_CorePBR：baseColor=源 2048² 灰度 diffuse（转 RGB、缩 1024 JPEG q90），metallic 0、roughness 0.70、doubleSided；删除 128² specGloss 小图与 KHR_materials_specular/KHR_materials_ior(1000) 非核心扩展",
+        "绕竖直轴旋转 180°",
+        "等比缩放 ×0.999984；包围盒 X/Z 居中、最低点 Y=0",
+        "输出贴图由 2 张精简为 1 张（1024 JPEG 111,750 B）"
+      ],
+      "risks": [
+        "源 diffuse 为灰度烘焙图，无彩色；低模棱面明显（2,644 tris 的平面切面风格）",
+        "将 specGloss 材质转为标准 metallic-roughness（roughness 0.70），光泽与 Sketchfab 原查看器可能有轻微差异，颜色外观保留",
+        "静态无动画；2.32 m 的体长比预期“熊猫”更大，如不想要可等比缩到高度 1.3 m",
+        "源材质使用的 KHR_materials_pbrSpecularGlossiness 在 Godot 4 中支持有限，已标准化为核心 PBR 以避坑"
+      ],
+      "preview": "previews/monster_panda.png",
+      "blender_reimport": {
+        "tris": 2644,
+        "verts": 7858,
+        "dims_m": [
+          1.407,
+          1.5686,
+          2.3198
+        ],
+        "origin_ok": true,
+        "cameras": 0,
+        "lights": 0,
+        "animations": []
+      }
+    },
+    "monster_chameleon": {
+      "id": "monster_chameleon",
+      "role": "monster",
+      "file": "monster_chameleon.glb",
+      "file_size_bytes": 2583032,
+      "sha256": "f58119720811f7e2faa25bd123063315418c80a802ce24e3b00d9be4ccf30d09",
+      "source": {
+        "file": "rainbow_chameleon_mimic__rigged__animated.glb",
+        "sha256": "e1a22385d6be08976074bc4cd0a3882e638bbd19278240fafff407966c39ae1c",
+        "size_bytes": 3044744,
+        "node_order": "Object_123 / mesh Object_0 + Armature（原 GLTF_created_0，116 bones）+ skin 0；保留全部 3 段动画",
+        "extraction": "完整角色 + 骨架 + 3 段动画；删除根级空节点与导入器 Icosphere 辅助物"
+      },
+      "tris": 19826,
+      "verts": 10854,
+      "triangle_budget": 45000,
+      "triangle_budget_ok": true,
+      "dimensions_m": {
+        "width_x": 0.5724,
+        "height_y": 0.6318,
+        "depth_z": 1.0
+      },
+      "bbox_min_m": [
+        -0.2862,
+        -0.0,
+        -0.5
+      ],
+      "bbox_max_m": [
+        0.2862,
+        0.6318,
+        0.5
+      ],
+      "origin": {
+        "x_center_m": 0.0,
+        "z_center_m": 0.0,
+        "min_y_m": -0.0,
+        "description": "X/Z bbox center at 0, lowest point Y=0 (bottom-center)"
+      },
+      "facing": "-Z",
+      "facing_description": "front faces glTF -Z = Godot -Z (game-forward). Root node transforms are identity; no extra rotation needed in Godot.",
+      "source_facing": "+Z",
+      "rotation_applied_about_up_deg": 180.0,
+      "uniform_scale_applied": 0.142894,
+      "scale_applied": 0.142894,
+      "unit": "meter",
+      "size_targets": {
+        "length_m": [
+          0.8,
+          1.2
+        ]
+      },
+      "size_target_met": true,
+      "size_note": "长度（glTF Z，头→卷尾）1.00 m；高 0.6318 m；宽 0.5724 m；源长 6.9982 → ×0.142894 → 1.0 m。",
+      "materials": 1,
+      "texture_count": 4,
+      "textures": [
+        {
+          "image": "tex_02",
+          "roles": [
+            "emissive"
+          ],
+          "materials": [
+            "Lagoon_enamel"
+          ],
+          "size": "1024x1024",
+          "mime": "image/png",
+          "bytes": 96786
+        },
+        {
+          "image": "tex_03",
+          "roles": [
+            "normal"
+          ],
+          "materials": [
+            "Lagoon_enamel"
+          ],
+          "size": "1024x1024",
+          "mime": "image/jpeg",
+          "bytes": 114818
+        },
+        {
+          "image": "tex_00",
+          "roles": [
+            "baseColor"
+          ],
+          "materials": [
+            "Lagoon_enamel"
+          ],
+          "size": "1024x1024",
+          "mime": "image/jpeg",
+          "bytes": 225457
+        },
+        {
+          "image": "tex_01",
+          "roles": [
+            "metallicRoughness"
+          ],
+          "materials": [
+            "Lagoon_enamel"
+          ],
+          "size": "1024x1024",
+          "mime": "image/jpeg",
+          "bytes": 30307
+        }
+      ],
+      "max_texture_dim": 1024,
+      "extensions_used": [
+        "KHR_texture_transform",
+        "KHR_materials_clearcoat"
+      ],
+      "extensions_required": [
+        "KHR_texture_transform"
+      ],
+      "animations": [
+        {
+          "name": "Ability",
+          "duration_s": 3.2,
+          "channels": 348,
+          "max_vertex_displacement_vs_rest_m": 0.4988,
+          "loop_start_equals_end": true
+        },
+        {
+          "name": "Bite",
+          "duration_s": 1.2,
+          "channels": 348,
+          "max_vertex_displacement_vs_rest_m": 1.168,
+          "loop_start_equals_end": true
+        },
+        {
+          "name": "Swim",
+          "duration_s": 2.0,
+          "channels": 348,
+          "max_vertex_displacement_vs_rest_m": 0.0598,
+          "loop_start_equals_end": true
+        }
+      ],
+      "skeleton": {
+        "type": "skinned",
+        "joints": 116,
+        "skins": 1,
+        "nodes": 118
+      },
+      "nodes": 118,
+      "meshes": 1,
+      "scenes": 1,
+      "animations_note": "保留 3 段：Ability 3.2 s、Bite 1.2 s、Swim 2.0 s（均 30 fps 导出，348 通道/段）。glTF 级求值：段中相对 rest 最大顶点位移 Ability 0.4988 m、Bite 1.1680 m、Swim 0.0597 m；三段首尾帧姿态相同（可循环）。",
+      "modifications": [
+        "保留 Object_123 与 Armature（116 关节）及 skin；删除空节点与 Icosphere",
+        "在 rest pose 下将缩放×0.142894、绕竖直轴 180°、脚底/底部居中烘焙进骨架与网格（根节点 TRS 均为 identity）",
+        "导出前切回 POSE 模式；30 fps 重采样导出 3 段动画（修正 24 fps 时 3.2 s→3.167 s、1.2 s→1.167 s 的丢帧）",
+        "贴图 4×2048² PNG → 4×1024²（baseColor/MR/normal 为 JPEG，emissive 保留 PNG；共 467,368 B）；保留 KHR_texture_transform（emissive offset 0.65）、KHR_materials_clearcoat 0.18、法线/MR",
+        "包围盒 X/Z 居中、最低点 Y=0（以 rest pose 计）；bbox 0.5724×0.6318×1.0000 m"
+      ],
+      "risks": [
+        "116 关节 + 3 段动画（每段 348 通道），高于 docs 的 30–45 骨骼建议，移动端蒙皮/动画开销偏高；未做减骨/LOD",
+        "源动画含根骨位移（Swim 起始姿态相对 rest 有约 0.06 m 偏移、包围盒 X 0.496 m 宽）；若游戏里按 rest 包围盒做碰撞，需按动画实际范围留余量；Play 时从 t=0 开始",
+        "KHR_texture_transform 为必需扩展（已写入 extensionsRequired）；Godot 4.8 支持该扩展，若其他引擎不支持会导致 emissive 贴图错位（仅自发光条纹，不影响主体 baseColor）；clearcoat 扩展为可选",
+        "角色为“鱼形/漂浮”变色龙，无脚，rest 时底点在 y=0；贴合地面时可能看起来悬空或穿地，游戏里需按 0.63 m 高设置漂浮高度",
+        "未做减面（19,826 tris 符合 ≤45,000）；但 4 张 1024 贴图 + 2.58 MB 文件仍偏重，可后续降 LOD"
+      ],
+      "preview": "previews/monster_chameleon.png",
+      "blender_reimport": {
+        "tris": 19826,
+        "verts": 10854,
+        "dims_m": [
+          0.5724,
+          0.6318,
+          1.0
+        ],
+        "origin_ok": true,
+        "cameras": 0,
+        "lights": 0,
+        "animations": [
+          {
+            "name": "Ability",
+            "duration_s": 3.2,
+            "max_vertex_displacement_m": 0.4988
+          },
+          {
+            "name": "Bite",
+            "duration_s": 1.2,
+            "max_vertex_displacement_m": 1.168
+          },
+          {
+            "name": "Swim",
+            "duration_s": 2.0,
+            "max_vertex_displacement_m": 0.0598
+          }
+        ]
+      }
+    }
+  },
+  "team7": {
+    "source_file": "narutoteam7.glb",
+    "sha256": "05aa92d236d2b77e0604fd914d7d30e05b103e1d238d1357577d0ab7aff4c428",
+    "size_bytes": 2167088,
+    "structure": {
+      "nodes": 3,
+      "meshes": 1,
+      "mesh": "Object_2 meshes[0] Object_0",
+      "materials": 1,
+      "material_name": "Scene_-_Root",
+      "images": 0,
+      "textures": 0,
+      "uv_sets": 0,
+      "vertex_colors": false,
+      "normals": true,
+      "skins": 0,
+      "animations": 0,
+      "tris_in_glb": 76624,
+      "verts_in_glb": 51917,
+      "blender_import_polys": 70994,
+      "blender_import_note": "glTF 索引 229,872/3 = 76,624 三角面；Blender 5.1 导入后为 70,994 面（导入器剔除了 5,630 个退化/重复面）。4 个簇的 Blender 面数之和 16,216+20,297+17,296+17,185 = 70,994，完全吻合。",
+      "loose_components": 1671,
+      "native_bbox": [
+        391.74,
+        184.1,
+        109.58
+      ],
+      "native_units": "≈cm（3.92 m 宽 × 1.84 m 高 × 1.10 m 深）",
+      "material": {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.6,
+        "doubleSided": true,
+        "alphaMode": "OPAQUE",
+        "note": "无贴图/无 UV/无顶点色 → 任何查看器里都是白色/灰白模。"
+      }
+    },
+    "left_right_definition": "正面视角（相机在 glTF +Z 一侧、看向 -Z；等价于 Blender 的 Front 视图，屏幕右 = 世界 +X；Blender 中即 +X 升序）。从背面看顺序相反。",
+    "left_right_method": [
+      "源网格是单一 mesh，无法用节点名区分；先按 1671 个 loose components 的 X 质心分布找出四个明显分离的簇（最大间隙 59.7 / 51.0 / 24.5 原始单位）",
+      "按面中心 X 聚类（阈值 -105 / 0 / +120），得到 4 个角色簇；唯一游离的 6 顶点碎片 (x≈111.3–111.7) 靠近并归入第 3 簇（佐助的刀柄附近）",
+      "Blender EEVEE 渲染正面/背面/单簇白模：team7_order.png（正面，1280×620 原图）与 _work/team7_views/*.png",
+      "依据轮廓/服饰/道具/相对身高交叉验证身份，并与题目“第 3 个为佐助”的要求核对"
+    ],
+    "order": [
+      {
+        "position": 1,
+        "name": "Kakashi",
+        "name_zh": "卡卡西",
+        "raw_x": [
+          -199.01,
+          -132.89
+        ],
+        "raw_height": 184.1,
+        "raw_width": 66.13,
+        "raw_depth": 59.21,
+        "tris_blender": 16216,
+        "exported": false,
+        "evidence": [
+          "四人中最高（184.1）",
+          "刺猬头、面罩/高领遮面、马甲（胸部口袋）、右臂绷带、腰侧卷轴/腰包、结印手势",
+          "轮廓符合卡卡西；因无贴图不能以银发/绿马甲颜色验证 → 置信度中等（但不影响佐助/小樱）"
+        ]
+      },
+      {
+        "position": 2,
+        "name": "Naruto",
+        "name_zh": "鸣人",
+        "raw_x": [
+          -80.34,
+          -22.28
+        ],
+        "raw_height": 169.55,
+        "raw_width": 58.06,
+        "raw_depth": 108.36,
+        "tris_blender": 20297,
+        "exported": false,
+        "evidence": [
+          "额头护额金属板 + 护额带（正面清晰可见）",
+          "背后左肩处漩涡纹（Uzumaki swirl，背面渲染可见）",
+          "刺猬头、连体运动服、右拳前伸；与独立 naruto GLB 的服装轮廓一致",
+          "不是小樱：女性轮廓/长发/短裙/结印均不符"
+        ]
+      },
+      {
+        "position": 3,
+        "name": "Sasuke",
+        "name_zh": "佐助",
+        "raw_x": [
+          20.49,
+          112.27
+        ],
+        "raw_height": 173.52,
+        "raw_width": 91.78,
+        "raw_depth": 66.43,
+        "tris_blender": 17296,
+        "exported": true,
+        "output": "hero_sasuke.glb",
+        "evidence": [
+          "左手持草薙剑（刀身/刀鞘明显伸出，使簇宽 91.8 cm 最大）",
+          "绳结腰带（大蛇丸时期装束）+ 高领短袖上衣 + 长刘海遮左眼",
+          "轮廓与“从左往右第 3 个 = 佐助”的题目要求一致"
+        ]
+      },
+      {
+        "position": 4,
+        "name": "Sakura",
+        "name_zh": "小樱",
+        "raw_x": [
+          130.09,
+          192.72
+        ],
+        "raw_height": 159.14,
+        "raw_width": 62.63,
+        "raw_depth": 43.63,
+        "tris_blender": 17185,
+        "exported": true,
+        "output": "hero_sakura.glb",
+        "evidence": [
+          "女性轮廓：及肩长发、无袖/背心上衣、短裙+短裤、双拳结印",
+          "四人中最矮（159.1）",
+          "不是第 2 个：第 2 个戴护额且背有漩涡纹，是鸣人；小樱是第 4 个"
+        ]
+      }
+    ],
+    "sasuke_position_from_left": 3,
+    "sasuke_matches_requested_position": true,
+    "sakura_position_from_left": 4,
+    "sakura_matches_requested_position": false,
+    "sakura_note": "题目提示“小樱通常第 2 个，需验证”。验证结果：本文件中从左往右第 2 个是鸣人（护额+背后漩涡纹），小樱是第 4 个（最右）。因此按角色身份取第 4 簇作为 hero_sakura，而不是机械取第 2 个；若硬取第 2 个会得到鸣人（且与独立 naruto 文件重复）。",
+    "uncertainty": [
+      "源模型无贴图/UV/顶点色，身份只能通过几何轮廓、相对身高、道具与姿势判断，不能交叉验证配色（题目要求的多依据中“角色配色/贴图”这一项在源文件中不存在）",
+      "“左→右”依赖观察方向：本报告按正面（+Z 侧）视角、屏幕右 = +X 定义；从背面看顺序相反。若原作品/查看器的“left”定义不同，请以 team7_order.png 标注为准",
+      "第 1 个（卡卡西）的置信度低于第 2/3/4 个：其面罩与护额被头发部分遮挡、无贴图；但它不参与导出，不影响佐助/小樱提取",
+      "第 3 簇含 x≈111.5 的 6 顶点游离小片（在刀旁），已并入佐助；不影响外观与包围盒（<1 原始单位）",
+      "若源 STL 本身是镜像的（左右手/剑的位置），则“持刀=佐助”的左右判断不受影响，但若要求严格还原官方站姿需人工确认"
+    ],
+    "renders": {
+      "overview": "previews/team7_order.png",
+      "raw_front_back_views": "inputs/processed/_work/team7_views/"
+    },
+    "duplicate": {
+      "file": "xiaoying.crdownload",
+      "sha256": "05aa92d236d2b77e0604fd914d7d30e05b103e1d238d1357577d0ab7aff4c428",
+      "bytes": 2167088,
+      "identical_to_team7": true,
+      "conclusion": "与 narutoteam7.glb 字节完全相同（SHA256 05aa92d236d2b77e0604fd914d7d30e05b103e1d238d1357577d0ab7aff4c428）；不是独立的小樱模型，未用于 hero_sakura。"
+    }
+  },
+  "source_assets": {
+    "jump_force__uchiha_madara___3d_model_by_misakimo.glb": {
+      "label": "Madara (jump force)",
+      "use": "hero_madara",
+      "nodes": 292,
+      "meshes": 22,
+      "tris": 118316,
+      "verts": 72203,
+      "bbox_m": [
+        40.864,
+        4.935,
+        20.506
+      ],
+      "materials": 22,
+      "images": 24,
+      "textures_desc": "24 PNG: 17×1024², 5×512², 2×1024×512",
+      "skins": "1 skin / 253 joints",
+      "animations": "0",
+      "note": "含须佐能乎手臂(2 mesh)、损坏态重复衣装(5 mesh)、3 套眼部变体、心/眼等附属件；无动画。"
+    },
+    "naruto_shippuden-_naruto.glb": {
+      "label": "Naruto (Shippuden, low-poly)",
+      "use": "hero_naruto",
+      "nodes": 6,
+      "meshes": 4,
+      "tris": 3537,
+      "verts": 4368,
+      "bbox_m": [
+        1.6008,
+        1.7355,
+        0.4427
+      ],
+      "materials": 4,
+      "images": 3,
+      "textures_desc": "3 PNG: 128×64, 256², 256²",
+      "skins": "0",
+      "animations": "0",
+      "note": "T-pose，原件高度已约 1.74 m；无骨骼/动画。"
+    },
+    "narutoteam7.glb": {
+      "label": "Team 7 (4 characters, merged STL-derived mesh)",
+      "use": "hero_sasuke + hero_sakura (clusters 3 & 4)",
+      "nodes": 3,
+      "meshes": 1,
+      "tris": 76624,
+      "verts": 51917,
+      "bbox_m": [
+        3.9174,
+        1.841,
+        1.0958
+      ],
+      "materials": 1,
+      "images": 0,
+      "textures_desc": "无贴图、无 UV、无顶点色；1 个纯白材质(roughness 0.6, doubleSided)",
+      "skins": "0",
+      "animations": "0",
+      "note": "单一合并网格，含 4 个角色（1671 个 loose components）；原生单位约 cm；Z-up 数据经根矩阵转为 Y-up。"
+    },
+    "xiaoying.crdownload": {
+      "label": "xiaoying.crdownload (duplicate download)",
+      "use": "未使用（与 narutoteam7.glb 字节完全相同）",
+      "nodes": 3,
+      "meshes": 1,
+      "tris": 76624,
+      "verts": 51917,
+      "bbox_m": [
+        3.9174,
+        1.841,
+        1.0958
+      ],
+      "materials": 1,
+      "images": 0,
+      "textures_desc": "同 narutoteam7.glb",
+      "skins": "0",
+      "animations": "0",
+      "note": "SHA256 完全相同（05aa92d2…4c428），不是独立的小樱模型。"
+    },
+    "pangxie.glb": {
+      "label": "Crab / scorpion-like arthropod (pangxie)",
+      "use": "monster_crab",
+      "nodes": 5,
+      "meshes": 1,
+      "tris": 33674,
+      "verts": 22603,
+      "bbox_m": [
+        2.1976,
+        1.3428,
+        1.3086
+      ],
+      "materials": 1,
+      "images": 3,
+      "textures_desc": "3 PNG 2048²: baseColor / metallicRoughness+AO / normal",
+      "skins": "0",
+      "animations": "0",
+      "note": "外形更接近蝎子/螯虾的蟹形怪物（正面有眼睛和举起的巨钳）；长轴沿 +X，正面朝 +X。原生单位约 cm。"
+    },
+    "rainbow_chameleon_mimic__rigged__animated.glb": {
+      "label": "Rainbow Chameleon Mimic (rigged + animated)",
+      "use": "monster_chameleon",
+      "nodes": 124,
+      "meshes": 1,
+      "tris": 19826,
+      "verts": 10838,
+      "bbox_m": [
+        4.0057,
+        4.4218,
+        6.9982
+      ],
+      "materials": 1,
+      "images": 4,
+      "textures_desc": "4 PNG 2048²: baseColor / metallicRoughness / emissive(KHR_texture_transform offset 0.65) / normal",
+      "skins": "1 skin / 116 joints",
+      "animations": "3: Ability 3.2s, Bite 1.2s, Swim 2.0s",
+      "note": "鱼形甲壳变色龙；带 clearcoat 0.18；rest 姿态可渲染，三套动画均可用。"
+    },
+    "xiniu.glb": {
+      "label": "Rhino boss (low-poly, rigged, no anim)",
+      "use": "monster_rhino",
+      "nodes": 60,
+      "meshes": 3,
+      "tris": 2658,
+      "verts": 1743,
+      "bbox_m": [
+        0.0684,
+        0.0999,
+        0.1966
+      ],
+      "materials": 2,
+      "images": 1,
+      "textures_desc": "1 PNG 512² (Rhino_boss baseColor)",
+      "skins": "1 skin / 49 joints",
+      "animations": "0",
+      "note": "主犀牛 1,122 tris；另有 2 个未蒙皮的心脏部件（各 768 tris，位于胸腔内部）需剔除；源比例 长:高 = 1.97:1。"
+    },
+    "xiongmao.glb": {
+      "label": "Panda (low-poly, baked diffuse)",
+      "use": "monster_panda",
+      "nodes": 6,
+      "meshes": 1,
+      "tris": 2644,
+      "verts": 7858,
+      "bbox_m": [
+        1.407,
+        1.5686,
+        2.3198
+      ],
+      "materials": 1,
+      "images": 2,
+      "textures_desc": "2 PNG: 2048×2048 L(灰度 diffuse) + 128×128 LA(specGloss)",
+      "skins": "0",
+      "animations": "0",
+      "note": "材质使用 KHR_materials_pbrSpecularGlossiness（非核心扩展）；已转成标准 metallic-roughness 并只保留主贴图。"
+    }
+  },
+  "texture_policy": {
+    "max_side_px": 1024,
+    "achieved_max_side_px": 1024,
+    "format": "baseColor/normal/MR → JPEG (q84–90) 或保留源 PNG；emissive/specular 等特殊贴图保留 PNG；无外部 URI，全部内嵌",
+    "notes": [
+      "Madara 单张 ≤512（21 JPEG + 眼部虹膜 512 PNG 原样保留）；Naruto 保留原 128×64/256² PNG；Crab/Chameleon 2048² → 1024²；Panda 2048² 灰度 → 1024² JPEG RGB；Rhino 512² → 512² JPEG",
+      "所有原始内嵌贴图均为 PNG；输出对无 alpha 的 RGB 贴图转 JPEG 以控制体积；未使用任何外部贴图 URI"
+    ]
+  },
+  "export_settings": {
+    "format": "GLB 2.0",
+    "blender_exporter": "Khronos glTF Blender I/O v5.1.19",
+    "apply_modifiers": true,
+    "yup": true,
+    "materials": "EXPORT",
+    "cameras": false,
+    "lights": false,
+    "extras": false,
+    "animations": "仅 monster_chameleon 导出（ACTIONS 模式，30 fps，force sampling）",
+    "scenes_per_file": 1,
+    "cameras_in_outputs": 0,
+    "lights_in_outputs": 0,
+    "texture_quality": "export_image_quality=90 / export_jpeg_quality=90 (AUTO 保留 JPEG/PNG)",
+    "target_sizes": {
+      "heroes_height_m": [
+        1.65,
+        1.8
+      ],
+      "madara_height_m": 1.85,
+      "rhino_length_m": [
+        1.6,
+        1.9
+      ],
+      "rhino_height_m": [
+        1.2,
+        1.5
+      ],
+      "crab_width_m": [
+        1.2,
+        1.5
+      ],
+      "panda_height_m": [
+        1.3,
+        1.6
+      ],
+      "chameleon_length_m": [
+        0.8,
+        1.2
+      ]
+    },
+    "triangle_budgets": {
+      "hero_naruto": 35000,
+      "hero_sasuke": 35000,
+      "hero_sakura": 35000,
+      "hero_madara": 90000,
+      "monsters_each": 45000
+    }
+  },
+  "validation": {
+    "independent_glb_parse": "inputs/processed/_work/validate.json（全部 8 个输出：tris/verts/bbox/materials/images/animations/skins）",
+    "blender_reimport": {
+      "hero_naruto.glb": {
+        "tris": 3537,
+        "verts": 4404,
+        "dims_m": [
+          1.6026,
+          1.7375,
+          0.4432
+        ],
+        "origin_ok": true,
+        "cameras": 0,
+        "lights": 0,
+        "animations": []
+      },
+      "hero_sasuke.glb": {
+        "tris": 17296,
+        "verts": 12166,
+        "dims_m": [
+          0.9256,
+          1.75,
+          0.67
+        ],
+        "origin_ok": true,
+        "cameras": 0,
+        "lights": 0,
+        "animations": []
+      },
+      "hero_sakura.glb": {
+        "tris": 17185,
+        "verts": 12136,
+        "dims_m": [
+          0.6532,
+          1.66,
+          0.455
+        ],
+        "origin_ok": true,
+        "cameras": 0,
+        "lights": 0,
+        "animations": []
+      },
+      "hero_madara.glb": {
+        "tris": 65225,
+        "verts": 39666,
+        "dims_m": [
+          1.3912,
+          1.9717,
+          0.5782
+        ],
+        "origin_ok": true,
+        "cameras": 0,
+        "lights": 0,
+        "animations": []
+      },
+      "monster_rhino.glb": {
+        "tris": 1122,
+        "verts": 725,
+        "dims_m": [
+          0.8218,
+          1.2,
+          2.3616
+        ],
+        "origin_ok": true,
+        "cameras": 0,
+        "lights": 0,
+        "animations": []
+      },
+      "monster_crab.glb": {
+        "tris": 33674,
+        "verts": 22625,
+        "dims_m": [
+          1.35,
+          1.3853,
+          2.2672
+        ],
+        "origin_ok": true,
+        "cameras": 0,
+        "lights": 0,
+        "animations": []
+      },
+      "monster_panda.glb": {
+        "tris": 2644,
+        "verts": 7858,
+        "dims_m": [
+          1.407,
+          1.5686,
+          2.3198
+        ],
+        "origin_ok": true,
+        "cameras": 0,
+        "lights": 0,
+        "animations": []
+      },
+      "monster_chameleon.glb": {
+        "tris": 19826,
+        "verts": 10854,
+        "dims_m": [
+          0.5724,
+          0.6318,
+          1.0
+        ],
+        "origin_ok": true,
+        "cameras": 0,
+        "lights": 0,
+        "animations": [
+          {
+            "name": "Ability",
+            "duration_s": 3.2,
+            "max_vertex_displacement_m": 0.4988
+          },
+          {
+            "name": "Bite",
+            "duration_s": 1.2,
+            "max_vertex_displacement_m": 1.168
+          },
+          {
+            "name": "Swim",
+            "duration_s": 2.0,
+            "max_vertex_displacement_m": 0.0598
+          }
+        ]
+      }
+    },
+    "chameleon_runtime_equivalent_eval": {
+      "rest_bbox_gltf": [
+        [
+          -0.2862,
+          -0.0,
+          -0.5
+        ],
+        [
+          0.2862,
+          0.6318,
+          0.5
+        ],
+        [
+          0.5724,
+          0.6318,
+          1.0
+        ]
+      ],
+      "method": "直接读取导出 GLB 的节点 TRS、skin IBM、joints/weights、动画 sampler 并求值（运行时等价），不依赖 Blender 的 action/NLA。",
+      "animations": [
+        {
+          "name": "Ability",
+          "duration": 3.2,
+          "channels": 348,
+          "samples": [
+            {
+              "t": 0.0,
+              "bbox_min": [
+                -0.2862,
+                -0.0,
+                -0.5
+              ],
+              "bbox_max": [
+                0.2862,
+                0.6318,
+                0.5
+              ],
+              "dims": [
+                0.5724,
+                0.6318,
+                1.0
+              ],
+              "max_disp_vs_rest": 0.0
+            },
+            {
+              "t": 1.6,
+              "bbox_min": [
+                -0.3022,
+                -0.3576,
+                -0.3034
+              ],
+              "bbox_max": [
+                0.3018,
+                0.2741,
+                0.7254
+              ],
+              "dims": [
+                0.604,
+                0.6317,
+                1.0288
+              ],
+              "max_disp_vs_rest": 0.4988
+            },
+            {
+              "t": 3.2,
+              "bbox_min": [
+                -0.2862,
+                -0.0,
+                -0.5
+              ],
+              "bbox_max": [
+                0.2862,
+                0.6318,
+                0.5
+              ],
+              "dims": [
+                0.5724,
+                0.6318,
+                1.0
+              ],
+              "max_disp_vs_rest": 0.0
+            }
+          ]
+        },
+        {
+          "name": "Bite",
+          "duration": 1.2,
+          "channels": 348,
+          "samples": [
+            {
+              "t": 0.0,
+              "bbox_min": [
+                -0.2862,
+                -0.0,
+                -0.5
+              ],
+              "bbox_max": [
+                0.2862,
+                0.6318,
+                0.5
+              ],
+              "dims": [
+                0.5724,
+                0.6318,
+                1.0
+              ],
+              "max_disp_vs_rest": 0.0
+            },
+            {
+              "t": 0.6,
+              "bbox_min": [
+                -0.2373,
+                0.0286,
+                -1.6439
+              ],
+              "bbox_max": [
+                0.2369,
+                0.6336,
+                -0.6406
+              ],
+              "dims": [
+                0.4742,
+                0.605,
+                1.0033
+              ],
+              "max_disp_vs_rest": 1.168
+            },
+            {
+              "t": 1.2,
+              "bbox_min": [
+                -0.2862,
+                -0.0,
+                -0.5
+              ],
+              "bbox_max": [
+                0.2862,
+                0.6318,
+                0.5
+              ],
+              "dims": [
+                0.5724,
+                0.6318,
+                1.0
+              ],
+              "max_disp_vs_rest": 0.0
+            }
+          ]
+        },
+        {
+          "name": "Swim",
+          "duration": 2.0,
+          "channels": 348,
+          "samples": [
+            {
+              "t": 0.0,
+              "bbox_min": [
+                -0.2383,
+                -0.0019,
+                -0.4995
+              ],
+              "bbox_max": [
+                0.2573,
+                0.6318,
+                0.4926
+              ],
+              "dims": [
+                0.4956,
+                0.6338,
+                0.9921
+              ],
+              "max_disp_vs_rest": 0.0597
+            },
+            {
+              "t": 1.0,
+              "bbox_min": [
+                -0.2574,
+                0.0027,
+                -0.4995
+              ],
+              "bbox_max": [
+                0.238,
+                0.6318,
+                0.5071
+              ],
+              "dims": [
+                0.4953,
+                0.6292,
+                1.0066
+              ],
+              "max_disp_vs_rest": 0.0598
+            },
+            {
+              "t": 2.0,
+              "bbox_min": [
+                -0.2383,
+                -0.0019,
+                -0.4995
+              ],
+              "bbox_max": [
+                0.2573,
+                0.6318,
+                0.4926
+              ],
+              "dims": [
+                0.4956,
+                0.6338,
+                0.9921
+              ],
+              "max_disp_vs_rest": 0.0597
+            }
+          ]
+        }
+      ]
+    },
+    "checks": {
+      "all_8_reimported_in_blender": true,
+      "all_origin_bottom_center_ok": true,
+      "all_root_transforms_identity": true,
+      "no_cameras": true,
+      "no_lights": true,
+      "one_scene_per_file": true,
+      "all_textures_embedded": true,
+      "all_tris_within_budget": true
+    }
+  },
+  "previews": {
+    "hero_madara.png": {
+      "path": "previews/hero_madara.png",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 294090
+    },
+    "hero_naruto.png": {
+      "path": "previews/hero_naruto.png",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 260862
+    },
+    "hero_sakura.png": {
+      "path": "previews/hero_sakura.png",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 245946
+    },
+    "hero_sasuke.png": {
+      "path": "previews/hero_sasuke.png",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 253247
+    },
+    "monster_chameleon.png": {
+      "path": "previews/monster_chameleon.png",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 308515
+    },
+    "monster_crab.png": {
+      "path": "previews/monster_crab.png",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 297797
+    },
+    "monster_panda.png": {
+      "path": "previews/monster_panda.png",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 284047
+    },
+    "monster_rhino.png": {
+      "path": "previews/monster_rhino.png",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 331488
+    },
+    "team7_order.png": {
+      "path": "previews/team7_order.png",
+      "size": [
+        1400,
+        860
+      ],
+      "bytes": 735534
+    }
+  },
+  "risks_summary": [
+    "P0 视觉：hero_sasuke / hero_sakura 无贴图、无顶点色，通体白色（源 narutoteam7.glb 本身如此）；若游戏需要角色配色，需补贴图/在 Godot 中上色。",
+    "P0 规范：monster_rhino 等比缩放无法同时满足 长 1.6–1.9 m 与 高 1.2–1.5 m（源比例 1.97:1）。当前选择 高 1.20 m / 长 2.36 m；长度优先的替代方案为整体再 ×0.804（长 1.90 m / 高 0.965 m）。",
+    "P1 Team7 顺序：从左往右第 3 个=佐助 ✓；但小樱是第 4 个、第 2 个是鸣人（原提示“小樱通常第 2 个”不成立）。已按身份提取。",
+    "P1 动态：仅 monster_chameleon 有动画（3 段）与骨骼；其余 7 个为静态模型（英雄无 Idle/Walk 动画，Sasuke/Sakura 为静态姿势、Naruto 为 T-pose、Madara 为 A-pose）。",
+    "P1 兼容：monster_chameleon 的 KHR_texture_transform 为 required 扩展（Godot 4.8 支持）；建议在 Godot 实际导入一次确认 emissive 对齐与动画播放。",
+    "P2 性能：Madara 65,225 tris / 12 材质 / 22 贴图；Crab 33,674 tris；Chameleon 116 关节。均在本任务预算内，但高于 docs 中旧版 28k 怪物/单材质图集建议，建议后续做 LOD/合图。",
+    "P2 外观：Madara 部分 KHR_materials_specular 未保留、贴图 512 JPEG；Panda 的 specGloss 已转为标准 PBR（roughness 0.70）；源文件 PBR 金属度参数（Madara 头发/裤子）保留。"
+  ],
+  "tooling": {
+    "scripts": [
+      "inputs/processed/_work/glb_inspect.py",
+      "inputs/processed/_work/prep_textures.py",
+      "inputs/processed/_work/process_models.py",
+      "inputs/processed/_work/validate_reimport.py",
+      "inputs/processed/_work/glb_anim_eval.py",
+      "inputs/processed/_work/collect_outputs.py",
+      "inputs/processed/_work/make_order.py",
+      "inputs/processed/_work/build_manifest_report.py"
+    ],
+    "work_dir": "inputs/processed/_work（可整体删除，不影响 8 个 GLB、manifest、预览与报告）",
+    "evidence_renders": "inputs/processed/_work/team7_views/ 与 inputs/processed/_work/source_views/"
+  }
+}

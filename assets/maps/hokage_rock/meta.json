@@ -1,0 +1,238 @@
+{
+ "id": "hokage_rock",
+ "title": "火影岩",
+ "glb": "res://assets/maps/hokage_rock/hokage_rock.glb",
+ "collision_glb": "res://assets/maps/hokage_rock/hokage_rock_collision.glb",
+ "heightfield": "res://assets/maps/hokage_rock/heightfield.json",
+ "zone_offset": [
+  2000.0,
+  0.0,
+  0.0
+ ],
+ "bounds_local_godot": {
+  "min_x": -288.0,
+  "max_x": 288.0,
+  "min_z": -58.0,
+  "max_z": 46.0
+ },
+ "spawn_local_godot": [
+  0.0,
+  44.0
+ ],
+ "face_yaw_deg": 0.0,
+ "camera": {
+  "yaw_deg": 0.0,
+  "pitch_deg": -20.0,
+  "distance": 23.0
+ },
+ "extra_glbs": [
+  "res://assets/maps/hokage_rock/hokage_faces.glb"
+ ],
+ "faces_glb": "res://assets/maps/hokage_rock/hokage_faces.glb",
+ "faces_note": "Modelled 四代岩像与折返山路 + cliff detail decimated from konoha_source_full.blend (230k + 60k + 36k + 32k tris), material colours patched by pipeline/roam_patch_faces_colors.py",
+ "crop_blender": {
+  "x": [
+   -300.0,
+   300.0
+  ],
+  "y": [
+   -30.0,
+   150.0
+  ]
+ },
+ "heightfield_rect_blender": {
+  "min_x": -310.0,
+  "max_x": 310.0,
+  "min_y": -70.0,
+  "max_y": 170.0,
+  "step": 2.0
+ },
+ "tris": 689016,
+ "tris_by_object": {
+  "base_collision_src": 402328,
+  "terrain_ground": 43126,
+  "chunk_-1_-1": 2476,
+  "chunk_-1_0": 117540,
+  "chunk_-2_-1": 11468,
+  "chunk_-2_0": 37200,
+  "chunk_-3_-1": 63518,
+  "chunk_-3_0": 25160,
+  "chunk_-4_-1": 13993,
+  "chunk_-4_0": 11260,
+  "chunk_0_-1": 4394,
+  "chunk_0_0": 90076,
+  "chunk_1_-1": 119317,
+  "chunk_1_0": 79420,
+  "chunk_2_-1": 13239,
+  "chunk_2_0": 29640,
+  "chunk_3_-1": 13309,
+  "chunk_3_0": 13880
+ },
+ "chunks": [
+  {
+   "name": "chunk_0_0",
+   "in_region_polys": 90076,
+   "bbox": [
+    -295,
+    309,
+    -286,
+    69
+   ]
+  },
+  {
+   "name": "chunk_1_-1",
+   "in_region_polys": 119317,
+   "bbox": [
+    38,
+    109,
+    -57,
+    11
+   ]
+  },
+  {
+   "name": "chunk_-1_-1",
+   "in_region_polys": 2476,
+   "bbox": [
+    -52,
+    -9,
+    -49,
+    -14
+   ]
+  },
+  {
+   "name": "chunk_-3_-1",
+   "in_region_polys": 63518,
+   "bbox": [
+    -165,
+    -81,
+    -56,
+    21
+   ]
+  },
+  {
+   "name": "chunk_0_-1",
+   "in_region_polys": 4394,
+   "bbox": [
+    -23,
+    56,
+    -79,
+    23
+   ]
+  },
+  {
+   "name": "chunk_-1_0",
+   "in_region_polys": 117540,
+   "bbox": [
+    -65,
+    24,
+    -11,
+    54
+   ]
+  },
+  {
+   "name": "chunk_-2_-1",
+   "in_region_polys": 11468,
+   "bbox": [
+    -124,
+    -26,
+    -75,
+    26
+   ]
+  },
+  {
+   "name": "chunk_2_-1",
+   "in_region_polys": 13239,
+   "bbox": [
+    80,
+    164,
+    -61,
+    22
+   ]
+  },
+  {
+   "name": "chunk_-4_-1",
+   "in_region_polys": 13993,
+   "bbox": [
+    -205,
+    -127,
+    -59,
+    10
+   ]
+  },
+  {
+   "name": "chunk_-4_0",
+   "in_region_polys": 11260,
+   "bbox": [
+    -198,
+    -131,
+    -12,
+    57
+   ]
+  },
+  {
+   "name": "chunk_-3_0",
+   "in_region_polys": 25160,
+   "bbox": [
+    -156,
+    -79,
+    -20,
+    56
+   ]
+  },
+  {
+   "name": "chunk_-2_0",
+   "in_region_polys": 37200,
+   "bbox": [
+    -109,
+    -49,
+    -13,
+    59
+   ]
+  },
+  {
+   "name": "chunk_1_0",
+   "in_region_polys": 79420,
+   "bbox": [
+    15,
+    123,
+    -16,
+    58
+   ]
+  },
+  {
+   "name": "chunk_2_0",
+   "in_region_polys": 29640,
+   "bbox": [
+    70,
+    150,
+    -20,
+    61
+   ]
+  },
+  {
+   "name": "chunk_3_-1",
+   "in_region_polys": 13309,
+   "bbox": [
+    121,
+    209,
+    -70,
+    13
+   ]
+  },
+  {
+   "name": "chunk_3_0",
+   "in_region_polys": 13880,
+   "bbox": [
+    134,
+    201,
+    -12,
+    50
+   ]
+  }
+ ],
+ "collision_tris": 19854,
+ "glb_bytes": 25806348,
+ "collision_glb_bytes": 1531644,
+ "source": "blender/konoha_title_backdrop.blend (6.77M-tri low-poly full scene, vertex-coloured) cropped to Hokage Rock + cliffs + front ground + north-strip village context",
+ "note": "Vertex colours are stored in COLOR_0; explore_map.gd builds a vertex-colour StandardMaterial3D. Rock collision is decimated to ~18k tris; walkable ground uses heightfield.json."
+}
