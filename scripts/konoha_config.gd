@@ -1,6 +1,6 @@
 class_name KonohaConfig
 extends RefCounted
-const VERSION:= "0.8.1"
+const VERSION:= "0.9.0"
 const QUALITY_ORDER:=["low", "balanced", "high", "extreme"]
 const QUALITY_LABELS:={
     "low":"省电",

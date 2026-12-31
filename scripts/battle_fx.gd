@@ -3,6 +3,15 @@ const SPHERE_SEGMENTS:= 14
 const MAX_RULE_ORBS:= 40
 const MAX_QUICK_ORBS:= 10
 const METEOR_FALL_TIME:= 3.65
+const METEOR_SMALL_START_T:= 0.15
+const METEOR_SMALL_HIT_T:= 1.0
+const METEOR_BIG_START_T:= 1.42
+const METEOR_BIG_HIT_T:= 2.65
+const METEOR_BIG_BREAK_T:= 3.65
+const METEOR_BIG_HIDE_T:= 2.72
+const METEOR_SEQ_END_T:= 5.0
+const METEOR_FWD:= 16.0
+const METEOR_RIGHT:= 0.0
 var _orb_mesh:SphereMesh
 var _rule_orbs:Array[MeshInstance3D] =[]
 var _quick_orbs:Array[MeshInstance3D] =[]
@@ -11,6 +20,12 @@ var _mat_cache:Dictionary ={}
 var _meteor_root:Node3D
 var _meteor_rock:MeshInstance3D
 var _meteor_glow:MeshInstance3D
+var _meteor_small_root:Node3D
+var _meteor_big_root:Node3D
+var _meteor_big_rock:MeshInstance3D
+var _meteor_big_glow:MeshInstance3D
+var _meteor_fwd:= Vector3(0.0, 0.0, -1.0)
+var _meteor_impact:= Vector3.ZERO
 var _meteor_active:= false
 var _meteor_t:= 0.0
 var _meteor_target:= Vector3.ZERO
@@ -183,32 +198,51 @@ func _build_meteor() -> void:
     var rock_mesh:= SphereMesh.new()
     rock_mesh.radius = 1.0
     rock_mesh.height = 2.0
-    rock_mesh.radial_segments = 18
-    rock_mesh.rings = 10
+    rock_mesh.radial_segments = 28
+    rock_mesh.rings = 16
     var rock_mat:= StandardMaterial3D.new()
-    rock_mat.albedo_color = Color("#3a241c")
-    rock_mat.roughness = 0.72
+    rock_mat.albedo_color = Color("#2e1c14")
+    rock_mat.roughness = 0.9
     rock_mat.emission_enabled = true
-    rock_mat.emission = Color("#ff6a2a")
-    rock_mat.emission_energy_multiplier = 0.85
-    _meteor_rock = MeshInstance3D.new()
-    _meteor_rock.name = "Rock"
-    _meteor_rock.mesh = rock_mesh
-    _meteor_rock.material_override = rock_mat
-    _meteor_rock.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    _meteor_root.add_child(_meteor_rock)
+    rock_mat.emission = Color("#ff5a1a")
+    rock_mat.emission_energy_multiplier = 0.35
     var glow_mesh:= SphereMesh.new()
     glow_mesh.radius = 0.5
     glow_mesh.height = 1.0
     glow_mesh.radial_segments = 16
     glow_mesh.rings = 8
+    _meteor_small_root = Node3D.new()
+    _meteor_small_root.name = "SmallMeteor"
+    _meteor_root.add_child(_meteor_small_root)
+    _meteor_rock = MeshInstance3D.new()
+    _meteor_rock.name = "Rock"
+    _meteor_rock.mesh = rock_mesh
+    _meteor_rock.material_override = rock_mat
+    _meteor_rock.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    _meteor_small_root.add_child(_meteor_rock)
     _meteor_glow = MeshInstance3D.new()
     _meteor_glow.name = "Glow"
     _meteor_glow.mesh = glow_mesh
-    _meteor_glow.material_override = _mat(Color("#ff7a2a"), true, 0.36)
+    _meteor_glow.material_override = _mat(Color("#ff7a2a"), true, 0.28)
     _meteor_glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    _meteor_root.add_child(_meteor_glow)
-    _meteor_root.add_child(_make_trail_ring(Color("#ff9a4a")))
+    _meteor_small_root.add_child(_meteor_glow)
+    _meteor_small_root.add_child(_make_trail_ring(Color("#ff9a4a")))
+    _meteor_big_root = Node3D.new()
+    _meteor_big_root.name = "BigMeteor"
+    _meteor_root.add_child(_meteor_big_root)
+    _meteor_big_rock = MeshInstance3D.new()
+    _meteor_big_rock.name = "BigRock"
+    _meteor_big_rock.mesh = rock_mesh
+    _meteor_big_rock.material_override = rock_mat
+    _meteor_big_rock.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    _meteor_big_root.add_child(_meteor_big_rock)
+    _meteor_big_glow = MeshInstance3D.new()
+    _meteor_big_glow.name = "BigGlow"
+    _meteor_big_glow.mesh = glow_mesh
+    _meteor_big_glow.material_override = _mat(Color("#ff5a1a"), true, 0.15)
+    _meteor_big_glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    _meteor_big_root.add_child(_meteor_big_glow)
+    _meteor_big_root.add_child(_make_trail_ring(Color("#ff8a3a")))
 func _make_trail_ring(color:Color) -> MeshInstance3D:
     var tm:= TorusMesh.new()
     tm.inner_radius = 0.72
@@ -221,12 +255,21 @@ func _make_trail_ring(color:Color) -> MeshInstance3D:
     mi.material_override = _mat(color, true, 0.55)
     mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     return mi
-func start_meteor(target_world:Vector3) -> void:
+func start_meteor(target_world:Vector3, facing:Vector3 = Vector3(0.0, 0.0, -1.0)) -> void:
     _ensure_built()
     _meteor_active = true
     _meteor_t = 0.0
     _meteor_target = target_world
+    var f:= Vector3(facing.x, 0.0, facing.z)
+    if f.length() < 0.001:
+        f = Vector3(0.0, 0.0, -1.0)
+    _meteor_fwd = f.normalized()
+    _meteor_impact = target_world + _meteor_fwd * METEOR_FWD + Vector3(- _meteor_fwd.z, 0.0, _meteor_fwd.x) * METEOR_RIGHT
     _meteor_root.visible = true
+    if _meteor_small_root != null:
+        _meteor_small_root.visible = false
+    if _meteor_big_root != null:
+        _meteor_big_root.visible = false
 func stop_meteor() -> void:
     _meteor_active = false
     _meteor_t = 0.0
@@ -236,20 +279,51 @@ func _sync_meteor(dt:float) -> void:
     if not _meteor_active:
         return
     _meteor_t += dt
-    var k:= clampf(_meteor_t / METEOR_FALL_TIME, 0.0, 1.0)
-    var kk:= k * k
-    var start:= _meteor_target + Vector3(3.2, 26.0, -9.0)
-    var end:= _meteor_target + Vector3(0.0, 2.2, 0.0)
-    _meteor_root.position = start.lerp(end, kk)
-    var s:= lerpf(1.35, 3.1, kk)
-    _meteor_rock.scale = Vector3(s, s * 0.94, s)
-    _meteor_rock.rotation = Vector3(_meteor_t * 1.7, _meteor_t * 2.1, _meteor_t * 0.9)
-    _meteor_glow.scale = Vector3(s * 3.6, s * 3.6, s * 3.6)
-    var ring:= _meteor_root.get_child(2) as MeshInstance3D
-    if ring != null:
-        ring.scale = Vector3(s * 2.2, s * 2.2, s * 2.2) *(1.0 + 0.12 * sin(_meteor_t * 18.0))
-        ring.rotation = Vector3(PI * 0.5, _meteor_t * 1.4, 0.0)
-    if _meteor_t >= METEOR_FALL_TIME + 0.08:
+    var t:= _meteor_t
+    var hit:= _meteor_impact
+    var small_on:= t >= METEOR_SMALL_START_T and t < METEOR_BIG_HIT_T
+    if _meteor_small_root != null:
+        _meteor_small_root.visible = small_on
+    if small_on:
+        var k:= clampf((t - METEOR_SMALL_START_T) /(METEOR_SMALL_HIT_T - METEOR_SMALL_START_T), 0.0, 1.0)
+        var kk:= k * k
+        var s_start:= hit + Vector3(1.2, 20.0, -2.0)
+        var s_end:= hit + Vector3(0.0, 11.4, 0.0)
+        _meteor_small_root.position = s_start.lerp(s_end, kk)
+        var ss:= lerpf(6.0, 12.0, kk)
+        _meteor_rock.scale = Vector3(ss, ss * 0.92, ss)
+        if k >= 1.0:
+            _meteor_rock.rotation = Vector3(0.4, 0.9, 0.25)
+            _meteor_small_root.position.y = s_end.y + 0.05 * sin(t * 26.0) * maxf(0.0, 1.0 -(t - METEOR_SMALL_HIT_T) * 2.0)
+        else:
+            _meteor_rock.rotation = Vector3(t * 2.2, t * 2.9, t * 1.3)
+        _meteor_glow.scale = Vector3(ss * 1.25, ss * 1.25, ss * 1.25)
+        var sring:= _meteor_small_root.get_child(2) as MeshInstance3D
+        if sring != null:
+            sring.scale = Vector3(ss * 1.12, ss * 1.12, ss * 1.12) *(1.0 + 0.12 * sin(t * 20.0))
+            sring.rotation = Vector3(PI * 0.5, t * 1.5, 0.0)
+    var big_on:= t >= METEOR_BIG_START_T and t < METEOR_BIG_HIDE_T
+    if _meteor_big_root != null:
+        _meteor_big_root.visible = big_on
+    if big_on:
+        var bk:= clampf((t - METEOR_BIG_START_T) /(METEOR_BIG_HIT_T - METEOR_BIG_START_T), 0.0, 1.0)
+        var bkk:= pow(bk, 1.2)
+        var b_start:= hit + Vector3(-2.5, 72.0, -4.0)
+        var b_end:= hit + Vector3(0.0, 56.4, 0.0)
+        _meteor_big_root.position = b_start.lerp(b_end, bkk)
+        var bs:= 60.0
+        _meteor_big_rock.scale = Vector3(bs, bs * 0.94, bs)
+        if bk >= 1.0:
+            _meteor_big_rock.rotation = Vector3(0.25, 0.6, 0.12)
+            _meteor_big_root.position.y = b_end.y
+        else:
+            _meteor_big_rock.rotation = Vector3(t * 1.4, t * 2.0, t * 0.8)
+        _meteor_big_glow.scale = Vector3(bs * 0.82, bs * 0.82, bs * 0.82) *(1.0 + 0.06 * sin(t * 17.0))
+        var bring:= _meteor_big_root.get_child(2) as MeshInstance3D
+        if bring != null:
+            bring.scale = Vector3(bs * 0.78, bs * 0.78, bs * 0.78) *(1.0 + 0.08 * sin(t * 15.0))
+            bring.rotation = Vector3(PI * 0.5, t * 1.2, 0.0)
+    if t >= METEOR_SEQ_END_T:
         stop_meteor()
 func _build_susanoo() -> void:
     _susanoo_root = Node3D.new()

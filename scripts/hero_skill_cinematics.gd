@@ -32,6 +32,20 @@ var _sakura:Dictionary ={}
 var _slam:Dictionary ={}
 var _meteor:Dictionary ={}
 var _dash:Dictionary ={}
+const HALF_SUSANOO_PATH:= "res://assets/actors/perfect_susanoo.glb"
+const HALF_SUSANOO_SINK:= 3.38
+const HALF_SUSANOO_YAW_OFFSET:= -26.0
+const HALF_SUSANOO_SCALE:= 1.5
+const HALF_SUSANOO_BACK:= 0.3
+const METEOR_IMPACT_FWD:= 16.0
+const METEOR_IMPACT_RIGHT:= 0.0
+var _half_scene:PackedScene = null
+var _half_scene_checked:= false
+var _half_scene_ok:= false
+var _half_anims:Array[String] =[]
+var _half_model_mat:StandardMaterial3D = null
+var _half_model_glow_mat:StandardMaterial3D = null
+var _debris:Array =[]
 var _last_hit_fx:= -10.0
 var _cam_pos_now:= Vector3(0.0, 11.0, 11.0)
 var _cam_active:= false
@@ -49,6 +63,20 @@ func setup(to_world:Callable, player:Node3D, camera_rig:Node3D) -> void:
     _player = player
     _camera_rig = camera_rig
     _ensure_built()
+func has_half_susanoo_model_active() -> bool:
+    if not _slam.is_empty():
+        var hs = _slam.get("half", {})
+        if hs is Dictionary and not(hs as Dictionary).is_empty():
+            var hr =(hs as Dictionary).get("root")
+            if hr != null and is_instance_valid(hr) and(hr as Node3D).visible:
+                return true
+    if not _meteor.is_empty():
+        var hm = _meteor.get("half", {})
+        if hm is Dictionary and not(hm as Dictionary).is_empty():
+            var hr2 =(hm as Dictionary).get("root")
+            if hr2 != null and is_instance_valid(hr2) and(hr2 as Node3D).visible:
+                return true
+    return false
 func handle_event(kind:String, data:Dictionary) -> void:
     _ensure_built()
     match kind:
@@ -95,6 +123,7 @@ func tick(dt:float) -> void:
     _update_arcs(dt)
     _update_lines(dt)
     _update_orbs(dt)
+    _update_debris(dt)
     if _overlay != null:
         _overlay.tick(dt)
 func clear_all() -> void:
@@ -106,6 +135,7 @@ func clear_all() -> void:
     _cleanup_slam()
     _cleanup_meteor()
     _cleanup_dash()
+    _free_debris()
     for node in _fx_root.get_children():
         node.queue_free()
     for key in["_rings", "_flashes", "_sprites", "_orbs", "_beams", "_decals", "_arcs", "_lines"]:
@@ -290,20 +320,24 @@ func _on_explosion(data:Dictionary) -> void:
             var r4:= clampf(_fl(data, "radius", 245.0) * PX2M, 2.2, 9.0)
             if not _slam.is_empty():
                 if not bool(_slam.get("impact_done", false)):
-                    _slam["center"] = w
+                    if not bool(_slam.get("model_mode", false)):
+                        _slam["center"] = w
                     _slam["radius"] = r4
                     _slam_impact()
             else:
                 _slam_visuals(w, r4)
         "madara_meteor_impact":
             var idx:= int(_fl(data, "index", 1.0))
-            var r5:= _fl(data, "radius", 720.0)
+            var r5:= _fl(data, "radius", 520.0)
             if not _meteor.is_empty():
+                var iw:Vector3 = _meteor.get("impact", w)
                 var fired:Dictionary = _meteor.get("fired", {})
                 if not bool(fired.get(idx, false)):
                     fired[idx] = true
                     _meteor["fired"] = fired
-                    _meteor_impact(idx, w, r5)
+                    if idx == 2:
+                        _meteor["small_gone"] = true
+                    _meteor_impact(idx, iw, r5)
             else:
                 _meteor_impact(idx, w, r5)
         _:
@@ -532,23 +566,44 @@ func _fx_sakura_dash(data:Dictionary) -> void:
 func _fx_half_slam(data:Dictionary) -> void:
     _cleanup_slam()
     var c:= _world(_v2(data, "pos", Vector2.ZERO))
+    var facing:= _v2(data, "facing", Vector2(0.0, -1.0))
+    if facing.length() < 0.001:
+        facing = Vector2(0.0, -1.0)
+    facing = facing.normalized()
     var radius_w:= clampf(_fl(data, "radius", 245.0) * PX2M, 2.2, 9.0)
     var delay:= clampf(_fl(data, "delay", 0.82), 0.25, 2.0)
-    var root:= _make_phantom(c)
-    root.name = "SusanooPhantom"
-    _fx_root.add_child(root)
-    root.scale = Vector3.ONE * 0.35
+    var fwd:= Vector3(facing.x, 0.0, facing.y)
+    if fwd.length() < 0.001:
+        fwd = Vector3(0.0, 0.0, -1.0)
+    fwd = fwd.normalized()
+    var half:= _spawn_half_susanoo(c - fwd * HALF_SUSANOO_BACK, facing, "HalfSlam")
+    var root:Node3D = null
+    var model_mode:= false
+    var impact_c:= c
+    if not half.is_empty():
+        root = half["root"] as Node3D
+        model_mode = true
+        impact_c = root.transform * Vector3(0.0, 0.0, -3.2 * HALF_SUSANOO_SCALE)
+        root.scale = Vector3.ONE *(HALF_SUSANOO_SCALE * 0.42)
+    else:
+        root = _make_phantom(c)
+        root.name = "SusanooPhantom"
+        _fx_root.add_child(root)
+        root.scale = Vector3.ONE * 0.35
     _slam ={
-        "t":0.0, "delay":delay, "center":c, "radius":radius_w, "root":root,
+        "t":0.0, "delay":delay, "center":impact_c, "radius":radius_w, "root":root,
+        "half":half, "model_mode":model_mode,
         "impact_done":false, "post":0.0, "spark_acc":0.0, "seed":_rng.randf() * 8.0,
     }
-    _camera_push(0.9, 0.22, 0.55, -3.0, -2.0)
-    _spawn_ring(c + Vector3(0.0, 0.07, 0.0), 0.6, 3.4, 0.5, Color("#7c5cff"), 0.78, 0.0, Vector3.UP, "med")
-    _spawn_ring(c + Vector3(0.0, 0.07, 0.0), 0.3, 2.0, 0.4, Color("#ff9a8a"), 0.62, 0.08, Vector3.UP, "thin")
-    _spawn_ring(c + Vector3(0.0, 0.75, 0.0), 0.5, 2.1, 0.5, Color("#a898ff"), 0.62, 0.0, _cam_right_axis(), "thin")
-    _spawn_beam(c, Color("#7c5cff"), 0.4, 1.5, 5.2, 0.42, 0.24)
-    _spawn_flash(c + Vector3(0.0, 1.4, 0.0), Color("#a898ff"), 1.8, 0.28, 0.45)
-    _burst(c + Vector3(0.0, 0.4, 0.0), 12, Color("#b9a8ff"), 2.2, 3.0, 0.34, 0.06, 0.6, true, "soft", 0.6, 0.85)
+    var blue:= Color("#3b6cff")
+    var ice:= Color("#9cc8ff")
+    _camera_push(0.78, 0.9, 0.7, -5.0, 8.0)
+    _spawn_ring(c + Vector3(0.0, 0.07, 0.0), 0.7, 4.2, 0.55, blue, 0.82, 0.0, Vector3.UP, "med")
+    _spawn_ring(c + Vector3(0.0, 0.07, 0.0), 0.4, 2.8, 0.45, ice, 0.72, 0.06, Vector3.UP, "thin")
+    _spawn_ring(c + Vector3(0.0, 0.9, 0.0), 0.6, 2.6, 0.55, Color("#bcd8ff"), 0.55, 0.0, _cam_right_axis(), "thin")
+    _spawn_beam(c, blue, 0.5, 1.9, 6.0, 0.5, 0.3)
+    _spawn_flash(c + Vector3(0.0, 1.8, 0.0), ice, 2.6, 0.32, 0.5)
+    _burst(c + Vector3(0.0, 0.5, 0.0), 16, Color("#a9c8ff"), 2.8, 3.4, 0.34, 0.06, 0.65, true, "soft", 0.6, 0.85)
 func _fx_susanoo_slash(data:Dictionary) -> void:
     var pos_px:= _v2(data, "pos", Vector2.ZERO)
     var dir:= _v2(data, "dir", Vector2(1.0, 0.0))
@@ -752,31 +807,48 @@ func _fx_susanoo_activation(data:Dictionary) -> void:
     _dust(c, 14, 2.4, Color("#d8d0e0"), 1.0, 1.2, 0.04, 3.4)
 func _fx_meteor(data:Dictionary) -> void:
     _cleanup_meteor()
+    _cleanup_slam()
     var c:= _world(_v2(data, "pos", Vector2.ZERO))
+    var facing:= _v2(data, "facing", Vector2(0.0, -1.0))
+    if facing.length() < 0.001:
+        facing = Vector2(0.0, -1.0)
+    facing = facing.normalized()
+    var fwd:= Vector3(facing.x, 0.0, facing.y)
+    var right:= Vector3(- fwd.z, 0.0, fwd.x)
+    var hit_c:= c + fwd * METEOR_IMPACT_FWD + right * METEOR_IMPACT_RIGHT
+    var hpos:= c - fwd * HALF_SUSANOO_BACK
     var dur:= clampf(_fl(data, "duration", 5.0), 1.0, 12.0)
     var seed_v:= _rng.randf() * 8.0
+    var half:= _spawn_half_susanoo(hpos, facing, "Summon")
+    if not half.is_empty():
+        var hroot = half.get("root")
+        if hroot != null and is_instance_valid(hroot):
+            hroot.scale = Vector3.ONE *(HALF_SUSANOO_SCALE * 0.55)
     var cloud:Node3D = null
     if _has_budget():
-        cloud = _make_cloud_root(c, 8.0, 6.5, 9, 5.5, 9.0, Color("#180f18"), Color("#3a2028"), Color("#ff7a3a"), 0.5, seed_v)
+        cloud = _make_cloud_root(hit_c, 18.0, 12.0, 10, 8.0, 13.0, Color("#120b12"), Color("#2a1a22"), Color("#d96a2a"), 0.5, seed_v)
         _fx_root.add_child(cloud)
         _set_cloud_alpha(cloud, 0.0)
     var fired:={}
     for k in[1, 2, 3]:
         fired[k] = false
     _meteor ={
-        "t":0.0, "dur":dur, "center":c, "root":cloud, "fired":fired,
-        "spark_acc":0.0, "seed":seed_v, "ended":false,
+        "t":0.0, "dur":dur, "center":hit_c, "impact":hit_c, "player":c, "root":cloud, "fired":fired,
+        "small_gone":false, "cracked":false, "spark_acc":0.0, "blue_acc":0.0,
+        "seed":seed_v, "ended":false, "half":half,
     }
-    _show_title("天碍震星", "宇 智 波 斑 · 奥 义", Color("#ff6a2a"), "ult", 1.15)
+    _show_title("天碍震星", "宇 智 波 斑 · 奥 义", Color("#ff6a2a"), "ult", 0.82)
     if _overlay != null:
-        _overlay.flash(0.26, Color(1.0, 0.86, 0.7))
-        _overlay.speed_lines(0.4, Color(1.0, 0.66, 0.42), 0.45)
-        _overlay.set_veil(0.42, Color(0.05, 0.03, 0.05))
-    _camera_push(0.82, 1.3, 1.0, -4.0, -2.0)
-    _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 1.5, 13.0, 1.2, Color("#ff5a1a"), 0.55, 0.0, Vector3.UP, "med")
-    _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 0.8, 9.0, 1.0, Color("#b04a2a"), 0.42, 0.1, Vector3.UP, "thin")
-    _spawn_beam(c, Color("#ff6a2a"), 0.5, 1.8, 7.0, 0.8, 0.18)
-    _spawn_flash(c + Vector3(0.0, 1.0, 0.0), Color("#ff9a4a"), 2.4, 0.46, 0.36)
+        _overlay.flash(0.16, Color(1.0, 0.9, 0.78))
+        _overlay.speed_lines(0.4, Color(1.0, 0.66, 0.42), 0.36)
+        _overlay.set_veil(0.3, Color(0.05, 0.03, 0.05))
+    _camera_push(0.95, 4.3, 1.0, -6.0, -42.0)
+    _spawn_ring(hpos + Vector3(0.0, 0.07, 0.0), 0.8, 4.6, 0.6, Color("#3b6cff"), 0.82, 0.0, Vector3.UP, "med")
+    _spawn_ring(hpos + Vector3(0.0, 0.07, 0.0), 0.4, 2.9, 0.5, Color("#9cc8ff"), 0.7, 0.06, Vector3.UP, "thin")
+    _spawn_beam(hpos, Color("#3b6cff"), 0.5, 1.9, 6.5, 0.55, 0.32)
+    _spawn_flash(hpos + Vector3(0.0, 1.8, 0.0), Color("#9cc8ff"), 2.8, 0.34, 0.5)
+    _spawn_ring(hit_c + Vector3(0.0, 0.08, 0.0), 2.0, 32.0, 1.0, Color("#ff5a1a"), 0.55, 0.0, Vector3.UP, "med")
+    _spawn_ring(hit_c + Vector3(0.0, 0.08, 0.0), 1.2, 22.0, 0.9, Color("#ffb24a"), 0.42, 0.1, Vector3.UP, "thin")
 func _update_sequences(dt:float) -> void:
     _update_dash(dt)
     _update_fireball(dt)
@@ -1286,6 +1358,203 @@ func _sakura_burst_fx(c:Vector3, radius_w:float) -> void:
     _petals(c + Vector3(0.0, 0.8, 0.0), 22, 5.0, 3.4)
     _dust(c, 8, radius_w * 0.5, Color("#efe3e8"), 0.9, 1.0, 0.0, 2.8)
     _camera_push(0.9, 0.16, 0.8, -2.0, -1.0)
+func _ensure_half_scene() -> bool:
+    if _half_scene_checked:
+        return _half_scene_ok
+    _half_scene_checked = true
+    _half_scene_ok = false
+    if not ResourceLoader.exists(HALF_SUSANOO_PATH):
+        return false
+    var res = load(HALF_SUSANOO_PATH)
+    if not(res is PackedScene):
+        return false
+    _half_scene = res as PackedScene
+    var probe = _half_scene.instantiate()
+    if probe != null:
+        var aps:= probe.find_children("*", "AnimationPlayer", true, false)
+        if not aps.is_empty():
+            for nm in(aps[0] as AnimationPlayer).get_animation_list():
+                _half_anims.append(str(nm))
+        probe.free()
+    _half_scene_ok = true
+    return true
+func _has_half_action(action:String) -> bool:
+    return _ensure_half_scene() and _half_anims.has(action)
+func _collect_susanoo_meshes(node:Node, out:Array) -> void:
+    if node is MeshInstance3D:
+        out.append(node)
+    for ch in node.get_children():
+        _collect_susanoo_meshes(ch, out)
+func _half_model_material() -> StandardMaterial3D:
+    if _half_model_mat == null:
+        var m:= StandardMaterial3D.new()
+        m.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+        m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+        m.blend_mode = BaseMaterial3D.BLEND_MODE_MIX
+        m.albedo_color = Color(0.22, 0.38, 0.98, 0.93)
+        m.metallic = 0.05
+        m.roughness = 0.34
+        m.emission_enabled = true
+        m.emission = Color(0.16, 0.36, 1.0)
+        m.emission_energy_multiplier = 0.55
+        m.rim_enabled = true
+        m.rim = 0.9
+        m.rim_tint = 0.75
+        m.cull_mode = BaseMaterial3D.CULL_DISABLED
+        _half_model_mat = m
+    return _half_model_mat
+func _half_glow_material() -> StandardMaterial3D:
+    if _half_model_glow_mat == null:
+        var m:= StandardMaterial3D.new()
+        m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+        m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+        m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+        m.albedo_color = Color(0.62, 0.84, 1.0, 0.55)
+        m.cull_mode = BaseMaterial3D.CULL_DISABLED
+        _half_model_glow_mat = m
+    return _half_model_glow_mat
+func _spawn_half_susanoo(pos:Vector3, facing:Vector2, action:String) -> Dictionary:
+    if not _has_half_action(action):
+        return{}
+    var fwd:= Vector3(facing.x, 0.0, facing.y)
+    if fwd.length() < 0.001:
+        fwd = Vector3(0.0, 0.0, -1.0)
+    fwd = fwd.normalized()
+    var root:= Node3D.new()
+    root.name = "HalfSusanoo_" + action
+    root.position = pos
+    root.rotation.y = atan2(- fwd.x, - fwd.z) + deg_to_rad(HALF_SUSANOO_YAW_OFFSET)
+    var model:= _half_scene.instantiate() as Node3D
+    if model == null:
+        root.free()
+        return{}
+    model.name = "HalfSusanooBody"
+    model.position = Vector3(0.0, - HALF_SUSANOO_SINK, 0.0)
+    root.add_child(model)
+    var meshes:Array =[]
+    _collect_susanoo_meshes(model, meshes)
+    var body_mat:= _half_model_material()
+    var glow_mat:= _half_glow_material()
+    for m in meshes:
+        var mi:= m as MeshInstance3D
+        if mi == null:
+            continue
+        if mi.name.to_lower().contains("blade"):
+            mi.visible = false
+            continue
+        if mi.mesh != null:
+            for si in mi.mesh.get_surface_count():
+                var orig_mat:= mi.mesh.surface_get_material(si)
+                var use_mat:Material = glow_mat
+                if orig_mat == null or not orig_mat.resource_name.to_lower().contains("glow"):
+                    use_mat = body_mat
+                mi.set_surface_override_material(si, use_mat)
+        mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+    var ap:AnimationPlayer = null
+    var aps:= root.find_children("*", "AnimationPlayer", true, false)
+    if not aps.is_empty():
+        ap = aps[0] as AnimationPlayer
+        for nm in ap.get_animation_list():
+            var a:= ap.get_animation(nm)
+            if a != null:
+                a.loop_mode = Animation.LOOP_NONE
+        ap.speed_scale = 1.0
+        ap.play(action, 0.0)
+    var light:= OmniLight3D.new()
+    light.light_color = Color("#7f9dff")
+    light.light_energy = 2.3
+    light.omni_range = 20.0
+    light.position = Vector3(0.0, 2.8, 0.0)
+    root.add_child(light)
+    _fx_root.add_child(root)
+    return{"root":root, "model":model, "ap":ap, "action":action}
+func _rock_mesh() -> SphereMesh:
+    if not _mesh_cache.has("rock"):
+        var m:= SphereMesh.new()
+        m.radius = 1.0
+        m.height = 2.0
+        m.radial_segments = 10
+        m.rings = 6
+        _mesh_cache["rock"] = m
+    return _mesh_cache["rock"] as SphereMesh
+func _rock_mat() -> StandardMaterial3D:
+    if not _mat_cache.has("rock"):
+        var m:= StandardMaterial3D.new()
+        m.albedo_color = Color("#2e1e16")
+        m.roughness = 0.9
+        m.emission_enabled = true
+        m.emission = Color("#ff5a1a")
+        m.emission_energy_multiplier = 0.35
+        _mat_cache["rock"] = m
+    return _mat_cache["rock"] as StandardMaterial3D
+func _spawn_rock_burst(pos:Vector3, count:int, s_min:float, s_max:float, speed:float, up:float, ground_y:float) -> void:
+    var mesh:= _rock_mesh()
+    var mat:= _rock_mat()
+    for i in count:
+        if not _has_budget():
+            break
+        var mi:= MeshInstance3D.new()
+        mi.mesh = mesh
+        mi.material_override = mat
+        mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+        var sc:= _rng.randf_range(s_min, s_max)
+        mi.scale = Vector3(sc, sc * _rng.randf_range(0.6, 0.95), sc * _rng.randf_range(0.7, 1.05))
+        var a:= _rng.randf() * TAU_F
+        var r0:= _rng.randf_range(0.2, 2.4)
+        mi.position = pos + Vector3(cos(a) * r0, _rng.randf_range(0.1, 1.8), sin(a) * r0)
+        mi.rotation = Vector3(_rng.randf() * TAU_F, _rng.randf() * TAU_F, _rng.randf() * TAU_F)
+        var sp:= _rng.randf_range(0.35, 1.0) * speed
+        var vel:= Vector3(cos(a) * sp, _rng.randf_range(0.45, 1.0) * up, sin(a) * sp)
+        _fx_root.add_child(mi)
+        _debris.append({
+            "node":mi, "vel":vel, "scale":mi.scale,
+            "spin":Vector3(_rng.randf_range(-7.0, 7.0), _rng.randf_range(-7.0, 7.0), _rng.randf_range(-7.0, 7.0)),
+            "life":_rng.randf_range(0.75, 1.4), "size":sc, "ground_y":ground_y,
+        })
+func _update_debris(dt:float) -> void:
+    if _debris.is_empty():
+        return
+    for i in range(_debris.size() - 1, -1, -1):
+        var d:Dictionary = _debris[i]
+        var node = d.get("node")
+        if node == null or not is_instance_valid(node):
+            _debris.remove_at(i)
+            continue
+        var n:= node as MeshInstance3D
+        d["life"] = float(d["life"]) - dt
+        if float(d["life"]) <= 0.0:
+            n.queue_free()
+            _debris.remove_at(i)
+            continue
+        var vel:Vector3 = d["vel"]
+        vel.y -= 24.0 * dt
+        vel.x *= 1.0 - 0.45 * dt
+        vel.z *= 1.0 - 0.45 * dt
+        var p:Vector3 = n.position + vel * dt
+        var floor_y:= float(d.get("ground_y", 0.0)) + float(d.get("size", 0.5)) * 0.42
+        if p.y < floor_y:
+            p.y = floor_y
+            if absf(vel.y) > 1.2:
+                vel.y = absf(vel.y) * 0.32
+                vel.x *= 0.62
+                vel.z *= 0.62
+                d["spin"] =(d["spin"] as Vector3) * 0.55
+            else:
+                vel = Vector3.ZERO
+                d["spin"] = Vector3.ZERO
+        d["vel"] = vel
+        n.position = p
+        n.rotation +=(d["spin"] as Vector3) * dt
+        var life_frac:= clampf(float(d["life"]) / 0.4, 0.0, 1.0)
+        n.scale =(d["scale"] as Vector3) *(0.35 + 0.65 * life_frac)
+func _free_debris() -> void:
+    for d in _debris:
+        var n = d.get("node")
+        if n != null and is_instance_valid(n):
+            (n as Node).queue_free()
+    _debris.clear()
 func _make_phantom(center:Vector3) -> Node3D:
     var root:= Node3D.new()
     root.position = center
@@ -1294,8 +1563,8 @@ func _make_phantom(center:Vector3) -> Node3D:
     root.add_child(ribs)
     var rib_mesh_t:= _mesh_torus("thick")
     var rib_mesh_thin:= _mesh_torus("thin")
-    var rib_mat:= _mix_mat(Color("#3b24a8"), 0.6)
-    var edge_mat:= _add_mat(Color("#a898ff"), 0.8)
+    var rib_mat:= _mix_mat(Color("#2a49c8"), 0.58)
+    var edge_mat:= _add_mat(Color("#a9c8ff"), 0.85)
     var hoop_w:=[1.25, 1.62, 1.62, 1.25]
     var hoop_h:=[1.15, 1.48, 1.48, 1.15]
     var hoop_z:=[-0.8, -0.28, 0.24, 0.76]
@@ -1320,31 +1589,32 @@ func _make_phantom(center:Vector3) -> Node3D:
         ribs.add_child(edge)
     var spine:= MeshInstance3D.new()
     spine.mesh = _mesh_sphere()
-    spine.material_override = _mix_mat(Color("#3b24a8"), 0.72)
+    spine.material_override = _mix_mat(Color("#2f50d8"), 0.72)
     spine.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     spine.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
     spine.position = Vector3(0.0, 1.7, -0.95)
     spine.scale = Vector3(0.36, 3.0, 0.36)
     ribs.add_child(spine)
-    var arm:= MeshInstance3D.new()
-    arm.mesh = _mesh_sphere()
-    arm.material_override = _mix_mat(Color("#5b3fe0"), 0.8)
-    arm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    arm.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-    root.add_child(arm)
-    var fist_root:= Node3D.new()
-    fist_root.name = "SpectralFist"
-    root.add_child(fist_root)
-    _mesh_child(fist_root, _mesh_sphere(), _add_mat(Color("#7c5cff"), 0.26), Vector3(4.8, 4.8, 4.8), Vector3.ZERO)
-    var fist:= _mesh_child(fist_root, _mesh_sphere(), _mix_mat(Color("#5b3fe0"), 0.9), Vector3(2.5, 2.5, 2.5), Vector3.ZERO)
-    for off in[Vector3(-0.72, 0.5, 0.72), Vector3(-0.24, 0.74, 0.82), Vector3(0.24, 0.74, 0.82), Vector3(0.72, 0.5, 0.72), Vector3(0.0, 0.05, 1.0)]:
-        _mesh_child(fist_root, _mesh_sphere(), _mix_mat(Color("#9a80ff"), 0.95), Vector3(0.95, 0.95, 0.95), off)
-    var core:= _mesh_child(fist_root, _mesh_sphere(), _add_mat(Color("#f2ecff"), 0.92), Vector3(1.15, 1.15, 1.15), Vector3(0.0, 0.25, 0.55))
+    for side_i in 2:
+        var sx:= -1.35 if side_i == 0 else 1.35
+        var arm:= MeshInstance3D.new()
+        arm.mesh = _mesh_sphere()
+        arm.material_override = _mix_mat(Color("#3b6cff"), 0.82)
+        arm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        arm.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+        root.add_child(arm)
+        var fist_root:= Node3D.new()
+        fist_root.name = "SpectralFistL" if side_i == 0 else "SpectralFistR"
+        fist_root.position = Vector3(sx, 5.6, 0.6)
+        root.add_child(fist_root)
+        _mesh_child(fist_root, _mesh_sphere(), _add_mat(Color("#7fb0ff"), 0.24), Vector3(4.4, 4.4, 4.4), Vector3.ZERO)
+        _mesh_child(fist_root, _mesh_sphere(), _mix_mat(Color("#3b6cff"), 0.92), Vector3(2.3, 2.3, 2.3), Vector3.ZERO)
+        for off in[Vector3(-0.66, 0.46, 0.66), Vector3(-0.22, 0.68, 0.76), Vector3(0.22, 0.68, 0.76), Vector3(0.66, 0.46, 0.66), Vector3(0.0, 0.05, 0.94)]:
+            _mesh_child(fist_root, _mesh_sphere(), _mix_mat(Color("#9cc8ff"), 0.95), Vector3(0.9, 0.9, 0.9), off)
+        _mesh_child(fist_root, _mesh_sphere(), _add_mat(Color("#f2f8ff"), 0.92), Vector3(1.08, 1.08, 1.08), Vector3(0.0, 0.25, 0.52))
+        root.set_meta("arm" if side_i == 0 else "arm2", arm)
+        root.set_meta("fist_root" if side_i == 0 else "fist_root2", fist_root)
     root.set_meta("ribs", ribs)
-    root.set_meta("arm", arm)
-    root.set_meta("fist_root", fist_root)
-    root.set_meta("fist", fist)
-    root.set_meta("fist_core", core)
     return root
 func _update_slam(dt:float) -> void:
     if _slam.is_empty():
@@ -1354,35 +1624,41 @@ func _update_slam(dt:float) -> void:
     var t:= float(s["t"])
     var delay:= float(s["delay"])
     var root = s.get("root")
+    var model_mode:= bool(s.get("model_mode", false))
     if not bool(s.get("impact_done", false)):
         if root != null and is_instance_valid(root):
             var appear:= clampf(t / 0.22, 0.0, 1.0)
-            root.scale = Vector3.ONE *(0.35 + 0.65 * _ease_out(appear))
-            var windup:= clampf(t / 0.34, 0.0, 1.0)
-            var slam_k:= clampf((t -(delay - 0.11)) / 0.11, 0.0, 1.0)
-            var slam_e:= slam_k * slam_k
-            var hover_y:= 5.4 + 0.18 * sin(t * 9.0)
-            var fy:= lerpf(lerpf(6.8, hover_y, _ease_out(windup)), 0.55, slam_e)
-            var fz:= lerpf(lerpf(-1.4, 1.05, _ease_out(windup)), 0.95, slam_e)
-            var fpos:= Vector3(0.0, fy, fz)
-            var pulse:= 1.0 + 0.06 * sin(t * 14.0)
-            var fist_root:Node3D = root.get_meta("fist_root", null)
-            if fist_root != null and is_instance_valid(fist_root):
-                fist_root.position = fpos
-                fist_root.scale = Vector3(1.0 + 0.25 * slam_e, 1.0 - 0.22 * slam_e, 1.0 + 0.25 * slam_e) * pulse
-            var arm:MeshInstance3D = root.get_meta("arm", null)
-            if arm != null and is_instance_valid(arm):
-                _orient_between(arm, Vector3(0.0, 4.7, -0.95), fpos + Vector3(0.0, 0.35, 0.0), 0.62)
-            var ribs = root.get_meta("ribs", null)
-            if ribs != null and is_instance_valid(ribs):
-                ribs.rotation.y = sin(t * 3.4) * 0.05
+            if model_mode:
+                root.scale = Vector3.ONE *(HALF_SUSANOO_SCALE *(0.42 + 0.58 * _ease_out(appear)))
+            else:
+                root.scale = Vector3.ONE *(0.35 + 0.65 * _ease_out(appear))
+                var windup:= clampf(t / 0.34, 0.0, 1.0)
+                var slam_k:= clampf((t -(delay - 0.11)) / 0.11, 0.0, 1.0)
+                var slam_e:= slam_k * slam_k
+                var hover_y:= 5.4 + 0.18 * sin(t * 9.0)
+                var fy:= lerpf(lerpf(6.8, hover_y, _ease_out(windup)), 0.5, slam_e)
+                var fz:= lerpf(lerpf(-1.4, 1.05, _ease_out(windup)), 2.3, slam_e)
+                var pulse:= 1.0 + 0.06 * sin(t * 14.0)
+                for pair in[["arm", "fist_root", -1.35], ["arm2", "fist_root2", 1.35]]:
+                    var sx:= float(pair[2])
+                    var fpos:= Vector3(sx, fy, fz)
+                    var fist_root:Node3D = root.get_meta(pair[1], null)
+                    if fist_root != null and is_instance_valid(fist_root):
+                        fist_root.position = fpos
+                        fist_root.scale = Vector3(1.0 + 0.25 * slam_e, 1.0 - 0.22 * slam_e, 1.0 + 0.25 * slam_e) * pulse
+                    var arm:MeshInstance3D = root.get_meta(pair[0], null)
+                    if arm != null and is_instance_valid(arm):
+                        _orient_between(arm, Vector3(sx * 0.72, 4.7, -0.95), fpos + Vector3(0.0, 0.35, 0.0), 0.62)
+                var ribs = root.get_meta("ribs", null)
+                if ribs != null and is_instance_valid(ribs):
+                    ribs.rotation.y = sin(t * 3.4) * 0.05
             var acc:= float(s.get("spark_acc", 0.0)) + dt
             while acc > 0.03:
                 acc -= 0.03
                 if _has_budget():
                     var a:= _rng.randf() * TAU_F
                     var rr:= _rng.randf_range(1.0, 2.4)
-                    _spawn_sprite(root.position + Vector3(cos(a) * rr, _rng.randf_range(0.1, 0.8), sin(a) * rr), Vector3(0.0, _rng.randf_range(1.5, 3.5), 0.0), Color("#b9a8ff"), 0.34, 0.08, 0.45, 0.85, true, "soft", 0.0, 1.0)
+                    _spawn_sprite(root.position + Vector3(cos(a) * rr, _rng.randf_range(0.1, 0.8), sin(a) * rr), Vector3(0.0, _rng.randf_range(1.5, 3.5), 0.0), Color("#9cc8ff") if _rng.randf() < 0.7 else Color("#d6e8ff"), 0.34, 0.08, 0.45, 0.85, true, "soft", 0.0, 1.0)
             s["spark_acc"] = acc
         if t >= delay:
             _slam_impact()
@@ -1390,13 +1666,18 @@ func _update_slam(dt:float) -> void:
     s["post"] = float(s.get("post", 0.0)) + dt
     var post:= float(s["post"])
     if root != null and is_instance_valid(root):
-        root.scale = Vector3.ONE *(1.0 + 0.35 * post)
-        if post > 0.14:
-            root.visible = false
-        if post > 0.2:
+        if model_mode:
+            root.scale = Vector3.ONE *(HALF_SUSANOO_SCALE *(1.0 - 0.32 * clampf((post - 0.12) / 0.22, 0.0, 1.0)))
+            if post > 0.3:
+                root.visible = false
+        else:
+            root.scale = Vector3.ONE *(1.0 + 0.35 * post)
+            if post > 0.14:
+                root.visible = false
+        if post > 0.38:
             root.queue_free()
             s["root"] = null
-    if post > 0.34:
+    if post > 0.42:
         _slam ={}
 func _slam_impact() -> void:
     if _slam.is_empty() or bool(_slam.get("impact_done", false)):
@@ -1405,34 +1686,35 @@ func _slam_impact() -> void:
     _slam["post"] = 0.0
     var root = _slam.get("root")
     if root != null and is_instance_valid(root):
-        for k in["arm", "fist_root"]:
-            var n = root.get_meta(k, null)
+        for k in["arm", "fist_root", "arm2", "fist_root2"]:
+            var n = root.get_meta(k) if root.has_meta(k) else null
             if n != null and is_instance_valid(n):
                 (n as Node3D).visible = false
     _slam_visuals(_slam["center"], float(_slam["radius"]))
 func _slam_visuals(c:Vector3, rw:float) -> void:
-    var violet:= Color("#7c5cff")
-    var hot:= Color("#fff0d0")
-    _spawn_flash(c + Vector3(0.0, 0.9, 0.0), Color("#ffd0c0"), rw * 0.58, 0.28, 0.86)
-    _spawn_flash(c + Vector3(0.0, 0.8, 0.0), violet, rw * 0.92, 0.46, 0.56)
-    _spawn_flash(c + Vector3(0.0, 1.1, 0.0), Color(1, 1, 1), rw * 0.26, 0.18, 0.95)
-    _spawn_flash(c + Vector3(0.0, 0.5, 0.0), Color("#ff5a4a"), rw * 0.82, 0.4, 0.34, 0.04)
-    _spawn_ring(c + Vector3(0.0, 0.08, 0.0), rw * 0.22, rw * 1.05, 0.44, Color("#f0e8ff"), 0.9, 0.0, Vector3.UP, "thin")
-    _spawn_ring(c + Vector3(0.0, 0.08, 0.0), rw * 0.3, rw * 1.35, 0.64, violet, 0.86, 0.03, Vector3.UP, "med")
-    _spawn_ring(c + Vector3(0.0, 0.08, 0.0), rw * 0.16, rw * 1.68, 0.88, Color("#ff6a4a"), 0.55, 0.06, Vector3.UP, "thin")
-    _spawn_ring(c + Vector3(0.0, 0.75, 0.0), rw * 0.3, rw * 0.9, 0.46, Color("#e8dcff"), 0.68, 0.02, _cam_right_axis(), "thin")
-    _spawn_ring(c + Vector3(0.0, 0.7, 0.0), rw * 0.2, rw * 0.7, 0.4, Color("#ffb090"), 0.62, 0.05, _cam_right_axis(), "thin")
-    _spawn_cracks(c, rw * 1.15, 11, Color("#7c4dff"), hot, 0.28, 1.9, 0.02)
-    _spawn_cracks(c, rw * 0.7, 6, Color("#ff6a3a"), hot, 0.2, 1.5, 0.04)
-    _spawn_decal(c + Vector3(0.0, 0.045, 0.0), rw * 0.85, Color("#1a1224"), 0.5, 2.8)
-    _burst(c + Vector3(0.0, 0.7, 0.0), 26, Color("#ffb38a"), 6.2, 4.0, 0.44, 0.06, 0.65, true, "soft", 1.6, 0.9, 0.02)
-    _burst(c + Vector3(0.0, 0.8, 0.0), 16, Color("#c4b4ff"), 5.0, 4.6, 0.4, 0.06, 0.6, true, "soft", 1.0, 0.9, 0.03)
+    var blue:= Color("#3b6cff")
+    var ice:= Color("#bcd8ff")
+    var hot:= Color("#fff6e8")
+    _spawn_flash(c + Vector3(0.0, 0.8, 0.0), Color("#dfeaff"), rw * 0.58, 0.28, 0.86)
+    _spawn_flash(c + Vector3(0.0, 0.7, 0.0), blue, rw * 0.95, 0.46, 0.58)
+    _spawn_flash(c + Vector3(0.0, 1.0, 0.0), Color(1, 1, 1), rw * 0.28, 0.18, 0.95)
+    _spawn_flash(c + Vector3(0.0, 0.5, 0.0), Color("#ff8a4a"), rw * 0.8, 0.4, 0.3, 0.04)
+    _spawn_ring(c + Vector3(0.0, 0.08, 0.0), rw * 0.22, rw * 1.05, 0.44, hot, 0.9, 0.0, Vector3.UP, "thin")
+    _spawn_ring(c + Vector3(0.0, 0.08, 0.0), rw * 0.3, rw * 1.35, 0.64, blue, 0.86, 0.03, Vector3.UP, "med")
+    _spawn_ring(c + Vector3(0.0, 0.08, 0.0), rw * 0.16, rw * 1.68, 0.88, ice, 0.6, 0.06, Vector3.UP, "thin")
+    _spawn_ring(c + Vector3(0.0, 0.75, 0.0), rw * 0.3, rw * 0.9, 0.46, Color("#dbe9ff"), 0.68, 0.02, _cam_right_axis(), "thin")
+    _spawn_ring(c + Vector3(0.0, 0.7, 0.0), rw * 0.2, rw * 0.7, 0.4, Color("#8fb8ff"), 0.62, 0.05, _cam_right_axis(), "thin")
+    _spawn_cracks(c, rw * 1.15, 11, Color("#4a7dff"), hot, 0.28, 1.9, 0.02)
+    _spawn_cracks(c, rw * 0.7, 6, Color("#ff8a4a"), hot, 0.2, 1.5, 0.04)
+    _spawn_decal(c + Vector3(0.0, 0.045, 0.0), rw * 0.85, Color("#101526"), 0.5, 2.8)
+    _burst(c + Vector3(0.0, 0.7, 0.0), 24, Color("#ffc49a"), 6.2, 4.0, 0.44, 0.06, 0.65, true, "soft", 1.6, 0.9, 0.02)
+    _burst(c + Vector3(0.0, 0.8, 0.0), 18, Color("#bcd8ff"), 5.2, 4.6, 0.4, 0.06, 0.6, true, "soft", 1.0, 0.9, 0.03)
     _dust(c, 20, rw * 0.55, Color("#d8c8b8"), 1.2, 1.35, 0.02, 4.0)
-    _camera_push(0.8, 0.34, 1.7, -4.5, -3.0)
+    _camera_push(0.72, 0.46, 1.7, -7.0, 8.0)
     if _overlay != null:
-        _overlay.flash(0.28, Color(1.0, 0.9, 0.82))
-        _overlay.speed_lines(0.32, Color(0.8, 0.72, 1.0), 0.38)
-    _show_title("半身须佐·重拳砸地", "宇 智 波 斑 · 半 身 须 佐", Color("#8a6cff"), "skill", 0.95)
+        _overlay.flash(0.28, Color(0.92, 0.95, 1.0))
+        _overlay.speed_lines(0.32, Color(0.72, 0.82, 1.0), 0.38)
+    _show_title("半身须佐·双拳砸地", "宇 智 波 斑 · 半 身 须 佐", Color("#5f8cff"), "skill", 0.95)
 func _update_meteor(dt:float) -> void:
     if _meteor.is_empty():
         return
@@ -1442,85 +1724,142 @@ func _update_meteor(dt:float) -> void:
     var dur:= float(s["dur"])
     var c:Vector3 = s["center"]
     var root = s.get("root")
+    var half:Dictionary = s.get("half", {})
+    var hroot = half.get("root") if half is Dictionary else null
+    if hroot != null and is_instance_valid(hroot):
+        var appear:= clampf(t / 0.24, 0.0, 1.0)
+        var hfade:= 1.0 - clampf((t - 3.05) / 0.4, 0.0, 1.0)
+        hroot.scale = Vector3.ONE *(HALF_SUSANOO_SCALE *(0.55 + 0.45 * _ease_out(appear)) *(0.55 + 0.45 * _ease_out(hfade)))
+        hroot.visible = hfade > 0.02
+    if t < 2.65 and hroot != null and is_instance_valid(hroot):
+        var ba:= float(s.get("blue_acc", 0.0)) + dt
+        while ba > 0.5:
+            ba -= 0.5
+            if _has_budget():
+                _spawn_ring(hroot.position + Vector3(0.0, 0.07, 0.0), 1.2, 5.0, 0.75, Color("#3b6cff"), 0.5, 0.0, Vector3.UP, "thin")
+                for i in 3:
+                    if not _has_budget():
+                        break
+                    var a:= _rng.randf() * TAU_F
+                    _spawn_sprite(hroot.position + Vector3(cos(a) * _rng.randf_range(1.0, 2.8), _rng.randf_range(0.4, 1.2), sin(a) * _rng.randf_range(1.0, 2.8)), Vector3(0.0, _rng.randf_range(2.0, 4.0), 0.0), Color("#bcd8ff") if _rng.randf() < 0.6 else Color("#7fb0ff"), 0.34, 0.06, 0.8, 0.8, true, "soft", 0.0, 1.0)
+        s["blue_acc"] = ba
     var fade_in:= clampf(t / 0.5, 0.0, 1.0)
     var fade_out:= clampf((dur - t) / 1.0, 0.0, 1.0)
     var fade:= fade_in * fade_out
     if root != null and is_instance_valid(root):
         _update_cloud_root(root, dt, fade)
     if _overlay != null:
-        _overlay.set_veil(0.42 * fade_out, Color(0.05, 0.03, 0.05))
+        _overlay.set_veil(0.3 * fade_out, Color(0.05, 0.03, 0.05))
     var sa:= float(s["spark_acc"]) + dt
     while sa > 0.085 and t < dur - 0.5:
         sa -= 0.085
         if not _has_budget():
             break
         var a:= _rng.randf() * TAU_F
-        var rr:= _rng.randf_range(1.0, 9.0)
-        var p:= c + Vector3(cos(a) * rr, _rng.randf_range(7.0, 9.0), sin(a) * rr * 0.7)
+        var rr:= _rng.randf_range(2.0, 18.0)
+        var p:= c + Vector3(cos(a) * rr, _rng.randf_range(9.0, 16.0), sin(a) * rr * 0.7)
         _spawn_sprite(p, Vector3(_rng.randf_range(-1.2, 1.2), _rng.randf_range(-6.0, -3.2), _rng.randf_range(-1.2, 1.2)), Color("#ff8a4a") if _rng.randf() < 0.65 else Color("#ffd27a"), _rng.randf_range(0.34, 0.6), 0.06, _rng.randf_range(0.9, 1.5), 0.9, true, "soft", 1.5, 0.6)
     s["spark_acc"] = sa
     var fired:Dictionary = s["fired"]
     var schedule:={1:1.0, 2:2.65, 3:3.65}
+    var radius_by_idx:={1:520.0, 2:2600.0, 3:2600.0}
     for idx in[1, 2, 3]:
         if bool(fired.get(idx, false)):
             continue
         if t >= float(schedule[idx]):
             fired[idx] = true
             s["fired"] = fired
-            var rad_px:= 720.0
             if idx == 2:
-                rad_px = 980.0
-            elif idx == 3:
-                rad_px = 1450.0
-            _meteor_impact(idx, c, rad_px)
+                s["small_gone"] = true
+            _meteor_impact(idx, c, float(radius_by_idx[idx]))
+    if not bool(s.get("cracked", false)) and t >= 2.95:
+        s["cracked"] = true
+        _meteor_shatter(c, true)
     if t >= dur:
         _end_meteor()
 func _meteor_impact(idx:int, c:Vector3, radius_px:float) -> void:
-    var rad_w:= clampf(radius_px * PX2M, 8.0, 40.0)
     var warm:= Color("#ff8a3a")
     var hot:= Color("#fff0d0")
-    var strength:= 0.55
-    if idx == 2:
-        strength = 0.75
-    elif idx == 3:
-        strength = 1.0
-    var fl:= clampf(rad_w * 0.22, 3.0, 9.0)
-    _spawn_flash(c + Vector3(0.0, 1.0, 0.0), Color(1, 1, 1), fl * 0.46, 0.22, 0.9 * strength)
-    _spawn_flash(c + Vector3(0.0, 1.2, 0.0), warm, fl * 0.92, 0.42, 0.6 * strength)
-    _spawn_flash(c + Vector3(0.0, 0.6, 0.0), Color("#ff4a1a"), fl * 1.35, 0.66, 0.3 * strength)
-    _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 1.0, rad_w * 0.62, 0.62, hot, 0.82 * strength, 0.0, Vector3.UP, "thin")
-    _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 0.8, rad_w * 0.82, 0.86, warm, 0.72 * strength, 0.04, Vector3.UP, "med")
-    _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 0.6, rad_w * 1.02, 1.1, Color("#ff8a3a"), 0.42 * strength, 0.08, Vector3.UP, "thin")
-    if idx >= 2:
-        _spawn_cracks(c, rad_w * 0.42, 12 if idx == 2 else 16, warm, hot, 0.4, 2.2, 0.06)
-    if idx == 3:
-        _spawn_decal(c + Vector3(0.045, 0.0, 0.0), rad_w * 0.32, Color("#1a1014"), 0.55, 3.4, 0.05)
-        _spawn_flash(c + Vector3(0.0, 1.6, 0.0), Color(1, 1, 1), fl * 1.1, 0.3, 0.88, 0.08)
-        _burst(c + Vector3(0.0, 1.2, 0.0), 40, Color("#ffb060"), 11.0, 6.0, 0.55, 0.07, 0.9, true, "soft", 1.8, 0.92, 0.06)
-        _burst(c + Vector3(0.0, 1.2, 0.0), 20, Color(1, 0.95, 0.85), 8.0, 4.2, 0.42, 0.06, 0.6, true, "soft", 1.4, 0.95, 0.08)
-        _dust(c, 26, rad_w * 0.2, Color("#5a4a44"), 1.6, 1.6, 0.08, 5.0)
-    else:
-        _burst(c + Vector3(0.0, 1.0, 0.0), 16, Color("#ffb060"), 6.5, 4.0, 0.44, 0.06, 0.65, true, "soft", 1.6, 0.86, 0.05)
-        _dust(c, 10, rad_w * 0.12, Color("#5a4a44"), 1.2, 1.2, 0.06, 3.6)
-    if _overlay != null:
-        _overlay.flash(0.12 if idx == 1 else(0.2 if idx == 2 else 0.55), Color(1.0, 0.88, 0.72))
-        if idx == 3:
-            _overlay.speed_lines(0.68, Color(1.0, 0.7, 0.42), 0.56)
-    if idx == 3:
-        _camera_push(0.74, 0.45, 2.2, -5.5, -3.2)
+    if idx == 1:
+        var rad_w:= clampf(radius_px * PX2M, 6.0, 22.0)
+        _spawn_flash(c + Vector3(0.0, 2.0, 0.0), Color(1, 1, 1), 6.0, 0.22, 0.85)
+        _spawn_flash(c + Vector3(0.0, 2.0, 0.0), warm, 9.0, 0.4, 0.55)
+        _spawn_flash(c + Vector3(0.0, 1.2, 0.0), Color("#ff4a1a"), 12.0, 0.6, 0.24, 0.04)
+        _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 1.5, rad_w * 0.85, 0.64, hot, 0.8, 0.0, Vector3.UP, "thin")
+        _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 1.2, rad_w * 1.05, 0.82, warm, 0.66, 0.04, Vector3.UP, "med")
+        _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 0.9, rad_w * 1.25, 1.0, Color("#ff8a3a"), 0.38, 0.08, Vector3.UP, "thin")
+        _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 0.6, rad_w * 1.5, 1.2, Color("#ffb24a"), 0.22, 0.12, Vector3.UP, "thin")
+        _spawn_cracks(c, 10.0, 12, warm, hot, 0.42, 2.0, 0.04)
+        _spawn_decal(c + Vector3(0.045, 0.0, 0.0), 8.0, Color("#1c1214"), 0.5, 3.2, 0.02)
+        _spawn_rock_burst(c + Vector3(0.0, 1.8, 0.0), 14, 0.5, 1.25, 9.5, 7.5, c.y)
+        _spawn_rock_burst(c + Vector3(0.0, 0.9, 0.0), 8, 0.25, 0.65, 6.5, 5.5, c.y)
+        _burst(c + Vector3(0.0, 1.8, 0.0), 20, Color("#ffb060"), 8.5, 5.5, 0.5, 0.07, 0.7, true, "soft", 1.6, 0.86, 0.05)
+        _dust(c, 10, 5.0, Color("#5a4a44"), 1.5, 1.4, 0.06, 4.2)
+        if _overlay != null:
+            _overlay.flash(0.12, Color(1.0, 0.88, 0.72))
+        _camera_push(0.92, 0.3, 1.4, -4.0, -42.0)
     elif idx == 2:
-        _camera_push(0.86, 0.2, 1.4, -3.0, -1.8)
-    else:
-        _camera_push(0.92, 0.16, 0.9, -2.0, -1.0)
+        var rad_w:= clampf(radius_px * PX2M, 30.0, 70.0)
+        _spawn_flash(c + Vector3(0.0, 4.0, 0.0), Color(1, 1, 1), 14.0, 0.26, 0.88)
+        _spawn_flash(c + Vector3(0.0, 3.0, 0.0), warm, 20.0, 0.45, 0.52)
+        _spawn_flash(c + Vector3(0.0, 1.6, 0.0), Color("#ff4a1a"), 27.0, 0.7, 0.22, 0.04)
+        _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 2.0, rad_w * 0.72, 0.75, hot, 0.8, 0.0, Vector3.UP, "thin")
+        _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 1.6, rad_w * 1.0, 1.05, warm, 0.66, 0.04, Vector3.UP, "med")
+        _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 1.2, rad_w * 1.24, 1.35, Color("#ff8a3a"), 0.4, 0.08, Vector3.UP, "thin")
+        _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 0.8, rad_w * 1.44, 1.6, Color("#ffb24a"), 0.24, 0.12, Vector3.UP, "thin")
+        _spawn_cracks(c, 40.0, 22, warm, hot, 0.56, 2.6, 0.06)
+        _spawn_cracks(c, 22.0, 12, Color("#ff5a2a"), hot, 0.4, 2.0, 0.04, 0.0, TAU_F)
+        _spawn_decal(c + Vector3(0.045, 0.0, 0.0), 32.0, Color("#1a1014"), 0.58, 4.0, 0.05)
+        _spawn_rock_burst(c + Vector3(0.0, 5.0, 0.0), 20, 0.85, 2.6, 18.0, 14.0, c.y)
+        _spawn_rock_burst(c + Vector3(0.0, 2.0, 0.0), 12, 0.45, 1.2, 12.0, 10.0, c.y)
+        _burst(c + Vector3(0.0, 4.0, 0.0), 28, Color("#ffb060"), 16.0, 9.5, 0.6, 0.08, 0.9, true, "soft", 1.8, 0.92, 0.06)
+        _burst(c + Vector3(0.0, 4.0, 0.0), 16, Color(1, 0.96, 0.86), 12.0, 6.5, 0.46, 0.07, 0.62, true, "soft", 1.4, 0.95, 0.08)
+        _dust(c, 20, 12.0, Color("#5a4a44"), 2.2, 1.8, 0.08, 6.0)
+        if _overlay != null:
+            _overlay.flash(0.34, Color(1.0, 0.9, 0.78))
+            _overlay.speed_lines(0.8, Color(1.0, 0.7, 0.42), 0.42)
+        _camera_push(0.92, 0.85, 2.8, -8.0, -42.0)
+    elif idx == 3:
+        var rad_w:= clampf(radius_px * PX2M, 30.0, 70.0)
+        _spawn_flash(c + Vector3(0.0, 4.0, 0.0), Color(1, 1, 1), 16.0, 0.3, 0.88)
+        _spawn_flash(c + Vector3(0.0, 3.0, 0.0), warm, 22.0, 0.52, 0.52)
+        _spawn_flash(c + Vector3(0.0, 1.6, 0.0), Color("#ff4a1a"), 30.0, 0.8, 0.22, 0.04)
+        _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 2.0, rad_w * 0.82, 0.85, hot, 0.82, 0.0, Vector3.UP, "thin")
+        _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 1.6, rad_w * 1.06, 1.1, warm, 0.68, 0.04, Vector3.UP, "med")
+        _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 1.2, rad_w * 1.3, 1.4, Color("#ff8a3a"), 0.42, 0.08, Vector3.UP, "thin")
+        _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 0.8, rad_w * 1.5, 1.65, Color("#ffd08a"), 0.24, 0.12, Vector3.UP, "thin")
+        _spawn_cracks(c, 50.0, 24, warm, hot, 0.6, 2.8, 0.06)
+        _spawn_decal(c + Vector3(0.045, 0.0, 0.0), 40.0, Color("#1a1014"), 0.62, 4.4, 0.05)
+        _spawn_rock_burst(c + Vector3(0.0, 5.0, 0.0), 24, 0.9, 3.0, 19.0, 15.0, c.y)
+        _spawn_rock_burst(c + Vector3(0.0, 2.0, 0.0), 14, 0.45, 1.3, 13.0, 11.0, c.y)
+        _burst(c + Vector3(0.0, 4.0, 0.0), 32, Color("#ffb060"), 17.0, 10.5, 0.62, 0.08, 0.92, true, "soft", 1.8, 0.92, 0.06)
+        _burst(c + Vector3(0.0, 4.0, 0.0), 18, Color(1, 0.96, 0.86), 13.0, 7.5, 0.48, 0.07, 0.64, true, "soft", 1.4, 0.95, 0.08)
+        _dust(c, 26, 14.0, Color("#5a4a44"), 2.5, 1.9, 0.08, 6.4)
+        if _overlay != null:
+            _overlay.flash(0.42, Color(1.0, 0.92, 0.82))
+            _overlay.speed_lines(0.9, Color(1.0, 0.7, 0.42), 0.48)
+        _camera_push(0.9, 0.8, 3.4, -9.0, -42.0)
+func _meteor_shatter(c:Vector3, second_wave:bool = true) -> void:
+    if not second_wave:
+        return
+    _spawn_cracks(c, 26.0, 16, Color("#ff9a3a"), Color("#fff0d0"), 0.46, 1.2, 0.0, 0.0, TAU_F)
+    _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 1.5, 32.0, 1.0, Color("#ffb24a"), 0.55, 0.0, Vector3.UP, "thin")
+    _spawn_decal(c + Vector3(0.0, 0.045, 0.0), 18.0, Color("#1c1214"), 0.45, 3.2)
+    _spawn_rock_burst(c + Vector3(0.0, 1.6, 0.0), 8, 0.5, 1.5, 10.0, 8.5, c.y)
+    _spawn_rock_burst(c + Vector3(0.0, 0.8, 0.0), 5, 0.3, 0.8, 6.5, 5.5, c.y)
+    _dust(c, 10, 8.0, Color("#6a5a50"), 1.6, 1.3, 0.0, 3.6)
 func _end_meteor() -> void:
     if _meteor.is_empty():
         return
     _cleanup_meteor()
 func _on_meteor_crack(data:Dictionary) -> void:
     var c:= _world(_v2(data, "pos", Vector2.ZERO))
-    _spawn_cracks(c, 13.0, 14, Color("#ff9a3a"), Color("#fff0d0"), 0.42, 0.9, 0.0, 0.0, TAU_F)
-    _spawn_ring(c + Vector3(0.0, 0.08, 0.0), 1.0, 15.0, 0.9, Color("#ff8a3a"), 0.55, 0.0, Vector3.UP, "thin")
-    _spawn_decal(c + Vector3(0.0, 0.045, 0.0), 7.0, Color("#1c1214"), 0.45, 3.0)
+    if not _meteor.is_empty():
+        c = _meteor.get("impact", _meteor.get("center", c))
+        if bool(_meteor.get("cracked", false)):
+            return
+        _meteor["cracked"] = true
+    _meteor_shatter(c, true)
 func _free_root(d:Dictionary, key:String = "root") -> void:
     var r = d.get(key)
     if r != null and is_instance_valid(r):
@@ -1553,11 +1892,22 @@ func _cleanup_slam() -> void:
     if _slam.is_empty():
         return
     _free_root(_slam)
+    var half = _slam.get("half", {})
+    if half is Dictionary and not(half as Dictionary).is_empty():
+        var hr = half.get("root")
+        if hr != null and is_instance_valid(hr) and hr != _slam.get("root"):
+            (hr as Node).queue_free()
     _slam ={}
 func _cleanup_meteor() -> void:
     if _meteor.is_empty():
         return
     _free_root(_meteor)
+    var half = _meteor.get("half", {})
+    if half is Dictionary and not(half as Dictionary).is_empty():
+        var hr = half.get("root")
+        if hr != null and is_instance_valid(hr):
+            (hr as Node).queue_free()
+    _free_debris()
     _meteor ={}
     if _overlay != null:
         _overlay.set_veil(0.0)

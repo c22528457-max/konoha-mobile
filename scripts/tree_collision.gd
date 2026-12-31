@@ -1,16 +1,28 @@
 extends Node3D
 const GRID_CELL:= 24.0
-const ACTIVE_RADIUS:= 36.0
-const MAX_ACTIVE_SHAPES:= 192
+const ACTIVE_RADIUS:= 56.0
+const MAX_ACTIVE_SHAPES:= 352
 const REBUILD_MOVE_DISTANCE:= 2.0
 const REBUILD_INTERVAL:= 0.35
-const TRUNK_RADIUS_MIN:= 0.26
-const TRUNK_RADIUS_MAX:= 1.0
+const TRUNK_RADIUS_MIN:= 0.14
+const TRUNK_RADIUS_MAX:= 1.6
 const TRUNK_RADIUS_PER_SCALE:= 0.24
-const TRUNK_HEIGHT:= 5.0
-const TRUNK_BOTTOM_SINK:= 0.6
+const TRUNK_HEIGHT:= 3.4
+const TRUNK_BOTTOM_SINK:= 0.5
 const GROUND_MIN_OFFSET:= -2.5
-const GROUND_MAX_OFFSET:= 3.5
+const GROUND_MAX_OFFSET:= 3.0
+const VISUAL_TRUNK_LOCAL_RADIUS:=[
+    0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,
+    0.586, 0.484, 0.474, 0.474, 0.53, 0.431, 0.46, 0.481, 0.57, 0.492, 0.668, 0.513,
+    0.191, 0.182, 0.193, 0.192, 0.192, 0.198, 0.19, 0.189, 0.194, 0.191, 0.185, 0.19, 0.179, 0.197, 0.178,
+    0.397, 0.371, 0.352, 0.386, 0.435, 0.369, 0.423, 0.335, 0.33, 0.397, 0.37, 0.4,
+    0.397, 0.371, 0.352, 0.386, 0.435, 0.369, 0.423, 0.335, 0.33, 0.397, 0.37, 0.4,
+]
+static func visual_trunk_radius(tid:int, horizontal_scale:float) -> float:
+    var local:= 0.19
+    if tid >= 0 and tid < VISUAL_TRUNK_LOCAL_RADIUS.size():
+        local = float(VISUAL_TRUNK_LOCAL_RADIUS[tid])
+    return clampf(local * horizontal_scale, TRUNK_RADIUS_MIN, TRUNK_RADIUS_MAX)
 var player:Node3D
 var terrain:KonohaTerrain
 var active_radius:= ACTIVE_RADIUS
@@ -41,13 +53,16 @@ func setup(trees:Node, p_player:Node3D, p_terrain:KonohaTerrain) -> bool:
         return false
     var origins:= PackedVector3Array()
     var scales:= PackedFloat32Array()
+    var tids:= PackedInt32Array()
     origins.resize(n)
     scales.resize(n)
+    tids.resize(n)
     for i in n:
         origins[i] = trees.get_tree_origin(i)
         scales[i] = trees.get_tree_horizontal_scale(i)
-    return setup_arrays(origins, scales, p_player, p_terrain)
-func setup_arrays(origins:PackedVector3Array, horizontal_scales:PackedFloat32Array, p_player:Node3D, p_terrain:KonohaTerrain) -> bool:
+        tids[i] = int(trees.get_tree_id(i)) if trees.has_method("get_tree_id") else -1
+    return setup_arrays(origins, scales, p_player, p_terrain, tids)
+func setup_arrays(origins:PackedVector3Array, horizontal_scales:PackedFloat32Array, p_player:Node3D, p_terrain:KonohaTerrain, tree_ids:PackedInt32Array = PackedInt32Array()) -> bool:
     player = p_player
     terrain = p_terrain
     _ensure_body()
@@ -61,7 +76,10 @@ func setup_arrays(origins:PackedVector3Array, horizontal_scales:PackedFloat32Arr
     _active_indices = PackedInt32Array()
     for i in _total_trees:
         var s:float = horizontal_scales[i] if i < horizontal_scales.size() else 1.0
-        _radii[i] = clampf(TRUNK_RADIUS_PER_SCALE * s, TRUNK_RADIUS_MIN, TRUNK_RADIUS_MAX)
+        if tree_ids.size() == _total_trees:
+            _radii[i] = visual_trunk_radius(tree_ids[i], s)
+        else:
+            _radii[i] = clampf(TRUNK_RADIUS_PER_SCALE * s, TRUNK_RADIUS_MIN, TRUNK_RADIUS_MAX)
         var o:Vector3 = _origins[i]
         if terrain != null and terrain.loaded:
             var dy:float = o.y - terrain.height_at_godot(o.x, o.z)
@@ -169,6 +187,8 @@ func get_active_count() -> int:
     return _active_count
 func get_pool_size() -> int:
     return _shapes.size()
+func get_max_shapes() -> int:
+    return max_shapes
 func get_active_tree_indices() -> PackedInt32Array:
     return _active_indices
 func get_tree_origin(i:int) -> Vector3:
@@ -195,6 +215,6 @@ func get_stats() -> Dictionary:
         "layer":_body.collision_layer if _body != null and is_instance_valid(_body) else 0,
     }
 func get_debug_line() -> String:
-    return "tree colliders:active=%d / eligible=%d / total=%d(one body, radius=%.0fm, last rebuild %.2f ms)" %[
-        _active_count, _eligible_trees, _total_trees, active_radius, float(_last_rebuild_usec) / 1000.0
+    return "tree colliders:active=%d / ground_trunks=%d / total=%d(1 body, radius=%.0fm, pool=%d/%d, last rebuild %.2f ms)" %[
+        _active_count, _eligible_trees, _total_trees, active_radius, _shapes.size(), max_shapes, float(_last_rebuild_usec) / 1000.0
     ]

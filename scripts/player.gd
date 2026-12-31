@@ -10,6 +10,9 @@ const TURN_SPEED:= 13.0
 const CAPSULE_RADIUS:= 0.34
 const CAPSULE_HEIGHT:= 1.7
 const STEP_CLEARANCE:= 0.55
+const SUSANOO_COLLISION_RADIUS:= 2.4
+const COLLISION_RADIUS_MAX:= 2.72
+const COLLISION_BIG_EXTRA_HEIGHT:= 0.8
 const JUMP_SPEED:= 6.2
 const GRAVITY:= 16.5
 var terrain:KonohaTerrain
@@ -23,6 +26,8 @@ var bounds_max:= Vector2(99999, 99999)
 var has_bounds:= false
 var _visual:Node3D
 var external_visual:Node3D = null
+var _collision_shape:CollisionShape3D
+var _collision_radius:= CAPSULE_RADIUS
 var move_speed_override:= -1.0
 var dash_active:= false
 var _dash_dir:= Vector3.ZERO
@@ -61,21 +66,64 @@ func _ready() -> void:
     floor_max_angle = deg_to_rad(55.0)
     safe_margin = 0.035
     wall_min_slide_angle = deg_to_rad(12.0)
+    _ensure_collision_shape()
 func setup(p_terrain:KonohaTerrain) -> void:
     terrain = p_terrain
-    if get_node_or_null("CollisionShape3D") == null:
-        var cap:= CapsuleShape3D.new()
-        cap.radius = CAPSULE_RADIUS
-        cap.height = CAPSULE_HEIGHT
-        var cs:= CollisionShape3D.new()
-        cs.name = "CollisionShape3D"
-        cs.shape = cap
-        cs.position = Vector3(0.0, CAPSULE_HEIGHT * 0.5 + STEP_CLEARANCE, 0.0)
-        add_child(cs)
+    _ensure_collision_shape()
     _build_visual()
     _last_pos = global_position
     if terrain != null:
         global_position.y = terrain.height_at_godot(global_position.x, global_position.z)
+func _ensure_collision_shape() -> void:
+    if _collision_shape != null and is_instance_valid(_collision_shape):
+        return
+    var cs:= get_node_or_null("CollisionShape3D") as CollisionShape3D
+    if cs == null:
+        cs = CollisionShape3D.new()
+        cs.name = "CollisionShape3D"
+        cs.shape = CapsuleShape3D.new()
+        add_child(cs)
+    _collision_shape = cs
+    _apply_collision_shape()
+func _apply_collision_shape() -> void:
+    if _collision_shape == null or not is_instance_valid(_collision_shape):
+        return
+    var r:float = _collision_radius
+    if r > CAPSULE_RADIUS + 0.001:
+        var cyl:= _collision_shape.shape as CylinderShape3D
+        if cyl == null:
+            cyl = CylinderShape3D.new()
+            _collision_shape.shape = cyl
+        var h:float = 2.0 * r + COLLISION_BIG_EXTRA_HEIGHT
+        cyl.radius = r
+        cyl.height = h
+        _collision_shape.position = Vector3(0.0, STEP_CLEARANCE + h * 0.5, 0.0)
+    else:
+        var cap:= _collision_shape.shape as CapsuleShape3D
+        if cap == null:
+            cap = CapsuleShape3D.new()
+            _collision_shape.shape = cap
+        cap.radius = CAPSULE_RADIUS
+        cap.height = CAPSULE_HEIGHT
+        _collision_shape.position = Vector3(0.0, STEP_CLEARANCE + CAPSULE_HEIGHT * 0.5, 0.0)
+func set_collision_radius_scale(scale:float) -> void:
+    var max_scale:float = COLLISION_RADIUS_MAX / CAPSULE_RADIUS
+    set_body_radius(CAPSULE_RADIUS * clampf(scale, 1.0, max_scale))
+func set_body_radius(radius_m:float) -> void:
+    _ensure_collision_shape()
+    _collision_radius = clampf(radius_m, CAPSULE_RADIUS, COLLISION_RADIUS_MAX)
+    _apply_collision_shape()
+func reset_collision_radius() -> void:
+    set_body_radius(CAPSULE_RADIUS)
+func get_collision_radius() -> float:
+    return _collision_radius
+func get_collision_radius_scale() -> float:
+    return _collision_radius / CAPSULE_RADIUS
+func is_collision_radius_scaled() -> bool:
+    return _collision_radius > CAPSULE_RADIUS + 0.0001
+func get_collision_shape() -> CollisionShape3D:
+    _ensure_collision_shape()
+    return _collision_shape
 func set_bounds(min_x:float, min_z:float, max_x:float, max_z:float) -> void:
     bounds_min = Vector2(min_x, min_z)
     bounds_max = Vector2(max_x, max_z)

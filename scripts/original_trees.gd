@@ -204,6 +204,8 @@ func get_tree_origin(i:int) -> Vector3:
     return _origins[i]
 func get_tree_horizontal_scale(i:int) -> float:
     return _scales[i] if i < _scales.size() else 1.0
+func get_tree_id(i:int) -> int:
+    return _tree_ids[i] if i < _tree_ids.size() else -1
 func get_tree_collision():
     return _collision
 func get_stats() -> Dictionary:

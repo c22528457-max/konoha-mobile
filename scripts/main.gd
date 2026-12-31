@@ -1425,6 +1425,12 @@ func _run_battle_auto() -> void:
     if args.has("battle-immortal") and battle.rules != null:
         battle.rules.player_max_hp = 1000000000.0
         battle.rules.player_hp = 1000000000.0
+    if args.has("battle-pos") and player != null:
+        var bp:= str(args["battle-pos"]).split(", ")
+        if bp.size() >= 2:
+            player.teleport_blender(float(bp[0]), - float(bp[1]), 0.0)
+            if camera_rig != null:
+                camera_rig.snap()
     if args.has("battle-lesson"):
         await _auto_battle_wait(float(str(args.get("battle-lesson", "3.0"))))
     if args.has("battle-levelup"):
@@ -1521,7 +1527,7 @@ func _run_madara_battle_demo(out_dir:String) -> void:
     if battle.rules != null:
         battle.rules._spawn_timer = 99999.0
         if battle.rules.has_method("debug_kill_all"):
-            battle.rules.debug_kill_all()
+            battle.debug_kill_all()
     await get_tree().create_timer(0.35).timeout
     states["idle"] = str(battle._hero_ap.current_animation) if battle._hero_ap != null else "<no-ap>"
     await _capture(dir.path_join("madara_village_01_idle.png"))
@@ -1538,6 +1544,35 @@ func _run_madara_battle_demo(out_dir:String) -> void:
     p.set_move_input(Vector3.ZERO, false)
     await get_tree().create_timer(0.55).timeout
     states["stop"] = str(battle._hero_ap.current_animation) if battle._hero_ap != null else "<no-ap>"
+    for off_h in[Vector2(40, -150), Vector2(-120, -180), Vector2(170, -90)]:
+        battle.rules.debug_spawn_enemy("panda", battle.rules.player_pos + off_h, {"hp":50000.0, "max_hp":50000.0})
+    await get_tree().create_timer(0.3).timeout
+    battle.rules.set_player_facing(Vector2(0.0, -1.0))
+    battle.rules._madara_mini_cd = 0.0
+    battle.rules._madara_skill_lock = 0.0
+    battle.rules._madara_mini_lock = 0.0
+    await _ui_tap(battle.ui._btn_skill)
+    states["half_slam_ok"] = float(battle.rules.skill_cd) > 8.0
+    await _wait_cine_time("_slam", 0.24, 2.0)
+    await _capture(dir.path_join("madara_village_10_half_slam_raise.png"))
+    states["half_slam_hero_hidden"] = not bool(battle._hero_model.visible) if battle._hero_model != null else false
+    var hslam:Dictionary = battle._hero_cine._slam
+    var hhalf:Dictionary = hslam.get("half", {})
+    states["half_slam_model"] = str(hhalf.get("action", ""))
+    states["half_slam_blue"] = str(battle._hero_cine._half_model_material().albedo_color)
+    if hhalf.get("root") != null:
+        var hroot:Node3D = hhalf["root"]
+        states["half_slam_overlap_m"] = snappedf(Vector2(hroot.position.x - p.global_position.x, hroot.position.z - p.global_position.z).length(), 0.01)
+    await _wait_cine_time("_slam", 0.5, 2.0)
+    await _capture(dir.path_join("madara_village_11_half_slam_arms.png"))
+    await _wait_cine_time("_slam", 0.83, 2.0)
+    await _capture(dir.path_join("madara_village_12_half_slam_smash.png"))
+    await _wait_cine_time("_slam", 0.98, 2.0)
+    await _capture(dir.path_join("madara_village_13_half_slam_after.png"))
+    await get_tree().create_timer(0.8).timeout
+    states["half_slam_hero_restored"] = bool(battle._hero_model.visible) if battle._hero_model != null else false
+    battle.debug_kill_all()
+    await get_tree().create_timer(0.4).timeout
     battle.rules._ult_cd = 0.0
     await _ui_hold(battle.ui._btn_ult, 0.68)
     await get_tree().create_timer(1.25).timeout
@@ -1559,6 +1594,22 @@ func _run_madara_battle_demo(out_dir:String) -> void:
     p.set_move_input(Vector3.ZERO, false)
     await get_tree().create_timer(0.45).timeout
     states["susanoo_stop_model"] = str(battle.fx._susanoo_model_ap.current_animation) if(battle.fx != null and battle.fx._susanoo_model_ap != null) else "<no-ap>"
+    states["susanoo_radius"] = snappedf(float(p.get_collision_radius()), 0.01)
+    states["susanoo_radius_scaled"] = bool(p.is_collision_radius_scaled())
+    p.set_move_input(Vector3(-1.0, 0.0, 0.0), false)
+    await get_tree().create_timer(0.95).timeout
+    states["susanoo_turn_left_hero_yaw"] = snappedf(p.current_yaw, 0.1)
+    states["susanoo_turn_left_rot_y"] = snappedf(rad_to_deg(battle.fx._susanoo_root.rotation.y), 0.1)
+    states["susanoo_turn_left_anim"] = str(battle.fx._susanoo_model_ap.current_animation) if(battle.fx != null and battle.fx._susanoo_model_ap != null) else "<no-ap>"
+    await _capture(dir.path_join("madara_village_06b_susanoo_turn_left.png"))
+    p.set_move_input(Vector3(0.0, 0.0, -1.0), false)
+    await get_tree().create_timer(1.05).timeout
+    states["susanoo_turn_fwd_hero_yaw"] = snappedf(p.current_yaw, 0.1)
+    states["susanoo_turn_fwd_rot_y"] = snappedf(rad_to_deg(battle.fx._susanoo_root.rotation.y), 0.1)
+    states["susanoo_turn_fwd_anim"] = str(battle.fx._susanoo_model_ap.current_animation) if(battle.fx != null and battle.fx._susanoo_model_ap != null) else "<no-ap>"
+    await _capture(dir.path_join("madara_village_06c_susanoo_turn_forward.png"))
+    p.set_move_input(Vector3.ZERO, false)
+    await get_tree().create_timer(0.4).timeout
     battle.rules.set_player_facing(Vector2(0.0, -1.0))
     battle.rules._attack_cd = 0.0
     await _ui_tap(battle.ui._btn_attack)
@@ -1583,6 +1634,71 @@ func _run_madara_battle_demo(out_dir:String) -> void:
     states["hero_model_visible"] = bool(battle._hero_model.visible) if battle._hero_model != null else false
     states["susanoo_left_end"] = float(battle._susanoo_left)
     states["susanoo_nodes"] = battle._madara_susanoo_nodes.size()
+    battle.rules._madara_susanoo_t = 0.05
+    battle._susanoo_left = 0.05
+    await get_tree().create_timer(0.85).timeout
+    states["susanoo_radius_after"] = snappedf(float(p.get_collision_radius()), 0.01)
+    states["susanoo_hidden_after"] = not battle.fx._susanoo_root.visible
+    p.teleport_blender(10.0, -118.0, 0.0)
+    battle.rules.set_player_facing(Vector2(0.0, -1.0))
+    if camera_rig != null:
+        camera_rig.snap()
+    await get_tree().create_timer(0.9).timeout
+    if battle.rules.mode == "play":
+        var rh_id:int = battle.rules.debug_spawn_enemy("rhino", battle.rules.player_pos + Vector2(230, -140), {"hp":20000.0, "max_hp":20000.0})
+        for off_m in[Vector2(20, -160), Vector2(-130, -190), Vector2(150, -70)]:
+            battle.rules.debug_spawn_enemy("panda", battle.rules.player_pos + off_m, {"hp":50000.0, "max_hp":50000.0})
+        battle.rules.set_player_facing(Vector2(0.0, -1.0))
+        battle.rules._ult_cd = 0.0
+        battle.rules._madara_mini_cd = 0.0
+        await get_tree().create_timer(0.25).timeout
+        await _ui_tap(battle.ui._btn_ult)
+        states["meteor_ok"] = bool(battle.rules._madara_cinematic_active)
+        await _wait_cine_time("_meteor", 0.34, 2.5)
+        await _capture(dir.path_join("madara_village_20_meteor_summon.png"))
+        states["meteor_hero_hidden"] = not bool(battle._hero_model.visible) if battle._hero_model != null else false
+        var mh:Dictionary = battle._hero_cine._meteor.get("half", {})
+        states["meteor_half_model"] = str(mh.get("action", ""))
+        if mh.get("root") != null:
+            var mroot:Node3D = mh["root"]
+            states["meteor_half_overlap_m"] = snappedf(Vector2(mroot.position.x - p.global_position.x, mroot.position.z - p.global_position.z).length(), 0.01)
+        states["meteor_impact_world"] =[snappedf(battle.fx._meteor_impact.x, 0.1), snappedf(battle.fx._meteor_impact.z, 0.1)]
+        await _wait_cine_time("_meteor", 0.68, 2.5)
+        await _capture(dir.path_join("madara_village_21_small_meteor_fall.png"))
+        await _wait_cine_time("_meteor", 1.1, 2.5)
+        await _capture(dir.path_join("madara_village_22_small_meteor_landed.png"))
+        states["meteor_small_visible"] = bool(battle.fx._meteor_small_root.visible)
+        states["meteor_big_visible_early"] = bool(battle.fx._meteor_big_root.visible)
+        await _wait_cine_time("_meteor", 2.02, 2.5)
+        await _capture(dir.path_join("madara_village_23_big_meteor_enter.png"))
+        await _wait_cine_time("_meteor", 2.3, 2.5)
+        await _capture(dir.path_join("madara_village_24_big_meteor_above.png"))
+        states["meteor_big_visible"] = bool(battle.fx._meteor_big_root.visible)
+        states["meteor_big_radius_m"] = snappedf(float(battle.fx._meteor_big_rock.scale.x), 0.1)
+        states["meteor_small_radius_m"] = snappedf(float(battle.fx._meteor_rock.scale.x), 0.1)
+        await _wait_cine_time("_meteor", 2.48, 2.5)
+        await _capture(dir.path_join("madara_village_25_big_meteor_smash.png"))
+        await _wait_cine_time("_meteor", 2.76, 2.5)
+        await _capture(dir.path_join("madara_village_26_small_meteor_shatter.png"))
+        states["meteor_small_gone"] = bool(battle._hero_cine._meteor.get("small_gone", false))
+        states["meteor_debris"] = int(battle._hero_cine._debris.size())
+        await _wait_cine_time("_meteor", 3.06, 2.5)
+        await _capture(dir.path_join("madara_village_27_meteor_crack.png"))
+        await _wait_cine_time("_meteor", 3.72, 2.5)
+        await _capture(dir.path_join("madara_village_28_big_meteor_blast.png"))
+        await _wait_cine_time("_meteor", 4.12, 2.5)
+        await _capture(dir.path_join("madara_village_29_meteor_aftermath.png"))
+        await get_tree().create_timer(1.4).timeout
+        states["meteor_ticks"] = int(battle.rules.get_snapshot().get("madara_meteor_ticks", 0))
+        states["meteor_active_after"] = bool(battle._meteor_active)
+        states["meteor_hero_cine_empty"] = battle._hero_cine._meteor.is_empty()
+        states["meteor_hero_restored"] = bool(battle._hero_model.visible) if battle._hero_model != null else false
+        var rh_hp:= -1.0
+        for e in battle.rules.enemies:
+            if int(e.get("id", -1)) == rh_id:
+                rh_hp = float(e.get("hp", -1.0))
+        states["meteor_rhino_hp"] = snappedf(rh_hp, 0.01)
+        await _capture(dir.path_join("madara_village_30_meteor_end.png"))
     print("MADARA_DEMO " + JSON.stringify(states))
 func _ui_pointer(btn:Control, pressed:bool) -> void:
     if btn == null or not is_instance_valid(btn):
@@ -1603,6 +1719,19 @@ func _ui_hold(btn:Control, sec:float) -> void:
     await get_tree().process_frame
 func _ui_tap(btn:Control, sec:float = 0.06) -> void:
     await _ui_hold(btn, sec)
+func _wait_cine_time(key:String, target:float, max_sec:float = 3.0) -> bool:
+    var t0:= Time.get_ticks_msec()
+    while Time.get_ticks_msec() - t0 < int(max_sec * 1000.0):
+        var hc = battle._hero_cine if battle != null else null
+        if hc == null:
+            return false
+        var d = hc.get(key)
+        if d == null or not(d is Dictionary) or(d as Dictionary).is_empty():
+            return false
+        if float((d as Dictionary).get("t", 0.0)) >= target:
+            return true
+        await get_tree().process_frame
+    return false
 func _auto_battle_wait(seconds:float) -> void:
     var t:= 0.0
     while t < seconds:

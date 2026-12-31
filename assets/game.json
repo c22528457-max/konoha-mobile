@@ -1,7 +1,7 @@
 {
   "title": "木叶村 · 忍界生存战",
-  "version": "0.8.1",
-  "supersedes": "KonohaMobile-0.8.0.apk (versionCode 10)",
+  "version": "0.9.0",
+  "supersedes": "KonohaMobile-0.8.1.apk (versionCode 11)",
   "package": "com.konoha.village.explore",
   "scene_build": "konoha_og_v1",
   "spawn_blender": {

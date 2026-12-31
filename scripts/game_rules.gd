@@ -148,11 +148,12 @@ const MADARA_METEOR_DMG:= 100.0
 const MADARA_METEOR_RADIUS:= 2600.0
 const MADARA_METEOR_IMPACT1_T:= 1.0
 const MADARA_METEOR_IMPACT2_T:= 2.65
-const MADARA_METEOR_CRACK_T:= 3.05
+const MADARA_METEOR_CRACK_T:= 2.95
 const MADARA_METEOR_EXPLODE_T:= 3.65
-const MADARA_METEOR_IMPACT1_RADIUS:= 720.0
-const MADARA_METEOR_IMPACT2_RADIUS:= 980.0
-const MADARA_METEOR_EXPLODE_RADIUS:= 1450.0
+const MADARA_METEOR_IMPACT1_RADIUS:= 520.0
+const MADARA_METEOR_IMPACT2_RADIUS:= 2600.0
+const MADARA_METEOR_EXPLODE_RADIUS:= 2600.0
+const MADARA_METEOR_TICK_TIMES:=[1.0, 2.65, 2.95, 3.65, 4.65]
 const MADARA_SLAM_RADIUS:= 245.0
 const MADARA_SLAM_RADIUS_MULT:= 1.0
 const MADARA_SLAM_DMG_MULT:= 0.72
@@ -1699,10 +1700,10 @@ func _cast_madara_mini(aim:Vector2) -> bool:
     _madara_skill_lock = maxf(_madara_skill_lock, MADARA_SLAM_LOCK_TIME)
     _madara_mini_lock = MADARA_SLAM_LOCK_TIME
     _madara_mini_impact = MADARA_SLAM_IMPACT_DELAY
-    _emit("skill", {"hero":"madara", "skill":"half_slam", "pos":player_pos, "radius":radius,
+    _emit("skill", {"hero":"madara", "skill":"half_slam", "pos":player_pos, "facing":player_facing, "radius":radius,
         "damage":_skill_damage * MADARA_SLAM_DMG_MULT, "delay":MADARA_SLAM_IMPACT_DELAY,
         "lock":MADARA_SLAM_LOCK_TIME, "invulnerable":true})
-    _set_banner("半身须佐·重拳砸地！", 1.2, "skill")
+    _set_banner("半身须佐·双拳砸地！", 1.2, "skill")
     return true
 func _update_madara_mini(dt:float) -> void:
     if hero_id != "madara" or _madara_mini_impact <= 0.0:
@@ -1739,8 +1740,9 @@ func _cast_madara_meteor() -> bool:
     _madara_cin_second_impact = false
     _madara_cin_cracked = false
     _madara_cin_exploded = false
-    _emit("ult", {"hero":"madara", "skill":"meteor", "pos":player_pos, "duration":MADARA_METEOR_DURATION,
+    _emit("ult", {"hero":"madara", "skill":"meteor", "pos":player_pos, "facing":player_facing, "duration":MADARA_METEOR_DURATION,
         "ticks":5, "tick_interval":MADARA_METEOR_TICK_INTERVAL, "tick_damage":MADARA_METEOR_DMG,
+        "tick_times":MADARA_METEOR_TICK_TIMES,
         "radius":MADARA_METEOR_RADIUS, "bypass_reduction":true, "held":false})
     _emit("screen_shake", {"duration":0.22, "strength":0.5, "pos":player_pos})
     _set_banner("", 0.0, "skill")
@@ -1755,19 +1757,20 @@ func _update_madara_meteor(dt:float) -> void:
         _emit("explosion", {"source":"madara_meteor_impact", "pos":player_pos, "radius":MADARA_METEOR_IMPACT1_RADIUS, "color":"#c98a5a", "index":1})
     if not _madara_cin_second_impact and _madara_cin_t >= MADARA_METEOR_IMPACT2_T:
         _madara_cin_second_impact = true
-        _emit("screen_shake", {"duration":0.72, "strength":1.25, "pos":player_pos})
+        _emit("screen_shake", {"duration":0.86, "strength":1.45, "pos":player_pos})
         _emit("explosion", {"source":"madara_meteor_impact", "pos":player_pos, "radius":MADARA_METEOR_IMPACT2_RADIUS, "color":"#c98a5a", "index":2})
     if not _madara_cin_cracked and _madara_cin_t >= MADARA_METEOR_CRACK_T:
         _madara_cin_cracked = true
-        _emit("meteor_crack", {"pos":player_pos, "duration":0.85})
+        _emit("meteor_crack", {"pos":player_pos, "facing":player_facing, "duration":0.85, "radius":MADARA_METEOR_IMPACT1_RADIUS})
     if not _madara_cin_exploded and _madara_cin_t >= MADARA_METEOR_EXPLODE_T:
         _madara_cin_exploded = true
         _emit("screen_flash", {"duration":0.42, "strength":1.0, "pos":player_pos})
         _emit("screen_shake", {"duration":1.0, "strength":1.8, "pos":player_pos})
         _emit("explosion", {"source":"madara_meteor_impact", "pos":player_pos, "radius":MADARA_METEOR_EXPLODE_RADIUS, "color":"#d9a066", "index":3})
-    while _madara_cin_t + 1e-08 >= _madara_cin_next_tick and _madara_cin_t <= MADARA_METEOR_DURATION + 1e-08:
+    while _madara_cin_ticks < MADARA_METEOR_TICK_TIMES.size() and _madara_cin_t + 1e-08 >= float(MADARA_METEOR_TICK_TIMES[_madara_cin_ticks]) and _madara_cin_t <= MADARA_METEOR_DURATION + 1e-08:
+        var tick_time:= float(MADARA_METEOR_TICK_TIMES[_madara_cin_ticks])
         _madara_cin_ticks += 1
-        _madara_cin_next_tick += MADARA_METEOR_TICK_INTERVAL
+        _madara_cin_next_tick = tick_time + MADARA_METEOR_TICK_INTERVAL
         for i in range(enemies.size() - 1, -1, -1):
             if i >= enemies.size():
                 continue
@@ -1781,7 +1784,7 @@ func _update_madara_meteor(dt:float) -> void:
                 if float(minions[j]["hp"]) <= 0.0:
                     minions.remove_at(j)
         _emit("meteor_tick", {"pos":player_pos, "tick":_madara_cin_ticks, "ticks":5,
-            "radius":MADARA_METEOR_RADIUS, "damage":MADARA_METEOR_DMG, "bypass_reduction":true})
+            "time":tick_time, "radius":MADARA_METEOR_RADIUS, "damage":MADARA_METEOR_DMG, "bypass_reduction":true})
     if _madara_cin_t >= MADARA_METEOR_DURATION - 1e-06:
         _madara_cin_t = MADARA_METEOR_DURATION
         _madara_cinematic_active = false

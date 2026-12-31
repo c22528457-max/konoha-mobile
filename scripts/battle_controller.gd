@@ -83,6 +83,7 @@ var _kirin_radius:= 330.0
 var _meteor_active:= false
 var _meteor_left:= 0.0
 var _meteor_total:= 5.0
+var _susanoo_collision_on:= false
 var _sakura_phase:= ""
 var _sakura_punch_left:= 0.0
 var _sakura_dir:= Vector2.ZERO
@@ -557,7 +558,8 @@ func _process(delta:float) -> void:
         var sus_moving:= false
         if sus_on:
             sus_moving = _move_input_2d().length() > 0.12 and not rules.is_player_move_locked()
-        fx.set_susanoo(sus_on, player.global_position, fx_dt, sus_moving, player.rotation.y)
+        _sync_susanoo_collision(sus_on)
+        fx.set_susanoo(sus_on, player.global_position, fx_dt, sus_moving, deg_to_rad(float(player.current_yaw)))
     if _pain_fx != null and is_instance_valid(_pain_fx):
         _pain_fx.tick(delta if rules.mode == "play" else 0.0)
     if _hero_cine != null and is_instance_valid(_hero_cine):
@@ -565,6 +567,8 @@ func _process(delta:float) -> void:
 func _tick_battle_timers(delta:float) -> void:
     if _susanoo_left > 0.0:
         _susanoo_left = maxf(0.0, _susanoo_left - delta)
+        if _susanoo_left <= 0.0:
+            _sync_susanoo_collision(false)
     if _kirin_left > 0.0:
         _kirin_left = maxf(0.0, _kirin_left - delta)
         if _kirin_left <= 0.0:
@@ -595,6 +599,18 @@ func _sync_ui_state() -> void:
     ui.meteor_total = maxf(0.01, _meteor_total)
     ui.susanoo_left = _susanoo_left
     ui.reborn_used = _reborn_used
+func _sync_susanoo_collision(on:bool) -> void:
+    if on == _susanoo_collision_on:
+        return
+    _susanoo_collision_on = on
+    if player == null or not is_instance_valid(player):
+        return
+    if on:
+        if player.has_method("set_body_radius"):
+            player.set_body_radius(2.4)
+    else:
+        if player.has_method("reset_collision_radius"):
+            player.reset_collision_radius()
 func _set_speed(speed_mps:float, delta:float, lock:bool) -> void:
     if player == null or not is_instance_valid(player):
         return
@@ -788,7 +804,11 @@ func _on_ult_event(data:Dictionary) -> void:
             _meteor_left = _meteor_total
             _meteor_active = true
             if fx != null:
-                fx.start_meteor(_px_to_world(rules.player_pos))
+                var fdir = data.get("facing", Vector2(0.0, -1.0))
+                var fv:= Vector3(0.0, 0.0, -1.0)
+                if fdir is Vector2:
+                    fv = Vector3((fdir as Vector2).x, 0.0, (fdir as Vector2).y)
+                fx.start_meteor(_px_to_world(rules.player_pos), fv)
         "susanoo":
             _pose("cast", 0.6)
             _susanoo_left = float(data.get("duration", 10.0))
@@ -1119,8 +1139,11 @@ func _animate_hero_animated(delta:float) -> void:
         if v is Vector3:
             speed_mps = Vector2(v.x, v.z).length()
     var susanoo:= _is_susanoo_active()
+    var half_wrap:= false
+    if _hero_cine != null and is_instance_valid(_hero_cine) and _hero_cine.has_method("has_half_susanoo_model_active"):
+        half_wrap = bool(_hero_cine.has_half_susanoo_model_active())
     if _hero_model != null and is_instance_valid(_hero_model):
-        _hero_model.visible = not susanoo
+        _hero_model.visible = not susanoo and not half_wrap
     var mv:= _move_input_2d()
     var moving:= false
     if rules != null and rules.mode == "play" and not rules.is_player_move_locked():
@@ -1595,6 +1618,7 @@ func _clear_clone_views() -> void:
     _clone_views.clear()
 func _reset_timers() -> void:
     _susanoo_left = 0.0
+    _sync_susanoo_collision(false)
     _kirin_active = false
     _kirin_left = 0.0
     _kirin_total = 3.0

@@ -146,6 +146,7 @@ var _hurt_total:= 0.3
 var _aim_kind:= ""
 var _aim_start:= Vector2.ZERO
 var _aim_current:= Vector2.ZERO
+var _aim_touch_index:= -1
 var _ult_hold_t:= 0.0
 var _ult_hold_fired:= false
 var _hold_limit:= 0.5
@@ -686,6 +687,11 @@ func _on_action_down(screen_pos:Vector2, kind:String) -> void:
     _aim_kind = kind
     _aim_start = screen_pos
     _aim_current = screen_pos
+    _aim_touch_index = -1
+    if kind == "skill" and _btn_skill != null:
+        _aim_touch_index = int(_btn_skill._touch_index)
+    elif kind == "ult" and _btn_ult != null:
+        _aim_touch_index = int(_btn_ult._touch_index)
     _ult_hold_t = 0.0
     _ult_hold_fired = false
     if kind == "skill":
@@ -703,6 +709,7 @@ func _finish_aim(kind:String) -> void:
     var drag:= _aim_current - _aim_start
     var fired_hold:= _ult_hold_fired
     _aim_kind = ""
+    _aim_touch_index = -1
     _ult_hold_t = 0.0
     _ult_hold_fired = false
     if _btn_ult != null:
@@ -721,6 +728,7 @@ func _finish_aim(kind:String) -> void:
             ult_pressed.emit()
 func _cancel_aim() -> void:
     _aim_kind = ""
+    _aim_touch_index = -1
     _ult_hold_t = 0.0
     _ult_hold_fired = false
     if _btn_ult != null:
@@ -729,17 +737,20 @@ func _input(event:InputEvent) -> void:
     if _aim_kind == "":
         return
     if event is InputEventMouseMotion:
-        _aim_current =(event as InputEventMouseMotion).position
+        if _aim_touch_index == -1:
+            _aim_current =(event as InputEventMouseMotion).position
     elif event is InputEventScreenDrag:
-        _aim_current =(event as InputEventScreenDrag).position
+        var sd:= event as InputEventScreenDrag
+        if _aim_touch_index >= 0 and sd.index == _aim_touch_index:
+            _aim_current = sd.position
     elif event is InputEventMouseButton:
         var mb:= event as InputEventMouseButton
-        if mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed:
+        if _aim_touch_index == -1 and mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed:
             _aim_current = mb.position
             _finish_aim(_aim_kind)
     elif event is InputEventScreenTouch:
         var st:= event as InputEventScreenTouch
-        if not st.pressed:
+        if not st.pressed and _aim_touch_index >= 0 and st.index == _aim_touch_index:
             _aim_current = st.position
             _finish_aim(_aim_kind)
 func _screen_to_world2d(drag:Vector2) -> Vector2:
@@ -1010,7 +1021,7 @@ func _on_skill(data:Dictionary) -> void:
         var pos2:Vector2 = data.get("pos", Vector2(360, 700))
         var radius:= float(data.get("radius", 245.0))
         var delay:= float(data.get("delay", 0.82))
-        _warn_circles.append({"center":pos2, "radius":radius, "t":0.0, "dur":delay + 0.12, "color":Color("#c46a6a")})
+        _warn_circles.append({"center":pos2, "radius":radius, "t":0.0, "dur":delay + 0.12, "color":Color("#6f9dff")})
     elif skill == "susanoo_slash":
         _slashes.append({
             "origin":data.get("pos", Vector2(360, 700)), "dir":data.get("dir", Vector2(1, 0)),
@@ -1823,11 +1834,14 @@ func _draw_world(c:Control) -> void:
     var pulse:= 0.5 + 0.5 * sin(_time * 8.0)
     if meteor_active:
         var mk:= 1.0 - clampf(meteor_left / maxf(0.01, meteor_total), 0.0, 1.0)
+        var melapsed:= maxf(0.0, meteor_total - meteor_left)
         var mp:Vector2 = r.player_pos
-        _draw_ground_circle(c, mp, 1450.0, Color(1.0, 0.36, 0.2, 0.035 + 0.05 * mk), Color(1.0, 0.62, 0.34, 0.55), 3.0)
-        _draw_ground_circle(c, mp, 980.0, Color(1.0, 0.46, 0.24, 0.03 + 0.04 * mk), Color(1.0, 0.7, 0.4, 0.45 + 0.2 * pulse), 2.5)
-        _draw_ground_circle(c, mp, 720.0, Color(1.0, 0.56, 0.28, 0.03 + 0.05 * mk), Color(1.0, 0.8, 0.5, 0.5 + 0.25 * pulse), 2.5)
-        c.draw_rect(Rect2(0, 0, W, H), Color(0.65, 0.16, 0.06, 0.06 + 0.1 * mk + 0.03 * pulse))
+        _draw_ground_circle(c, mp, 2600.0, Color(1.0, 0.36, 0.2, 0.02 + 0.025 * mk), Color(1.0, 0.62, 0.34, 0.42), 2.5)
+        if melapsed < 2.65:
+            _draw_ground_circle(c, mp, 520.0, Color(1.0, 0.56, 0.28, 0.025 + 0.04 * mk), Color(1.0, 0.82, 0.52, 0.45 + 0.22 * pulse), 2.5)
+        elif melapsed < 3.65:
+            _draw_ground_circle(c, mp, 520.0, Color(1.0, 0.46, 0.24, 0.02 + 0.02 * pulse), Color(1.0, 0.62, 0.34, 0.36), 2.0)
+        c.draw_rect(Rect2(0, 0, W, H), Color(0.65, 0.16, 0.06, 0.03 + 0.05 * mk + 0.02 * pulse))
     if sakura_ult_phase != "":
         var grow:= 1.0
         var phase_pulse:= 0.36 + 0.2 * sin(_time * 26.0)
